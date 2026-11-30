@@ -27,6 +27,7 @@ export function Header({ locale, alternateHref }: { locale: Locale; alternateHre
           <ol>
             {navSections.map(id => <li key={id}><a className="nav-link lock" href={`${home}#${id}`} data-nav-link={id}><span className="nav-link__number">{sectionNumber(id)}</span>{sectionLabel(id, locale)}</a></li>)}
             <li><Link className="nav-link nav-link--page lock" href={pageHref.unbaja[locale]}><span className="nav-link__number">54</span>UnBaja</Link></li>
+            <li><Link className="nav-link nav-link--page lock" href={pageHref.techxchange[locale]}><span className="nav-link__number">01</span>TechXchange</Link></li>
           </ol>
         </nav>
         <div className="site-menu__tools">

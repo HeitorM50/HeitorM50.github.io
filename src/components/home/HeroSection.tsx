@@ -14,17 +14,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
     </div>
     <div className="container hero__grid">
       <div className="hero__copy">
-        <p className="hero__status mono"><span className="status-dot" aria-hidden="true">●</span> {pt ? 'ABERTO A ESTÁGIO · BRASÍLIA OU REMOTO' : 'OPEN TO INTERNSHIPS · BRASÍLIA OR REMOTE'}</p>
+        <p className="hero__status mono"><span className="status-dot" aria-hidden="true">●</span> {pt ? 'DESENVOLVEDOR FULL STACK · BRASÍLIA OU REMOTO' : 'FULL-STACK DEVELOPER · BRASÍLIA OR REMOTE'}</p>
         <h1 className="hero__title" id="hero-title"><span className="hero__line hero__line--brand">HEITOR</span> <span className="hero__line">RICARDO</span></h1>
-        <p className="hero__role mono">{pt ? 'ENG. SOFTWARE // EMBARCADOS' : 'SOFTWARE ENG. // EMBEDDED'}</p>
-        <p className="hero__intro">{pt ? 'Estudante na UnB. Desenvolvo backend, soluções de dados e sistemas embarcados com Python, TypeScript, C++ e Rust.' : 'Student at UnB. I build backends, data solutions and embedded systems with Python, TypeScript, C++ and Rust.'}</p>
+        <p className="hero__role mono">{pt ? 'FULL STACK // RUMO A AI ENGINEER' : 'FULL STACK // TOWARDS AI ENGINEER'}</p>
+        <p className="hero__intro">{pt ? 'Desenvolvedor full stack e estudante de Engenharia de Software na UnB. Construo de ponta a ponta com Python, TypeScript e React, e estou avançando nos conhecimentos para atuar como AI Engineer.' : 'Full-stack developer and Software Engineering student at UnB. I build end to end with Python, TypeScript and React, and I am deepening my skills to work as an AI Engineer.'}</p>
         <div className="hero__actions">
           <Button href="#projetos">{pt ? 'Ver projetos' : 'See projects'}</Button>
           <Button href={site.cv} variant="secondary" arrow={false}>{pt ? 'Currículo' : 'Résumé'} <small>PDF</small></Button>
         </div>
       </div>
       <div className="hero__rig" data-hero-rig data-face="front">
-        {/* Mão: arte do Heitor recortada e em duotone (images/mao-robotica.jpg). O polegar é
+        {/* Mão: arte do Heitor recortada (images/mao-robotica.jpg). O polegar é
             uma camada separada, acima do card, para o card parecer seguro pela mão. */}
         <picture className="hand hand--back">
           <source srcSet="/media/mao-robotica.avif" type="image/avif" />
@@ -35,13 +35,13 @@ export function HeroSection({ locale }: { locale: Locale }) {
             <div className="id-card__top mono"><span>ID</span><strong>HR_47</strong><Barcode /></div>
             <picture>
               <source srcSet="/media/retrato.avif" type="image/avif" />
-              <img className="id-card__photo duotone" src="/media/retrato.webp" alt={pt ? 'Retrato de Heitor Ricardo' : 'Portrait of Heitor Ricardo'} width={1024} height={1024} fetchPriority="high" decoding="async" />
+              <img className="id-card__photo" src="/media/retrato.webp" alt={pt ? 'Retrato de Heitor Ricardo' : 'Portrait of Heitor Ricardo'} width={1024} height={1024} fetchPriority="high" decoding="async" />
             </picture>
             <div className="id-card__bottom"><strong>HEITOR RICARDO</strong><span className="mono">{pt ? 'ENG. SOFTWARE · UnB' : 'SOFTWARE ENG. · UnB'}</span></div>
           </div>
           <div className="id-card__face id-card__face--back chamfer-md" aria-hidden="true">
             <div className="id-card__top mono"><span>{pt ? 'CONTATO' : 'CONTACT'}</span><strong>HR_47</strong></div>
-            <p className="mono id-card__status"><span aria-hidden="true">●</span> {pt ? 'ABERTO A ESTÁGIO' : 'OPEN TO INTERNSHIPS'}</p>
+            <p className="mono id-card__status"><span aria-hidden="true">●</span> FULL STACK → AI ENGINEER</p>
             <dl className="id-card__contacts mono">
               <div><dt>E-MAIL</dt><dd>{site.email}</dd></div>
               <div><dt>GITHUB</dt><dd>/HeitorM50</dd></div>

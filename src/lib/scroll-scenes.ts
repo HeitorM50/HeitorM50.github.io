@@ -31,7 +31,6 @@ export function setRigAngle(rig: HTMLElement, angle: number) {
   const turn = ((angle % 360) + 360) % 360
   rig.style.setProperty('--rig-angle', `${angle.toFixed(2)}deg`)
   rig.dataset.face = turn < 60 || turn > 300 ? 'front' : turn >= 120 && turn <= 240 ? 'back' : 'data'
-  rig.dataset.photo = angle >= 180 ? 'natural' : 'duotone'
   const readout = rig.querySelector('[data-rig-angle]')
   if (readout) readout.textContent = String(Math.round(turn)).padStart(3, '0')
 }

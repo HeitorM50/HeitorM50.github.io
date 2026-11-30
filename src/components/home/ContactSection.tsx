@@ -14,7 +14,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
       <div className="contact__intro">
         <span className="contact__logo-wrap" data-glitch-entry><Monogram className="contact__logo" /></span>
         <SectionHeader id="contato" locale={locale} titleId="contact-title" title={pt ? 'Vamos conversar?' : 'Let’s talk'}
-          lead={pt ? 'Para oportunidades de estágio, projetos e boas conversas sobre tecnologia.' : 'For internship opportunities, projects and good conversations about technology.'} />
+          lead={pt ? 'Para oportunidades em desenvolvimento full stack e AI Engineering, projetos e boas conversas sobre tecnologia.' : 'For full-stack and AI Engineering opportunities, projects and good conversations about technology.'} />
         <ul className="contact__links">
           <li><span className="mono">E-MAIL</span><a className="text-link lock" href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><span className="mono">LINKEDIN</span><TextLink href={site.linkedin} external>linkedin.com/in/heitor-ricardo</TextLink></li>

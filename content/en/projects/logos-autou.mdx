@@ -1,0 +1,60 @@
+import { Picture } from '@/components/Picture'
+
+## Context
+
+Logos was my technical case for **AutoU**’s full-stack developer hiring process. The challenge scenario: a logistics company with **5,000 trucks on the road** coordinates incidents through WhatsApp and spreadsheets that don’t talk to each other, and takes hours to react to a flat tyre or a road block.
+
+The brief was to build an MVP of the incident response centre: a Python API handling incident CRUD and a React interface consuming it. It asked four questions: how to show 100 incidents so the analyst spots the priority in milliseconds, how to filter by exception, how to stop two analysts from handling the same incident, and how the interface behaves when the connection drops.
+
+<figure className="review-evidence">
+  <Picture name="logos-triagem-escuro" width={1440} height={900} alt="Logos triage screen in dark mode: High, Medium and Low severity counters, category filters and the incident list sorted by severity, with status, owner and actions." />
+  <figcaption>Triage: severity first and, within it, the oldest incident on top.</figcaption>
+</figure>
+
+## How Logos answers the brief
+
+- **Priority in milliseconds:** one row per incident, sorted by severity and then by age. Severity uses colour, icon and font weight together so it stays readable for colour-blind users, with per-severity counters at the top.
+- **Management by exception:** the severity cards and category chips work as filters, with search by title, location, plate or number. Filters live in the URL, so reloading or sharing the link keeps the view.
+- **Two analysts, one incident:** optimistic concurrency control with a version column. An analyst claims the incident and only they can change its status. Whoever comes second gets a **409** with the current state, and the screen shows who changed it.
+- **Unstable connection:** the screen updates immediately (optimistic update) and rolls back on its own if the API fails, with a warning and “Try again”. The API has query timeouts, retry with backoff and **503 with `Retry-After`**.
+
+<figure className="review-evidence">
+  <Picture name="logos-detalhes" width={1400} height={471} alt="Logos incident details: the category’s suggested protocol, driver contact, map, other incidents for the same plate and history." />
+  <figcaption>Incident details: category protocol, driver contact, map, same plate and history.</figcaption>
+</figure>
+
+## Beyond the minimum
+
+- **Ingestion from the trucks** with device keys and idempotency: a resend never duplicates an incident.
+- **Fleet telemetry (simulated)** with a rules engine that turns signals into incidents, plus a schematic map of the trucks and alerts.
+- **AI suggestion** from the driver’s message: the model proposes the incident fields, but nothing is saved until the analyst checks it.
+- **Report** with the handling funnel, response times and delays compared with the previous period, exportable as PDF.
+- **Mobile, light and dark themes and accessibility:** below 1024 px each incident becomes a card; both themes pass WCAG AA contrast, checked by an automated test.
+
+<figure className="review-evidence">
+  <Picture name="logos-relatorio" width={1440} height={1000} alt="Logos report panel with the handling funnel, average times and delay rate compared with the previous period." />
+  <figcaption>Report: handling funnel, times and delays compared with the previous period.</figcaption>
+</figure>
+
+<figure className="review-evidence review-evidence--phone">
+  <Picture name="logos-celular" width={390} height={844} alt="Logos triage on a phone screen, with each incident shown as a card." />
+  <figcaption>On a phone, each incident becomes a card with the same actions.</figcaption>
+</figure>
+
+## My contribution
+
+Solo project. I built the FastAPI API with Postgres, the React and TypeScript interface, the tests, the deployment (Vercel, Render and Supabase) and the architecture decision records (ADRs), documenting the discarded alternatives and the reasoning behind each choice.
+
+## Quality
+
+The API has **204 tests** with pytest and the front end has **308 tests** with Vitest and Testing Library. On top of that, **13 end-to-end scenarios** with Playwright drive a real browser against the API and Postgres. GitHub Actions CI runs everything on every push, each job with a disposable Postgres.
+
+## Known limitations
+
+The README lists what was left out of the MVP: 5-second polling instead of real-time events, no list pagination, the token in `localStorage`, in-memory login rate limiting and telemetry designed for a single sender. Incidents, fleet and telemetry are demo data.
+
+## Links
+
+- [Live app](https://logos-incidentes.vercel.app) (the API runs on a free tier and can take up to a minute to wake up)
+- [Demo video](https://youtu.be/7FVfirwq350)
+- [Code and documentation](https://github.com/HeitorM50/logos-incidentes)

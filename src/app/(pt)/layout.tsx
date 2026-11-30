@@ -8,15 +8,15 @@ import { staticRuntime } from '@/data/static-runtime'
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'Heitor Ricardo — Engenharia de Software', template: '%s — Heitor Ricardo' },
-  description: 'Portfólio de Heitor Ricardo: backend, dados e sistemas embarcados com Python, TypeScript, C++ e Rust.',
+  description: 'Portfólio de Heitor Ricardo: desenvolvedor full stack avançando em AI Engineering, com Python, TypeScript e React.',
   alternates: { canonical: '/', languages: { 'pt-BR': '/', en: '/en/' } },
   openGraph: {
     type: 'website', locale: 'pt_BR', siteName: site.name,
     title: 'Heitor Ricardo — Engenharia de Software',
-    description: 'Backend, dados e sistemas embarcados: projetos, decisões técnicas e resultados.',
+    description: 'Full stack e AI Engineering: projetos, decisões técnicas e resultados.',
     url: '/', images: [{ url: '/media/hindsight.webp', width: 1400, height: 875, alt: 'Projeto Hindsight' }]
   },
-  twitter: { card: 'summary_large_image', title: 'Heitor Ricardo — Engenharia de Software', description: 'Backend, dados e sistemas embarcados.', images: ['/media/hindsight.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Heitor Ricardo — Engenharia de Software', description: 'Desenvolvedor full stack avançando em AI Engineering.', images: ['/media/hindsight.webp'] },
   icons: { icon: '/favicon.svg' }
 }
 

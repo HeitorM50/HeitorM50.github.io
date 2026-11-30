@@ -22,6 +22,25 @@ Hindsight was built for the IBM TechXchange 2026 hackathon by a five-person team
 
 Agent configurations accumulate instructions and tools, but the cost of that context is usually invisible. We set out to turn a session export into an understandable diagnosis and compare the original configuration with a corrected version.
 
+## How it works
+
+The published demo follows four steps: load the export, diagnose, fix and compare. The screens below use the sample session built into the tool.
+
+<figure className="review-evidence">
+  <Picture name="hindsight-diagnose" width={1400} height={875} alt="Hindsight Diagnose step: 10,439 tokens of fixed overhead before work begins, with the context breakdown across tool definitions, system prompts and Skills." />
+  <figcaption>Diagnosis: how much context is spent before any work, and where it comes from.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="hindsight-fix" width={1400} height={875} alt="Hindsight Fix step: corrected configuration ready to copy, with Skills, Tools, AGENTS.md and MCPs tabs and step-by-step instructions for each change." />
+  <figcaption>Fix: each change explains what to do, why it helps and which finding it came from.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="hindsight" width={1400} height={875} alt="Hindsight Compare step: fixed overhead fell 25.9% and API cost 19.7% between rounds A and B, with regressions and ties kept visible." />
+  <figcaption>A/B comparison between the two rounds, with regressions and ties in view.</figcaption>
+</figure>
+
 ## My contribution
 
 I built the React and Vite foundation, three waste detectors, the comparison screen and the static GitHub Actions deployment. I also ran the A/B experiment behind the product: same task, same commit and same prompt, changing only the agent configuration.

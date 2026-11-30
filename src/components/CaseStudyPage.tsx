@@ -4,7 +4,6 @@ import { Header } from './Header'
 import { Picture } from './Picture'
 import { ProjectMeta } from './ProjectMeta'
 import { ProjectContributors } from './ProjectContributors'
-import { DuotoneFilter } from './hud/Duotone'
 import { ContraBackground } from './hud/ContraBackground'
 import { Button, TextLink } from './hud/Button'
 import { Barcode, Tag } from './hud/Panel'
@@ -27,7 +26,6 @@ export function CaseStudyPage({ project, locale, children }: { project: Project;
   }
 
   return <div className="page page--case">
-    <DuotoneFilter />
     <ContraBackground word={project.title.toUpperCase()} />
     <Header locale={locale} alternateHref={alternateHref} />
     <main id="conteudo" className="case-main" data-bg="melt" data-bg-word={project.title.toUpperCase()}>

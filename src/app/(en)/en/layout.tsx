@@ -8,15 +8,15 @@ import { staticRuntime } from '@/data/static-runtime'
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'Heitor Ricardo — Software Engineering', template: '%s — Heitor Ricardo' },
-  description: 'Heitor Ricardo’s portfolio: backend, data and embedded systems with Python, TypeScript, C++ and Rust.',
+  description: 'Heitor Ricardo’s portfolio: full-stack developer growing into AI Engineering, with Python, TypeScript and React.',
   alternates: { canonical: '/en/', languages: { 'pt-BR': '/', en: '/en/' } },
   openGraph: {
     type: 'website', locale: 'en', siteName: site.name,
     title: 'Heitor Ricardo — Software Engineering',
-    description: 'Backend, data and embedded systems: projects, technical decisions and results.',
+    description: 'Full stack and AI Engineering: projects, technical decisions and results.',
     url: '/en/', images: [{ url: '/media/hindsight.webp', width: 1400, height: 875, alt: 'Hindsight project' }]
   },
-  twitter: { card: 'summary_large_image', title: 'Heitor Ricardo — Software Engineering', description: 'Backend, data and embedded systems.', images: ['/media/hindsight.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Heitor Ricardo — Software Engineering', description: 'Full-stack developer growing into AI Engineering.', images: ['/media/hindsight.webp'] },
   icons: { icon: '/favicon.svg' }
 }
 

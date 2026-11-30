@@ -35,6 +35,12 @@ export const certificates: Certificate[] = [
     date: { pt: 'out. 2026', en: 'Oct 2026' },
     credential: 'https://www.credly.com/badges/e7a5e5f2-6e71-4ee6-9f79-500b8f5bac4b'
   },
+  {
+    id: 'claude-code-in-action', category: 'courses',
+    title: { pt: 'Claude Code in Action', en: 'Claude Code in Action' }, organizationId: 'anthropic', issuer: 'Anthropic',
+    date: { pt: 'nov. 2026', en: 'Nov 2026' },
+    credential: 'https://verify.skilljar.com/c/oc6455uh8n8t'
+  },
   { id: 'claude-101', category: 'courses', title: { pt: 'Claude 101', en: 'Claude 101' }, organizationId: 'anthropic', issuer: 'Anthropic' },
   { id: 'claude-cowork', category: 'courses', title: { pt: 'Introduction to Claude Cowork', en: 'Introduction to Claude Cowork' }, organizationId: 'anthropic', issuer: 'Anthropic' },
   {

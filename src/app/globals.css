@@ -349,9 +349,7 @@ h1, h2, h3, h4, h5 { color: var(--text); font-family: var(--font-display); font-
 .id-card__top strong { color: var(--text); font-weight: 500; }
 .id-card__top .barcode { margin-left: auto; width: var(--space-7); height: var(--space-3); }
 .id-card__photo { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.duotone { filter: url(#duotone); }
 /* depois da volta completa a foto do card aparece na cor natural (troca feita com o verso virado) */
-[data-photo='natural'] .id-card__photo { filter: none; }
 .id-card__bottom { display: grid; gap: var(--space-1); margin-top: auto; }
 .id-card__bottom strong { color: var(--text); font-family: var(--font-display); font-weight: 800; font-size: var(--fs-small); line-height: var(--lh-h4); }
 .id-card__bottom span { color: var(--purple-300); }
@@ -492,6 +490,23 @@ h1, h2, h3, h4, h5 { color: var(--text); font-family: var(--font-display); font-
 @media (min-width: 1024px) {
   .embedded__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .embedded__projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- TECHXCHANGE (página própria, mesmo molde da UnBaja) ---------- */
+.techxchange__links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+.techxchange__certs { margin-block: 0; grid-template-columns: minmax(0, 1fr); }
+.techxchange__certs a { color: var(--text); }
+.techxchange__timeline-title { margin-block: var(--space-8) var(--space-5); color: var(--status); font-size: var(--fs-mono); letter-spacing: var(--ls-mono-label); }
+.techxchange__posts { display: grid; gap: var(--gutter); }
+.techxchange__post { display: grid; gap: var(--space-5); }
+.techxchange__post-copy { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.techxchange__post h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.techxchange__date { color: var(--text-meta); }
+.techxchange__gallery { display: grid; gap: var(--space-3); align-content: start; max-width: 460px; }
+.techxchange__thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.techxchange__thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid var(--brand); }
+@media (min-width: 1024px) {
+  .techxchange__post { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; }
 }
 
 /* ---------- 05 PROJETOS ---------- */
@@ -710,6 +725,7 @@ h1, h2, h3, h4, h5 { color: var(--text); font-family: var(--font-display); font-
 .case-body blockquote p { margin: 0; color: var(--text); font-size: var(--fs-lead); }
 .award-evidence, .review-evidence { margin: var(--space-6) 0; }
 .award-evidence { max-width: 36rem; justify-self: center; width: 100%; }
+.review-evidence--phone { max-width: 18rem; }
 .award-evidence img, .review-evidence img { width: 100%; border: 1px solid var(--white); }
 .award-evidence figcaption, .review-evidence figcaption { margin-top: var(--space-3); color: var(--text-meta); font-size: var(--fs-small); line-height: var(--lh-small); }
 .case-links { display: grid; gap: var(--space-4); padding-bottom: var(--space-9); }

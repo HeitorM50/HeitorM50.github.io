@@ -44,6 +44,17 @@ export function ProfileSection({ locale }: { locale: Locale }) {
           <span className="module-link__cta mono">{pt ? 'ABRIR' : 'OPEN'} →</span>
         </span>
       </Link>
+      <Link className="module-link lock" href={pageHref.techxchange[locale]} data-techxchange-link>
+        <span className="module-link__body chamfer-lg">
+          <span className="module-link__number" aria-hidden="true">01</span>
+          <span className="module-link__copy">
+            <span className="mono">IBM TECHXCHANGE {'//'} 2026 {'//'} ATLANTA</span>
+            <strong>{pt ? 'Do hackathon a Atlanta' : 'From the hackathon to Atlanta'}</strong>
+            <span>{pt ? '1º lugar no hackathon com o Hindsight e a semana na conferência, contada pelos posts no LinkedIn.' : '1st place at the hackathon with Hindsight and the week at the conference, told through LinkedIn posts.'}</span>
+          </span>
+          <span className="module-link__cta mono">{pt ? 'ABRIR' : 'OPEN'} →</span>
+        </span>
+      </Link>
     </div>
   </section>
 }

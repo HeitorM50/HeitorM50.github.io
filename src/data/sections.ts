@@ -26,8 +26,9 @@ export function sectionLabel(id: SectionId, locale: Locale) {
 // Seções que aparecem como links no menu principal.
 export const navSections: SectionId[] = ['perfil', 'projetos', 'certificados', 'contato']
 
-// Páginas próprias fora da home (UnBaja e lista completa de projetos).
+// Páginas próprias fora da home (UnBaja, TechXchange e lista completa de projetos).
 export const pageHref = {
   unbaja: { pt: '/unbaja/', en: '/en/unbaja/' },
+  techxchange: { pt: '/techxchange/', en: '/en/techxchange/' },
   projects: { pt: '/projetos/', en: '/en/projects/' }
 } as const

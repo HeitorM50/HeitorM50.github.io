@@ -1,0 +1,60 @@
+import { Picture } from '@/components/Picture'
+
+## Contexto
+
+O Logos foi o meu case técnico no processo seletivo da **AutoU** para desenvolvedor fullstack. O cenário do desafio: uma empresa de logística com **5.000 caminhões em rota** coordena os incidentes por WhatsApp e planilhas que não se conversam, e leva horas para reagir a um pneu furado ou a um bloqueio de estrada.
+
+A missão era construir o MVP da central de resposta a incidentes: uma API em Python com o CRUD dos incidentes e uma interface em React que a consuma. O enunciado fazia quatro perguntas: como mostrar 100 incidentes e achar a prioridade em milissegundos, como filtrar por exceção, como impedir que dois analistas tratem o mesmo incidente e como a interface se comporta quando a conexão oscila.
+
+<figure className="review-evidence">
+  <Picture name="logos-triagem-escuro" width={1440} height={900} alt="Tela de triagem do Logos no modo escuro: contadores de criticidade Alta, Média e Baixa, filtros por categoria e a lista de incidentes ordenada por criticidade, com status, responsável e ações." />
+  <figcaption>Triagem: criticidade primeiro e, dentro dela, o incidente mais antigo no topo.</figcaption>
+</figure>
+
+## Como o Logos responde ao case
+
+- **Prioridade em milissegundos:** uma linha por incidente, ordenada por criticidade e depois pelo mais antigo. A criticidade usa cor, ícone e peso da fonte ao mesmo tempo, para continuar legível por daltônicos, com contadores por criticidade no topo.
+- **Gestão por exceção:** os cartões de criticidade e os chips de categoria funcionam como filtros, com busca por título, local, placa ou número. Os filtros ficam na URL, então recarregar ou compartilhar o link mantém a visão.
+- **Dois analistas, um incidente:** controle de concorrência otimista com uma coluna de versão. O analista assume o incidente e só ele muda o status. Quem chega depois recebe **409** com o estado atual, e a tela mostra quem alterou.
+- **Conexão instável:** a tela muda na hora (atualização otimista) e volta sozinha se a API falhar, com aviso e "Tentar de novo". A API tem timeout de consulta, retry com backoff e **503 com `Retry-After`**.
+
+<figure className="review-evidence">
+  <Picture name="logos-detalhes" width={1400} height={471} alt="Detalhes de um incidente no Logos: protocolo sugerido da categoria, contato do motorista, mapa, outros incidentes da mesma placa e histórico." />
+  <figcaption>Detalhes de um incidente: protocolo da categoria, contato do motorista, mapa, mesma placa e histórico.</figcaption>
+</figure>
+
+## Além do mínimo
+
+- **Ingestão pelos caminhões** com chave de dispositivo e idempotência: um reenvio não duplica o incidente.
+- **Telemetria da frota (simulada)** com um motor de regras que transforma sinais em incidentes, e um mapa esquemático com os caminhões e os alertas.
+- **Sugestão por IA** a partir da mensagem do motorista: o modelo propõe os campos do incidente, mas nada é salvo sem o analista conferir.
+- **Relatório** com o funil do atendimento, tempos e atraso comparados ao período anterior, com exportação em PDF.
+- **Celular, tema claro e escuro e acessibilidade:** abaixo de 1024 px cada incidente vira um cartão; os dois temas passam no contraste WCAG AA, verificado por teste automático.
+
+<figure className="review-evidence">
+  <Picture name="logos-relatorio" width={1440} height={1000} alt="Painel de relatório do Logos com o funil do atendimento, tempos médios e taxa de atraso comparados com o período anterior." />
+  <figcaption>Relatório: funil do atendimento, tempos e atraso comparados com o período anterior.</figcaption>
+</figure>
+
+<figure className="review-evidence review-evidence--phone">
+  <Picture name="logos-celular" width={390} height={844} alt="Triagem do Logos na tela de um celular, com cada incidente exibido como um cartão." />
+  <figcaption>No celular, cada incidente vira um cartão com as mesmas ações.</figcaption>
+</figure>
+
+## Minha contribuição
+
+Projeto individual. Desenvolvi a API em FastAPI com Postgres, a interface em React com TypeScript, os testes, o deploy (Vercel, Render e Supabase) e os registros de decisão de arquitetura (ADRs), com as alternativas descartadas e o porquê de cada escolha.
+
+## Qualidade
+
+A API tem **204 testes** com pytest e o front tem **308 testes** com Vitest e Testing Library. Mais **13 cenários ponta a ponta** com Playwright rodam um navegador de verdade contra a API e o Postgres. O CI do GitHub Actions roda tudo a cada push, cada job com um Postgres descartável.
+
+## Limitações reconhecidas
+
+O README registra o que ficou de fora do MVP: atualização por polling a cada 5 s em vez de eventos em tempo real, lista sem paginação, token no `localStorage`, limite de login em memória e telemetria pensada para um único emissor. Os incidentes, a frota e a telemetria são dados de demonstração.
+
+## Links
+
+- [Aplicação publicada](https://logos-incidentes.vercel.app) (a API roda no plano gratuito e pode levar até 1 minuto para acordar)
+- [Vídeo de demonstração](https://youtu.be/7FVfirwq350)
+- [Código e documentação](https://github.com/HeitorM50/logos-incidentes)

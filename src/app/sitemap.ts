@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const primary = [
     { url: `${site.url}/`, lastModified: now, changeFrequency: 'monthly' as const, priority: 1 },
     { url: `${site.url}/en/`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
-    ...['/projetos/', '/en/projects/', '/unbaja/', '/en/unbaja/'].map(path => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 }))
+    ...['/projetos/', '/en/projects/', '/unbaja/', '/en/unbaja/', '/techxchange/', '/en/techxchange/'].map(path => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 }))
   ]
   const cases = projects.filter((project) => project.featured).flatMap((project) => [
     { url: `${site.url}/projetos/${project.slug}/`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },

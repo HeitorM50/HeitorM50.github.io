@@ -57,10 +57,10 @@ export const site = {
 export const copy = {
   pt: {
     nav: { work: 'Projetos', experience: 'Trajetória', about: 'Sobre', contact: 'Contato' },
-    badge: 'ABERTO A ESTÁGIO · BRASÍLIA OU REMOTO',
+    badge: 'FULL STACK → AI ENGINEER · BRASÍLIA OU REMOTO',
     eyebrow: 'ENGENHARIA DE SOFTWARE · UnB',
     headline: 'Construo sistemas que transformam complexidade em resultado.',
-    intro: 'Trabalho com Python, TypeScript, C++ e Rust entre backend, dados e sistemas embarcados. Gosto de problemas que pedem medição, automação e decisões técnicas claras.',
+    intro: 'Desenvolvedor full stack com Python, TypeScript e React, avançando em AI Engineering. Gosto de problemas que pedem medição, automação e decisões técnicas claras.',
     primaryCta: 'Ver projetos',
     secondaryCta: 'Baixar CV',
     proof: ['4 produtos no ar', '4 pessoas lideradas'],
@@ -77,11 +77,11 @@ export const copy = {
     aboutKicker: '03 — SOBRE',
     aboutTitle: 'Engenharia com curiosidade e prestação de contas.',
     aboutBody: 'Curso Engenharia de Software na UnB, com conclusão prevista para março de 2029, e Análise e Desenvolvimento de Sistemas no GRAN. Hoje lidero o subsistema de eletrônica da equipe Baja SAE e desenvolvo pesquisa em dinâmica veicular.',
-    aboutBody2: 'Já atuei em produto, automação, dados, web e sistemas embarcados. Procuro um estágio em que eu possa assumir problemas reais, medir o que entrego e aprender com um time tecnicamente exigente.',
+    aboutBody2: 'Já atuei em produto, automação, dados, web e sistemas embarcados. Hoje atuo como desenvolvedor full stack e estou aprofundando os conhecimentos em AI Engineering: levar LLMs e agentes para dentro de produtos reais e medir o que eles entregam.',
     stackKicker: 'FERRAMENTAS USADAS NOS PROJETOS',
     contactKicker: '04 — CONTATO',
     contactTitle: 'Tem um problema interessante para resolver?',
-    contactBody: 'Estou procurando estágio em backend, dados ou sistemas embarcados, em Brasília ou remoto.',
+    contactBody: 'Desenvolvedor full stack avançando em AI Engineering, em Brasília ou remoto.',
     contactCta: 'Enviar e-mail',
     back: 'Voltar aos projetos',
     contribution: 'Minha contribuição',
@@ -93,10 +93,10 @@ export const copy = {
   },
   en: {
     nav: { work: 'Work', experience: 'Timeline', about: 'About', contact: 'Contact' },
-    badge: 'OPEN TO INTERNSHIPS · BRASÍLIA OR REMOTE',
+    badge: 'FULL STACK → AI ENGINEER · BRASÍLIA OR REMOTE',
     eyebrow: 'SOFTWARE ENGINEERING · UnB',
     headline: 'I build systems that turn complexity into results.',
-    intro: 'I work with Python, TypeScript, C++ and Rust across backend, data and embedded systems. I enjoy problems that call for measurement, automation and clear technical decisions.',
+    intro: 'Full-stack developer working with Python, TypeScript and React, growing into AI Engineering. I enjoy problems that call for measurement, automation and clear technical decisions.',
     primaryCta: 'See my work',
     secondaryCta: 'Download résumé',
     proof: ['4 shipped products', '4 people led'],
@@ -113,11 +113,11 @@ export const copy = {
     aboutKicker: '03 — ABOUT',
     aboutTitle: 'Engineering with curiosity and accountability.',
     aboutBody: 'I study Software Engineering at UnB, graduating in March 2029, and Systems Analysis and Development at GRAN. I currently lead the electronics subsystem of the Baja SAE team and research vehicle dynamics.',
-    aboutBody2: 'I have worked across product, automation, data, web and embedded systems. I am looking for an internship where I can own real problems, measure what I ship and learn from a technically demanding team.',
+    aboutBody2: 'I have worked across product, automation, data, web and embedded systems. Today I work as a full-stack developer and I am deepening my skills in AI Engineering: bringing LLMs and agents into real products and measuring what they deliver.',
     stackKicker: 'TOOLS USED IN THESE PROJECTS',
     contactKicker: '04 — CONTACT',
     contactTitle: 'Have an interesting problem to solve?',
-    contactBody: 'I am looking for an internship in backend, data or embedded systems, in Brasília or remotely.',
+    contactBody: 'Full-stack developer growing into AI Engineering, in Brasília or remotely.',
     contactCta: 'Send an email',
     back: 'Back to projects',
     contribution: 'My contribution',
@@ -162,6 +162,27 @@ export const projects: Project[] = [
     stack: ['Product Model Canvas', 'React', 'TypeScript', 'Python'],
     cover: 'pmi-workspace', coverWidth: 1536, coverHeight: 1616,
     links: { source: 'https://github.com/guxvr/PMI-Sleep-5' }
+  },
+  {
+    slug: 'logos-autou', title: 'Logos · Central de Incidentes', year: '2026', featured: true,
+    contributors: ['HeitorM50'],
+    category: 'personal', collaboration: 'solo', status: { pt: 'Case técnico · Processo seletivo AutoU', en: 'Technical case · AutoU hiring process' },
+    summary: {
+      pt: 'MVP da central que recebe incidentes de uma frota de 5.000 caminhões e ajuda o analista a decidir o que tratar primeiro: triagem por criticidade, concorrência otimista entre analistas e interface resiliente a falhas de rede.',
+      en: 'An MVP of the control room that receives incidents from a 5,000-truck fleet and helps analysts decide what to handle first: triage by severity, optimistic concurrency between analysts and a UI that survives network failures.'
+    },
+    role: {
+      pt: 'Projeto individual: API, interface, testes, deploy e documentação das decisões, entregues como case técnico do processo seletivo da AutoU.',
+      en: 'Solo project: API, interface, tests, deployment and decision records, delivered as the technical case for AutoU’s hiring process.'
+    },
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'TanStack Query'],
+    cover: 'logos-triagem-escuro', coverWidth: 1440, coverHeight: 900,
+    links: { live: 'https://logos-incidentes.vercel.app', source: 'https://github.com/HeitorM50/logos-incidentes' },
+    metrics: [
+      { pt: '204 testes na API', en: '204 API tests' },
+      { pt: '308 testes no front', en: '308 front-end tests' },
+      { pt: '13 cenários ponta a ponta', en: '13 end-to-end scenarios' }
+    ]
   },
   {
     slug: 'crianex-hub', title: 'Crianex Hub', year: '2026', featured: true,
@@ -401,7 +422,7 @@ export const experiences: Experience[] = [
 ]
 
 export const stackGroups = [
-  { pt: 'Linguagens', en: 'Languages', items: ['Python', 'TypeScript', 'C++', 'Rust', 'Java', 'Kotlin', 'QML'] },
+  { pt: 'Linguagens', en: 'Languages', items: ['Python', 'TypeScript', 'C++', 'Rust', 'Kotlin', 'QML'] },
   { pt: 'Web & dados', en: 'Web & data', items: ['React', 'SvelteKit', 'Node.js', 'D3.js', 'PostgreSQL', 'Supabase', 'Spring Boot', 'PyTorch'] },
   { pt: 'Infra & testes', en: 'Infra & testing', items: ['Docker', 'GitHub Actions', 'pytest', 'Vitest', 'Git', 'Linux'] },
   { pt: 'Embarcados & simulação', en: 'Embedded & simulation', items: ['ESP32', 'Arduino', 'CAN', 'TFT', 'Godot', 'Chrono'] }

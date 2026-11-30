@@ -37,10 +37,10 @@ test('home exposes the recruiter journey', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('HEITOR RICARDO')
-  await expect(page.locator('#inicio')).toContainText('ENG. SOFTWARE // EMBARCADOS')
+  await expect(page.locator('#inicio')).toContainText('FULL STACK // RUMO A AI ENGINEER')
   await expect(page.locator('.project-card[data-project-slug="hindsight"]').getByRole('link', { name: /Estudo de caso/ })).toHaveAttribute('href', '/projetos/hindsight/')
   await expect(page.locator('#inicio').getByRole('link', { name: /Currículo/ })).toHaveAttribute('href', '/cv.pdf')
-  await expect(page.locator('.project-card')).toHaveCount(5)
+  await expect(page.locator('.project-card')).toHaveCount(6)
   await expect(page.locator('.archive-card')).toHaveCount(0)
   await expect(page.locator('.see-all')).toHaveAttribute('href', '/projetos/')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -55,7 +55,7 @@ test('English route and language switch are indexable pages', async ({ page }) =
   await page.goto('/en/')
   await openMenuOnMobile(page)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.locator('#inicio')).toContainText('SOFTWARE ENG. // EMBEDDED')
+  await expect(page.locator('#inicio')).toContainText('FULL STACK // TOWARDS AI ENGINEER')
   await expect(page.getByRole('link', { name: 'Ver versão em português' })).toHaveAttribute('href', '/')
 })
 
@@ -152,7 +152,7 @@ test('see all leads to a page listing every project in both languages', async ({
   for (const [path, title, home] of [['/projetos/', 'Todos os projetos', '/'], ['/en/projects/', 'All projects', '/en/']]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
-    await expect(page.locator('.archive-card')).toHaveCount(17)
+    await expect(page.locator('.archive-card')).toHaveCount(18)
     await expect(page.locator('.archive-card[data-project-slug="hindsight"]').getByRole('link', { name: /Estudo de caso|Case study/ })).toHaveAttribute('href', home === '/' ? '/projetos/hindsight/' : '/en/projects/hindsight/')
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
   }
@@ -169,6 +169,20 @@ test('UnBaja has its own page reached by a button on the home', async ({ page })
   await expect(page.locator('[data-project-slug="baja-telemetry-api"]')).toContainText('Em desenvolvimento')
   await page.goto('/en/unbaja/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('From sensor to software')
+})
+
+test('TechXchange has its own page with the LinkedIn posts', async ({ page }) => {
+  await page.goto('/')
+  const link = page.locator('[data-techxchange-link]')
+  await expect(link).toHaveAttribute('href', '/techxchange/')
+  await link.click()
+  await expect(page).toHaveURL(/\/techxchange\/$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Do hackathon a Atlanta')
+  await expect(page.locator('[data-post] a[href^="https://www.linkedin.com/feed/update/urn:li:activity:"]')).toHaveCount(6)
+  for (const post of await page.locator('[data-post]').all()) await expect(post.locator('img').first()).toHaveAttribute('alt', /.+/)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
+  await page.goto('/en/techxchange/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('From the hackathon to Atlanta')
 })
 
 test('the robotic hand frames the hero card', async ({ page }) => {

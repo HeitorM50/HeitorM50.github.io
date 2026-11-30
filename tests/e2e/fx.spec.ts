@@ -112,20 +112,13 @@ test('pinned project cards fit their content on common laptop heights', async ({
   }
 })
 
-test('the card photo starts purple and returns in natural color after the full turn', async ({ page }) => {
-  test.skip(test.info().project.name === 'mobile', 'Uses the pinned desktop hero')
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
-  const rig = page.locator('[data-hero-rig]')
-  await expect(page.locator('html')).toHaveAttribute('data-scenes', 'on')
-  const photo = page.locator('.id-card__photo')
-  expect(await photo.evaluate(element => getComputedStyle(element).filter)).toContain('duotone')
-  const height = await page.locator('#inicio').locator('xpath=..').evaluate((element: HTMLElement) => element.offsetHeight)
-  await page.evaluate(y => scrollTo(0, y), height * 0.75)
-  await expect(rig).toHaveAttribute('data-photo', 'natural')
-  expect(await photo.evaluate(element => getComputedStyle(element).filter)).toBe('none')
-  await page.evaluate(() => scrollTo(0, 0))
-  await expect(rig).toHaveAttribute('data-photo', 'duotone')
+test('photos keep their natural color, with no purple filter', async ({ page }) => {
+  for (const path of ['/', '/unbaja/', '/techxchange/']) {
+    await page.goto(path)
+    const filtered = await page.evaluate(() => [...document.querySelectorAll('img')].filter(img => getComputedStyle(img).filter.includes('url(')).length)
+    expect(filtered, path).toBe(0)
+    await expect(page.locator('filter#duotone')).toHaveCount(0)
+  }
 })
 
 test('the contact feed video loads only near the screen and credits the artist', async ({ page }) => {

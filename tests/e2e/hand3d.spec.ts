@@ -24,7 +24,8 @@ test('the 3D hand mounts, replaces the 2D art and follows the card angle', async
   expect(await page.locator('html').getAttribute('data-hand-status')).toBe('3d')
   await expect(rig).toHaveAttribute('data-hand', '3d')
   await expect(rig.locator('[data-hand3d] canvas')).toHaveCount(1)
-  await expect(rig.locator('.id-card')).toHaveCSS('opacity', '0')
+  // o fade do card 2D roda no compositor; com GPU por software e CPU disputada ele demora a começar
+  await expect.poll(() => rig.locator('.id-card').evaluate(card => Number(getComputedStyle(card).opacity)), { timeout: 30_000 }).toBeLessThan(0.05)
   const height = await page.locator('#inicio').locator('xpath=..').evaluate((element: HTMLElement) => element.offsetHeight)
   await page.evaluate(y => scrollTo(0, y), height * 0.3)
   await expect(rig).toHaveAttribute('data-face', 'back')

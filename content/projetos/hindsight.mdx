@@ -22,6 +22,25 @@ O Hindsight nasceu no hackathon do IBM TechXchange 2026, em uma equipe de cinco 
 
 Configurações de agentes acumulam instruções e ferramentas, mas o custo desse contexto costuma ficar invisível. A proposta foi transformar o export da sessão em um diagnóstico compreensível e, depois, comparar a configuração original com uma versão corrigida.
 
+## Como funciona
+
+A demonstração publicada segue quatro etapas: carregar o export, diagnosticar, corrigir e comparar. As telas abaixo usam a sessão de exemplo que vem embutida na ferramenta.
+
+<figure className="review-evidence">
+  <Picture name="hindsight-diagnose" width={1400} height={875} alt="Etapa Diagnose do Hindsight: 10.439 tokens de overhead fixo antes do trabalho começar, com a composição do contexto entre definições de ferramentas, prompts de sistema e Skills." />
+  <figcaption>Diagnóstico: quanto do contexto é gasto antes de qualquer trabalho e de onde ele vem.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="hindsight-fix" width={1400} height={875} alt="Etapa Fix do Hindsight: configuração corrigida pronta para copiar, com abas de Skills, Tools, AGENTS.md e MCPs e o passo a passo de cada ajuste." />
+  <figcaption>Correção: cada ajuste explica o que mudar, por que ajuda e de qual achado veio.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="hindsight" width={1400} height={875} alt="Etapa Compare do Hindsight: o overhead fixo caiu 25,9% e o custo de API 19,7% entre as rodadas A e B, com regressões e empates visíveis." />
+  <figcaption>Comparação A/B entre as duas rodadas, com regressões e empates à mostra.</figcaption>
+</figure>
+
 ## Minha contribuição
 
 Implementei o esqueleto React com Vite, três detectores de desperdício, a tela de comparação e o deploy estático com GitHub Actions. Também executei o experimento A/B que sustenta o produto: mesma tarefa, mesmo commit e mesmo prompt, mudando apenas a configuração do agente.

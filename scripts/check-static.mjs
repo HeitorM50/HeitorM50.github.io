@@ -8,7 +8,7 @@ const required = [
   'omarchy-gcal/index.html', 'cv.pdf', '404.html', 'robots.txt', 'sitemap.xml',
   'projetos/index.html', 'en/projects/index.html', 'unbaja/index.html', 'en/unbaja/index.html',
   'media/mao-robotica.webp', 'media/mao-robotica.avif', 'media/mao-robotica-polegar.webp', 'media/mao-robotica-polegar.avif',
-  'vendor/scroll/scroll.js', 'vendor/scroll/fx.js', 'media/robotic-hand.glb', 'media/contato-borboleta.webm', 'media/contato-borboleta.mp4', 'media/contato-borboleta.webp',
+  'vendor/scroll/scroll.js', 'vendor/scroll/fx.js', 'vendor/scroll/hand.js', 'media/robotic-hand.glb', 'media/contato-borboleta.webm', 'media/contato-borboleta.mp4', 'media/contato-borboleta.webp',
   'favicon.svg', 'assets/glyphs.svg', 'assets/icons/ic_python.svg',
   'fonts/tektur-latin.woff2', 'fonts/inter-latin.woff2', 'fonts/jetbrains-mono-latin.woff2',
   'media/pmi-workspace.webp', 'media/pmi-workspace.avif',

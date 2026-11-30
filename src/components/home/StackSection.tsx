@@ -3,7 +3,7 @@ import { experiences, projects, stackGroups, type Locale } from '@/data/portfoli
 import { SectionHeader } from '../hud/SectionHeader'
 
 const stackIcons: Record<string, string> = {
-  Python: 'python', TypeScript: 'typescript', 'C++': 'cplusplus', Rust: 'rust', Java: 'openjdk',
+  Python: 'python', TypeScript: 'typescript', 'C++': 'cplusplus', Rust: 'rust',
   React: 'react', SvelteKit: 'svelte', 'Node.js': 'nodedotjs', 'D3.js': 'd3dotjs', PostgreSQL: 'postgresql', Supabase: 'supabase',
   Docker: 'docker', 'GitHub Actions': 'githubactions', pytest: 'pytest', Vitest: 'vitest', Git: 'git', Linux: 'linux',
   ESP32: 'espressif', Arduino: 'arduino', Godot: 'godotengine', NumPy: 'numpy'

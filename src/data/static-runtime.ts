@@ -80,7 +80,6 @@ function initFeed(){
 function setRigAngle(rig,angle){
  var turn=((angle%360)+360)%360;rig.style.setProperty('--rig-angle',angle.toFixed(2)+'deg');
  rig.dataset.face=turn<60||turn>300?'front':turn>=120&&turn<=240?'back':'data';
- rig.dataset.photo=angle>=180?'natural':'duotone';
  var readout=rig.querySelector('[data-rig-angle]');if(readout)readout.textContent=String(Math.round(turn)).padStart(3,'0');
 }
 function initRig(){
@@ -139,7 +138,10 @@ function initScenes(){
  if(!document.querySelector('[data-rail]')||document.querySelector('script[src^="/_next/static/"]')){delete root.dataset.handPending;return}
  var query=bootQuery;
  function load(){import('/vendor/scroll/scroll.js').then(function(module){module.initScrollScenes()}).catch(function(){delete root.dataset.handPending})}
- var media=matchMedia(query);if(media.matches)load();else media.addEventListener('change',function once(event){if(event.matches){media.removeEventListener('change',once);load()}});
+ var media=matchMedia(query);if(media.matches){load();return}
+ // celular e toque: mão 3D parada, sem as cenas (o 2D fica até ela montar)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var idle=window.requestIdleCallback||function(callback){return setTimeout(callback,300)};idle(function(){import('/vendor/scroll/hand.js').then(function(module){module.initMobileHand()}).catch(function(){})},{timeout:2000})}
+ media.addEventListener('change',function once(event){if(event.matches){media.removeEventListener('change',once);load()}});
 }
 function ready(){initFx();initBoot();initMenu();initHeaderHide();initHud();initContactForm();initFeed();initRig();initScenes()}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',ready);else ready();

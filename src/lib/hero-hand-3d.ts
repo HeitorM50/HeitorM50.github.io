@@ -61,7 +61,7 @@ function cardCopy(rig: HTMLElement): CardCopy {
     name: text('.id-card__bottom strong', 'HEITOR RICARDO'),
     role: text('.id-card__bottom span', 'ENG. SOFTWARE · UnB'),
     backLabel: text('.id-card__face--back .id-card__top span', 'CONTATO'),
-    status: text('.id-card__status', 'ABERTO A ESTÁGIO').replace(/^●\s*/, ''),
+    status: text('.id-card__status', 'FULL STACK → AI ENGINEER').replace(/^●\s*/, ''),
     contacts: Array.from(rig.querySelectorAll('.id-card__contacts > div')).map(row => [row.querySelector('dt')?.textContent ?? '', row.querySelector('dd')?.textContent ?? ''] as [string, string]),
     org: text('.id-card__org', 'HEITORM50.GITHUB.IO')
   }
@@ -69,7 +69,7 @@ function cardCopy(rig: HTMLElement): CardCopy {
 
 const W = 800, H = 1120, CUT = 64, PAD = 48
 
-function frontTexture(copy: CardCopy, photo: HTMLImageElement, duotone = true) {
+function frontTexture(copy: CardCopy, photo: HTMLImageElement) {
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H
   const context = canvas.getContext('2d')!
   chamferPath(context, W, H, CUT); context.save(); context.clip()
@@ -78,18 +78,9 @@ function frontTexture(copy: CardCopy, photo: HTMLImageElement, duotone = true) {
   context.fillStyle = color.meta; context.fillText('ID', PAD, 76)
   context.fillStyle = color.white; context.fillText(copy.idLabel, PAD + 60, 76)
   barcode(context, W - PAD - 200, 56, 200, 40, color.meta)
-  // foto em duotone (sombras --purple-900, luzes --white) ou na cor natural
+  // foto na cor natural
   const size = W - PAD * 2, top = 124
   context.drawImage(photo, PAD, top, size, size)
-  if (duotone) {
-  const pixels = context.getImageData(PAD, top, size, size)
-  const data = pixels.data
-  for (let index = 0; index < data.length; index += 4) {
-    const light = (0.2126 * data[index] + 0.7152 * data[index + 1] + 0.0722 * data[index + 2]) / 255
-    data[index] = 36 + (244 - 36) * light; data[index + 1] = 16 + (242 - 16) * light; data[index + 2] = 70 + (250 - 70) * light
-  }
-  context.putImageData(pixels, PAD, top)
-  }
   context.fillStyle = color.white; context.font = '800 52px Tektur'; context.textBaseline = 'alphabetic'
   context.fillText(copy.name, PAD, top + size + 92)
   context.fillStyle = color.purple300; context.font = '400 28px "JetBrains Mono"'
@@ -216,7 +207,13 @@ function surfaceTextures(renderer: THREE.WebGLRenderer) {
   }
 }
 
+// Uma mão por rig: a versão parada (celular) e a das cenas (desktop) dividem este chunk,
+// então quem monta depois descarta a anterior em vez de empilhar dois canvas.
+const mounted = new WeakMap<HTMLElement, Hand>()
+
 export async function mountHand(rig: HTMLElement, options: { force?: boolean } = {}): Promise<Hand | null> {
+  mounted.get(rig)?.dispose()
+  mounted.delete(rig)
   if (!gpuIsCapable(Boolean(options.force))) return null
   const host = rig.querySelector<HTMLElement>('[data-hand3d]')
   const source = rig.querySelector<HTMLImageElement>('.id-card__photo')
@@ -321,9 +318,6 @@ export async function mountHand(rig: HTMLElement, options: { force?: boolean } =
   }
   const faceMaterial = (canvas: HTMLCanvasElement) => new THREE.MeshBasicMaterial({ map: texture(canvas), transparent: true, alphaTest: 0.5, toneMapped: false })
   const front = faceMaterial(frontTexture(copy, photo))
-  // a foto começa roxa e volta na cor natural depois do giro: o mapa troca com o verso virado
-  const duotoneMap = front.map!
-  const naturalMap = texture(frontTexture(copy, photo, false))
   const backFace = faceMaterial(backTexture(copy))
   const edge = new THREE.MeshBasicMaterial({ color: color.white, toneMapped: false })
   const cardWidth = 1.0, cardHeight = cardWidth * 7 / 5
@@ -340,8 +334,6 @@ export async function mountHand(rig: HTMLElement, options: { force?: boolean } =
   const started = performance.now()
 
   function pose(time: number) {
-    const wanted = angle >= 180 ? naturalMap : duotoneMap
-    if (front.map !== wanted) { front.map = wanted; front.needsUpdate = true }
     frameCamera(zoom)
     const turn = angle / 360
     const wave = Math.sin(turn * Math.PI * 2)
@@ -384,7 +376,7 @@ export async function mountHand(rig: HTMLElement, options: { force?: boolean } =
   host.dataset.calls = String(renderer.info.render.calls)
   frame = requestAnimationFrame(render)
 
-  return {
+  const handle: Hand = {
     setAngle(degrees, amount = 0) { angle = degrees; zoom = Math.min(1, Math.max(0, amount)) },
     dispose() {
       disposed = true
@@ -399,10 +391,11 @@ export async function mountHand(rig: HTMLElement, options: { force?: boolean } =
         }
       })
       environment.dispose()
-      naturalMap.dispose()
-      duotoneMap.dispose()
       renderer.dispose()
       renderer.domElement.remove()
+      if (mounted.get(rig) === handle) mounted.delete(rig)
     }
   }
+  mounted.set(rig, handle)
+  return handle
 }

@@ -1,7 +1,6 @@
 import { benchPhotos, projects, site, type Locale } from '@/data/portfolio'
 import { pageHref } from '@/data/sections'
 import { Header } from './Header'
-import { DuotoneFilter } from './hud/Duotone'
 import { ContraBackground } from './hud/ContraBackground'
 import { HudHeader } from './hud/SectionHeader'
 import { DataPanel, Stripe, Tag } from './hud/Panel'
@@ -17,7 +16,6 @@ import { ProjectContributors } from './ProjectContributors'
 export function UnbajaPage({ locale }: { locale: Locale }) {
   const pt = locale === 'pt'
   return <div className="page page--sub">
-    <DuotoneFilter />
     <ContraBackground word={'UNBAJA // CAN'} />
     <Header locale={locale} alternateHref={pageHref.unbaja[pt ? 'en' : 'pt']} />
     <main id="conteudo"><EmbeddedSection locale={locale} /></main>
@@ -95,7 +93,7 @@ function EmbeddedSection({ locale }: { locale: Locale }) {
         </article>)}
         {photo && <figure className="image-window">
           <div className="image-window__tabs" aria-hidden="true"><span /><span /><span className="mono">NUMBER: 0XHR-54</span></div>
-          <div className="image-window__frame" data-scan><Picture name={photo.name} width={photo.width} height={photo.height} alt={photo.alt[locale]} className="duotone" /></div>
+          <div className="image-window__frame" data-scan><Picture name={photo.name} width={photo.width} height={photo.height} alt={photo.alt[locale]} /></div>
           <figcaption>{photo.caption[locale]}</figcaption>
         </figure>}
       </div>

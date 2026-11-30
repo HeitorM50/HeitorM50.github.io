@@ -1,7 +1,6 @@
 import { site, type Locale } from '@/data/portfolio'
 import { Header } from './Header'
 import { HudLayer } from './hud/HudLayer'
-import { DuotoneFilter } from './hud/Duotone'
 import { ContraBackground } from './hud/ContraBackground'
 import { BootSequence } from './hud/BootSequence'
 import { HeroSection } from './home/HeroSection'
@@ -22,7 +21,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return <div className="page page--home">
     <BootSequence locale={locale} />
-    <DuotoneFilter />
     <ContraBackground word="HEITOR RICARDO" />
     <HudLayer />
     <Header locale={locale} alternateHref={pt ? '/en/' : '/'} />

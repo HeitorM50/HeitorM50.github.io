@@ -1,7 +1,6 @@
 import { caseHref, projectGroups, projects, site, type Locale } from '@/data/portfolio'
 import { pageHref } from '@/data/sections'
 import { Header } from './Header'
-import { DuotoneFilter } from './hud/Duotone'
 import { ContraBackground } from './hud/ContraBackground'
 import { HudHeader } from './hud/SectionHeader'
 import { Button, TextLink } from './hud/Button'
@@ -16,7 +15,6 @@ export function AllProjectsPage({ locale }: { locale: Locale }) {
   const pt = locale === 'pt'
   const home = pt ? '/' : '/en/'
   return <div className="page page--sub">
-    <DuotoneFilter />
     <ContraBackground word={pt ? 'PROJETOS' : 'PROJECTS'} />
     <Header locale={locale} alternateHref={pageHref.projects[pt ? 'en' : 'pt']} />
     <main id="conteudo" className="section archive-page" data-bg="liquid,melt" data-bg-word={pt ? 'PROJETOS' : 'PROJECTS'}>
