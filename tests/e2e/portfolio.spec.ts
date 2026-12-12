@@ -40,7 +40,7 @@ test('home exposes the recruiter journey', async ({ page }) => {
   await expect(page.locator('#inicio')).toContainText('FULL STACK // RUMO A AI ENGINEER')
   await expect(page.locator('.project-card[data-project-slug="hindsight"]').getByRole('link', { name: /Estudo de caso/ })).toHaveAttribute('href', '/projetos/hindsight/')
   await expect(page.locator('#inicio').getByRole('link', { name: /Currículo/ })).toHaveAttribute('href', '/cv.pdf')
-  await expect(page.locator('.project-card')).toHaveCount(6)
+  await expect(page.locator('.project-card')).toHaveCount(9)
   await expect(page.locator('.archive-card')).toHaveCount(0)
   await expect(page.locator('.see-all')).toHaveAttribute('href', '/projetos/')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -152,7 +152,7 @@ test('see all leads to a page listing every project in both languages', async ({
   for (const [path, title, home] of [['/projetos/', 'Todos os projetos', '/'], ['/en/projects/', 'All projects', '/en/']]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
-    await expect(page.locator('.archive-card')).toHaveCount(18)
+    await expect(page.locator('.archive-card')).toHaveCount(21)
     await expect(page.locator('.archive-card[data-project-slug="hindsight"]').getByRole('link', { name: /Estudo de caso|Case study/ })).toHaveAttribute('href', home === '/' ? '/projetos/hindsight/' : '/en/projects/hindsight/')
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
   }
