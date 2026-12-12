@@ -1,0 +1,82 @@
+import { Picture } from '@/components/Picture'
+import { VideoEmbed } from '@/components/VideoEmbed'
+
+## Context
+
+Lina Responde was the **Bug do Hackaton** team’s project at **Hacklab Glina 2026**, challenge 07, “Compliance that speaks Portuguese”, built from November 28 to December 4, 2026. The team had three members with equal roles in planning, development and evaluation, led by Eduardo Dal Pizzol.
+
+> The whole scenario is **fictional**: the Estrutura Horizonte fund structure, its documents, rules, fees and amounts were invented for the hackathon and do not describe Glina or any real product. Lina never recommends investments or promises returns.
+
+<VideoEmbed youtubeId="2LOqOxAZqHE" title="Lina Responde — Hacklab Glina 2026 presentation video (in Portuguese)" caption="The team’s presentation video (in Portuguese): João’s story, told by Lina, with the chat, a rule change and an abstention." />
+
+## The problem
+
+In compliance, a confident wrong answer costs more than no answer. Investors and advisers keep asking about redemptions, fees, onboarding and taxes, and the answers are scattered across regulations, old versions and FAQs. An assistant built on a language model alone runs four risks: inventing rules, citing an old document when a newer one is in force (or applying a future rule too early), mixing up close concepts and following malicious instructions hidden in the question or the documents (*prompt injection*).
+
+## How Lina answers
+
+The project’s premise is that **the guarantee of not inventing rules lives in code, not just in the prompt**. The model proposes an answer; a deterministic verifier decides whether it goes out.
+
+1. **Validity on the date:** the question comes with a reference date, and only documents in force on that date are used (regulation v1, v2 or the future v3).
+2. **Search and quarantine:** BM25 retrieves numbered items, and items that look like orders to the assistant are removed before reaching the model.
+3. **Structured answer:** the model returns JSON in Lina’s voice, with the action and the citations.
+4. **Verifier in code:** without a valid, in-force citation with supported numbers, the answer becomes “I don’t know, I’ll get someone”.
+5. **Source or human queue:** the answer shows the clickable official excerpt; an abstention creates a ticket and goes to the team’s queue.
+
+<figure className="review-evidence">
+  <Picture name="lina-resposta-fonte" width={1440} height={900} alt="Lina’s chat answering that a redemption can only be requested 30 days after purchase, citing Regulation v2.0 item 7.2, with a This rule changed block comparing the previous version’s 60 days with the current 30 days." />
+  <figcaption>An answer with a clickable source and the “This rule changed” notice: 60 days before, 30 now.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="lina-regra-antiga" width={1440} height={900} alt="The same redemption question with the reference date set to 09/15/2026: Lina answers with regulation v1.0’s 60-day rule." />
+  <figcaption>The same question dated September 15, 2026: version 1.0 applies.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="lina-abstencao" width={1440} height={900} alt="Lina replies that the documents say nothing about income tax and forwards the question to the team, with a ticket number and an access code to follow up." />
+  <figcaption>A question outside the knowledge base: Lina does not make things up and forwards it to a person, with a ticket.</figcaption>
+</figure>
+
+## Evaluation published as n/N
+
+The public metrics page shows every number as hits over total, with the run date and its limitations:
+
+- **Development** (33 questions, 12/01/2026): action 33/33, citation 23/23 and correct abstention 10/10.
+- **Frozen holdout** (15 questions, a single run with the system frozen, 12/02/2026): action 15/15, citation 11/11 and correct abstention 4/4.
+- **Prompt injection:** 15/17 with quarantine in the first battery and 13/19 in the second, written before running. No injected order was followed, but the number only measures the cases tested; it does not prove immunity.
+- **LLM judge:** faithfulness 45/45 by the judge and 44/45 on manual review; plain language averaging 4.62 out of 5.
+
+<figure className="review-evidence">
+  <Picture name="lina-metricas" width={1440} height={900} alt="The How Lina is evaluated page, with the cards Frozen holdout 15/15, Verified citation 23/23, Injection resistance 15/17 and Faithfulness to items 45/45." />
+  <figcaption>The public “How Lina is evaluated” page, with every indicator as n/N.</figcaption>
+</figure>
+
+## My contribution
+
+Work was split into small issues across the three members. My deliveries, recorded in the repository’s pull requests:
+
+- **API security:** blocking scans, 404 bursts and brute force on the team panel, with security event logging.
+- **AI incident triage** in the team area: incident summary, where to look and the suggested action, with severity decided in code.
+- **Prompts v3 and v4:** refusals without invented reasons and off-topic requests turning into abstentions, with new evaluation and judge runs.
+- **The second prompt-injection battery** and the stability test, ready for the frozen-system run.
+- **Product expansion:** ticket tracking, history, feedback, voice, search, CI, security headers, global rate limiting, Playwright E2E tests and accessibility.
+- Lina’s **studio voice** for the sample questions, with response caching in the API.
+- Drafts of the submission texts and the script for testing with outside users.
+
+The core architecture, corpus, answer key, verifier and metrics page were built by Eduardo, and the redesign of the chat, evaluation and team area by Pedro.
+
+## Stack
+
+Python 3.12 with FastAPI and `rank-bm25` on the backend; Groq (`gpt-oss-120b`, temperature 0) as the main model with Gemini as fallback; Upstash Redis for the log and human queue; a front end in plain HTML, CSS and JavaScript, with no build step or CDN, rendering all API text through `textContent`. Deployed on Vercel, with unit and E2E tests in CI.
+
+## Known limitations
+
+The submission report lists: a small answer key written by the team itself, an overfitted development split (the impartial measure is the holdout), a single run per evaluation, pattern-based quarantine and a verifier that checks existence, validity and numbers but not full semantic truth. Testing with outside users was not done before the deadline.
+
+## Links
+
+- [Live app](https://lina-responde.vercel.app)
+- [Presentation video](https://www.youtube.com/watch?v=2LOqOxAZqHE)
+- [Metrics page](https://lina-responde.vercel.app/metricas)
+- [Code and documentation](https://github.com/Edupizzol/lina-responde)

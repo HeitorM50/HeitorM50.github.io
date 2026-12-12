@@ -1,0 +1,74 @@
+import { Picture } from '@/components/Picture'
+
+## Contexto
+
+A Loja Dev foi o meu desafio técnico para uma vaga de **Desenvolvedor Full Stack Júnior (Node.js)**. O enunciado pedia uma aplicação full stack com pagamento integrado a um gateway indicado, em ambiente de testes. Escolhi o **Juntos Se Faz** e montei uma loja de produtos digitais (guias, templates e checklists para devs iniciantes) em torno de uma regra central: **um produto digital só pode ser baixado por quem pagou**.
+
+O cliente cria uma conta, compra, paga com Pix e acompanha o pedido. O download só é liberado com o pagamento aprovado e só para o dono do pedido.
+
+## A descoberta que mudou o desenho
+
+Ao estudar o gateway, descobri que **o ambiente de staging não guarda nada**: ele responde à criação de um pagamento, mas consultar esse pagamento depois não devolve o estado real. Ele também aceita qualquer ação, como estornar o que nunca foi pago, e não envia webhooks. Por isso:
+
+- **O PostgreSQL é a fonte da verdade.** O gateway executa as ações; o status vive no banco.
+- **A máquina de estados é nossa:** um pedido vai de *aguardando* para pago, recusado, falho, expirado ou cancelado, e de pago para estornado. Qualquer outra transição é recusada com `409 INVALID_TRANSITION`.
+- **O webhook é real; só o remetente é simulado.** O botão "simular pagamento" chama o gateway e envia o mesmo aviso que um gateway mandaria. O receptor confere a **assinatura HMAC-SHA256** do corpo exato, em tempo constante, e **ignora eventos repetidos** pelo `event_id`, com chave única no banco.
+
+<figure className="review-evidence">
+  <Picture name="lojadev-pedido" width={1400} height={1390} alt="Tela do pedido aguardando pagamento: trilha pedido, pagamento e download, QR code do Pix marcado como de teste, prazo de validade do Pix, botão para copiar o código e o simulador do gateway com pagamento aprovado ou recusado." />
+  <figcaption>Pedido aguardando pagamento: QR do Pix de teste, prazo de validade e o simulador do gateway.</figcaption>
+</figure>
+
+## Pagamento sem cobrança duplicada
+
+Num pagamento, a pior falha é cobrar duas vezes. O cliente do gateway desiste após 5 s e separa os erros: a loja **só tenta de novo quando é certo que nada foi processado** (falha de conexão antes do envio ou limite de requisições), no máximo duas vezes e com a mesma referência do pedido. Depois de um timeout ou de um erro 5xx, o Pix pode ter sido criado, então não repete. Aprovar, recusar, estornar e cancelar nunca se repetem sozinhos.
+
+Dois cliques ao mesmo tempo em "estornar" fariam o gateway devolver o dinheiro duas vezes. Estorno, cancelamento e simulação usam uma **trava por pedido** no PostgreSQL (`pg_try_advisory_xact_lock`): quem chega com a trava ocupada recebe `409` na hora, sem segurar conexão do banco.
+
+<figure className="review-evidence">
+  <Picture name="lojadev-meus-pedidos" width={1400} height={984} alt="Tela Meus pedidos com quatro compras e os selos de status Aguardando pagamento, Pago, Cancelado e Estornado." />
+  <figcaption>"Meus pedidos": cada compra com o selo de status e a linha do tempo das mudanças.</figcaption>
+</figure>
+
+## Validação no staging real
+
+Além dos testes com um gateway falso, um script faz **chamadas reais** ao staging da Juntos Se Faz e gera um relatório. Na última execução, **14 de 14 verificações** passaram, incluindo as que confirmam as limitações: consultar um pagamento recém-aprovado volta como pendente e estornar um pagamento recusado é aceito. Os testes E2E também rodam contra o staging real, inclusive no CI.
+
+## Testes e qualidade
+
+O projeto foi feito em **TDD a partir de casos de teste escritos em português**. Cada regra virou uma frase com código, como `PED-12 — Estornar um pedido recusado responde 409 e o status continua "recusado"`, aprovada antes da implementação. Cada caso virou um teste com exatamente o mesmo título, e um script falha se alguma regra ficar sem teste ou algum teste ficar sem regra. São **155 casos**, 154 automáticos e 1 de conferência visual.
+
+- **Teste de mutação:** estraguei o código de propósito, um defeito por vez (tirar a checagem de dono do pedido, aceitar assinatura errada, desligar a trava do estorno), para confirmar que o teste certo fica vermelho.
+- **Banco real nos testes,** com o pool limitado a 5 conexões, como numa máquina pequena. Isso revelou um bug de esgotamento de conexões que só aparecia no CI.
+- **E2E com Playwright** contra a imagem de produção atrás de um proxy: cadastro, compra, pagamento aprovado com o selo mudando sozinho, download, estorno bloqueando o download, conta demo e cancelamento.
+
+<figure className="review-evidence">
+  <Picture name="lojadev-catalogo-escuro" width={1400} height={875} alt="Catálogo da Loja Dev no tema escuro, com o destaque do mapa de estudos Node.js." />
+  <figcaption>Tema escuro: segue o sistema ou é escolhido no topo, sem piscar ao carregar.</figcaption>
+</figure>
+
+<figure className="review-evidence review-evidence--phone">
+  <Picture name="lojadev-celular" width={390} height={844} alt="Tela do pedido no celular, aguardando o pagamento Pix." />
+  <figcaption>Interface testada em 375 px e 1280 px.</figcaption>
+</figure>
+
+## Minha contribuição
+
+Projeto individual. Desenvolvi a API REST com Node.js, Express e TypeScript, documentada em OpenAPI/Swagger; as telas em EJS com CSS próprio; a integração com o gateway; o banco com Prisma e migrations; os testes; o deploy; e a documentação das decisões.
+
+## Deploy
+
+A aplicação roda numa **AWS EC2 `t3.micro`** em São Paulo com Docker Compose: **Caddy** com HTTPS automático, a aplicação e o PostgreSQL, com só o Caddy exposto. O tamanho da máquina foi escolhido **por medição**: no pior momento, a loja usa cerca de 650 MiB de 1 GiB.
+
+## Limitações reconhecidas
+
+- O Pix do staging **não pode ser pago**; o simulador faz o papel do banco e do gateway.
+- O status é atualizado por polling a cada 5 s; com mais usuários, valeria Server-Sent Events ou WebSocket.
+- O PostgreSQL roda em container na própria EC2; o próximo passo seria RDS com backup automático e os arquivos no S3 com URL assinada.
+- A imagem é montada no servidor; o ideal seria montar no CI e fazer deploy automático a cada merge.
+
+## Links
+
+- [Aplicação publicada](https://lojadev.duckdns.org): a tela de login tem o botão **entrar como demo**
+- [Documentação da API (Swagger)](https://lojadev.duckdns.org/api/docs/)
+- [Código e documentação](https://github.com/HeitorM50/loja-dev-juntosefaz)

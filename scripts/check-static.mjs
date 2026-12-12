@@ -19,7 +19,10 @@ const required = [
   'media/pmi-ibm-podium.avif', 'media/pmi-ibm-review.avif', 'media/pmi-ibm-feedback.avif',
   'media/hindsight-winner.webp', 'media/hindsight-winner.avif',
   'certificates/ibm-dev-day-bob-in-action.pdf', 'certificates/hackathon-pmi-df-2026.pdf',
-  'certificates/ifood-camp.pdf'
+  'certificates/ifood-camp.pdf',
+  'projetos/humanobill/index.html', 'en/projects/humanobill/index.html', 'media/humanobill-capa.webp', 'media/humanobill-capa.avif',
+  'projetos/lina-responde/index.html', 'en/projects/lina-responde/index.html', 'media/lina-chat.webp', 'media/lina-chat.avif',
+  'projetos/loja-dev/index.html', 'en/projects/loja-dev/index.html', 'media/lojadev-catalogo.webp', 'media/lojadev-catalogo.avif'
 ]
 const forbidden = ['media/scroll-reveal.mp4', 'media/logo.webp', 'media/logo.avif', 'vendor/gsap.min.js', 'vendor/metallic-paint.js', 'vendor/profile-card.css', 'vendor/embedded', 'media/logo-metallic.png', '_next/static/chunks', 'index.txt']
 

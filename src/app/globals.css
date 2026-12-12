@@ -728,6 +728,10 @@ h1, h2, h3, h4, h5 { color: var(--text); font-family: var(--font-display); font-
 .review-evidence--phone { max-width: 18rem; }
 .award-evidence img, .review-evidence img { width: 100%; border: 1px solid var(--white); }
 .award-evidence figcaption, .review-evidence figcaption { margin-top: var(--space-3); color: var(--text-meta); font-size: var(--fs-small); line-height: var(--lh-small); }
+.video-embed { margin: var(--space-6) 0; }
+.video-embed__frame { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--white); background: var(--bg); }
+.video-embed__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-embed figcaption { margin-top: var(--space-3); color: var(--text-meta); font-size: var(--fs-small); line-height: var(--lh-small); }
 .case-links { display: grid; gap: var(--space-4); padding-bottom: var(--space-9); }
 .case-links > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
 @media (min-width: 1024px) { .case-title-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); } }

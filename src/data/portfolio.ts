@@ -153,6 +153,29 @@ export const projects: Project[] = [
     ]
   },
   {
+    slug: 'humanobill', title: 'HumanoBill', year: '2026', featured: true,
+    contributors: ['HeitorM50'],
+    category: 'team', collaboration: 'solo', status: { pt: 'Hackathon · Hack Brasil 2026 · Pagamentos & finanças', en: 'Hackathon · Hack Brasil 2026 · Payments & finance' },
+    recognition: { pt: 'Finalista · Hack Brasil 2026', en: 'Finalist · Hack Brasil 2026' },
+    summary: {
+      pt: 'Lê a fatura de telecom, luz, banco ou cartão, explica cada linha em português claro, aponta cobranças indevidas com a base legal e entrega a contestação pronta. A IA só lê; quem decide é um motor de regras em Rust.',
+      en: 'Reads telecom, power, bank and credit card bills, explains each line in plain Portuguese, flags improper charges with their legal basis and hands over a ready-made dispute. The AI only reads; a Rust rules engine decides.'
+    },
+    role: {
+      pt: 'Construção individual: produto, motor de regras em Rust com base legal, extração com Gemini, API em Axum, front em React, testes, deploy e pitch. Na final, apresentei com o Eduardo Dal Pizzol.',
+      en: 'Built solo: product, Rust rules engine with legal basis, Gemini extraction, Axum API, React front end, tests, deployment and pitch. At the final, I presented with Eduardo Dal Pizzol.'
+    },
+    stack: ['Rust', 'Axum', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Gemini'],
+    cover: 'humanobill-capa', coverWidth: 1600, coverHeight: 1120,
+    links: { live: 'https://humanobill.vercel.app', source: 'https://github.com/HeitorM50/humanobill' },
+    metrics: [
+      { pt: 'Final: 9,5/10 no código', en: 'Final: 9.5/10 on code' },
+      { pt: '24 regras com base legal', en: '24 rules with legal basis' },
+      { pt: '874 testes em Rust', en: '874 Rust tests' },
+      { pt: '344 testes no front', en: '344 front-end tests' }
+    ]
+  },
+  {
     slug: 'pmi-sleep-5', organizationId: 'pmi-df', title: 'PMI Sleep 5 · Krilltech', year: '2026', featured: true,
     contributors: ['Edupizzol', 'guxvr', 'HeitorM50', 'Bappoz', 'pedruck'],
     category: 'team', collaboration: 'team', status: { pt: 'Hackathon · PMI-DF', en: 'Hackathon · PMI-DF' },
@@ -162,6 +185,27 @@ export const projects: Project[] = [
     stack: ['Product Model Canvas', 'React', 'TypeScript', 'Python'],
     cover: 'pmi-workspace', coverWidth: 1536, coverHeight: 1616,
     links: { source: 'https://github.com/guxvr/PMI-Sleep-5' }
+  },
+  {
+    slug: 'lina-responde', title: 'Lina Responde', year: '2026', featured: true,
+    contributors: ['Edupizzol', 'HeitorM50', 'pedruck'],
+    category: 'team', collaboration: 'team', status: { pt: 'Hackathon · Hacklab Glina 2026 · Desafio 07', en: 'Hackathon · Hacklab Glina 2026 · Challenge 07' },
+    summary: {
+      pt: 'Assistente de compliance que responde dúvidas de investidores em português simples, só com os documentos vigentes na data da pergunta, cita o item de cada resposta e encaminha a um humano o que não tem evidência. Cenário fictício.',
+      en: 'A compliance assistant that answers investor questions in plain Portuguese using only the documents in force on the question’s date, cites the item behind every answer and hands anything without evidence to a human. Fictional scenario.'
+    },
+    role: {
+      pt: 'Em equipe de três: segurança da API, triagem de incidentes com IA, prompts v3 e v4, segunda bateria de prompt injection, protocolo, voz, CI, testes E2E e acessibilidade.',
+      en: 'In a three-person team: API security, AI incident triage, prompts v3 and v4, the second prompt-injection battery, protocol tracking, voice, CI, E2E tests and accessibility.'
+    },
+    stack: ['Python', 'FastAPI', 'BM25', 'Groq', 'Gemini', 'Redis', 'Playwright'],
+    cover: 'lina-chat', coverWidth: 1440, coverHeight: 900,
+    links: { live: 'https://lina-responde.vercel.app', source: 'https://github.com/Edupizzol/lina-responde' },
+    metrics: [
+      { pt: 'Holdout congelado: 15/15', en: 'Frozen holdout: 15/15' },
+      { pt: 'Citação verificada: 23/23', en: 'Verified citations: 23/23' },
+      { pt: 'Injection: 15/17 com quarentena', en: 'Injection: 15/17 with quarantine' }
+    ]
   },
   {
     slug: 'logos-autou', title: 'Logos · Central de Incidentes', year: '2026', featured: true,
@@ -182,6 +226,26 @@ export const projects: Project[] = [
       { pt: '204 testes na API', en: '204 API tests' },
       { pt: '308 testes no front', en: '308 front-end tests' },
       { pt: '13 cenários ponta a ponta', en: '13 end-to-end scenarios' }
+    ]
+  },
+  {
+    slug: 'loja-dev', title: 'Loja Dev · Pix com Juntos Se Faz', year: '2026', featured: true,
+    contributors: ['HeitorM50'],
+    category: 'personal', collaboration: 'solo', status: { pt: 'Desafio técnico · Processo seletivo Full Stack Júnior (Node.js)', en: 'Technical challenge · Junior Full Stack (Node.js) hiring process' },
+    summary: {
+      pt: 'Loja de produtos digitais com pagamento Pix pelo gateway Juntos Se Faz (staging): o download só é liberado depois do pagamento aprovado, com máquina de estados própria, webhook assinado e nova tentativa que nunca arrisca cobrança duplicada.',
+      en: 'A digital products store with Pix payments through the Juntos Se Faz gateway (staging): downloads unlock only after approval, backed by its own state machine, a signed webhook and retries that never risk a double charge.'
+    },
+    role: {
+      pt: 'Projeto individual: API, telas, integração com o gateway, testes em TDD, deploy na AWS e documentação, entregues como desafio técnico de um processo seletivo.',
+      en: 'Solo project: API, pages, gateway integration, test-driven development, AWS deployment and documentation, delivered as a hiring-process technical challenge.'
+    },
+    stack: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'Docker', 'AWS'],
+    cover: 'lojadev-catalogo', coverWidth: 1440, coverHeight: 900,
+    links: { live: 'https://lojadev.duckdns.org', source: 'https://github.com/HeitorM50/loja-dev-juntosefaz' },
+    metrics: [
+      { pt: '155 casos de teste em TDD', en: '155 test cases, test-first' },
+      { pt: '14/14 verificações no staging real', en: '14/14 checks on the real staging' }
     ]
   },
   {

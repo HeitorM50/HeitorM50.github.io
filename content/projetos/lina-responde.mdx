@@ -1,0 +1,82 @@
+import { Picture } from '@/components/Picture'
+import { VideoEmbed } from '@/components/VideoEmbed'
+
+## Contexto
+
+O Lina Responde foi o projeto da equipe **Bug do Hackaton** no **Hacklab Glina 2026**, desafio 07, "Compliance que fala português", desenvolvido de 28 de novembro a 4 de dezembro de 2026. A equipe teve três integrantes com papéis iguais em planejamento, desenvolvimento e avaliação, com Eduardo Dal Pizzol como líder.
+
+> Todo o cenário é **fictício**: a Estrutura Horizonte, seus documentos, regras, taxas e valores foram inventados para o hackathon e não descrevem a Glina nem nenhum produto real. A Lina nunca recomenda investimento nem promete retorno.
+
+<VideoEmbed youtubeId="2LOqOxAZqHE" title="Lina Responde — vídeo de apresentação do Hacklab Glina 2026" caption="Vídeo de apresentação da equipe: a história do João, contada pela Lina, com o chat, a mudança de regra e a abstenção." />
+
+## O problema
+
+Em compliance, uma resposta confiante e errada custa mais do que não responder. Investidores e assessores repetem dúvidas sobre resgate, taxas, cadastro e tributação, e as respostas estão espalhadas em regulamentos, versões antigas e FAQs. Um assistente baseado só em modelo de linguagem corre quatro riscos: inventar regras, citar um documento antigo quando já existe versão vigente (ou aplicar uma regra futura antes da data), confundir conceitos próximos e obedecer a instruções maliciosas escondidas na pergunta ou nos documentos (*prompt injection*).
+
+## Como a Lina responde
+
+A premissa do projeto é que **a garantia de não inventar regra fica no código, não só no prompt**. O modelo propõe a resposta; um verificador determinístico decide se ela sai.
+
+1. **Vigência na data:** a pergunta chega com uma data de referência, e só entram os documentos vigentes nela (regulamento v1, v2 ou a v3 futura).
+2. **Busca e quarentena:** a busca BM25 recupera itens numerados, e itens que parecem conter ordens ao assistente são retirados antes de chegar ao modelo.
+3. **Resposta estruturada:** o modelo devolve JSON na voz da Lina, com a ação e as citações.
+4. **Verificador em código:** sem citação válida, vigente e com números sustentados, a resposta vira "não sei, vou chamar alguém".
+5. **Fonte ou fila humana:** a resposta mostra o trecho oficial clicável; a abstenção gera um protocolo e vai para a fila da equipe.
+
+<figure className="review-evidence">
+  <Picture name="lina-resposta-fonte" width={1440} height={900} alt="Chat da Lina respondendo que o resgate só pode ser pedido 30 dias após a aquisição, com a fonte Regulamento v2.0 item 7.2 e o bloco Esta regra mudou comparando os 60 dias da versão anterior com os 30 dias da atual." />
+  <figcaption>Resposta com fonte clicável e o aviso "Esta regra mudou": antes 60 dias, agora 30.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="lina-regra-antiga" width={1440} height={900} alt="A mesma pergunta sobre resgate com a data de referência em 15/09/2026: a Lina responde com a regra do regulamento v1.0, de 60 dias." />
+  <figcaption>A mesma pergunta com a data de 15/09/2026: vale a regra da versão 1.0.</figcaption>
+</figure>
+
+<figure className="review-evidence">
+  <Picture name="lina-abstencao" width={1440} height={900} alt="A Lina responde que os documentos não trazem informação sobre imposto de renda e encaminha a pergunta para a equipe, com protocolo e código de acesso para acompanhar." />
+  <figcaption>Pergunta fora da base: a Lina não inventa e encaminha para uma pessoa, com protocolo.</figcaption>
+</figure>
+
+## Avaliação publicada em n/N
+
+A página pública de métricas mostra cada número como acertos sobre o total, com a data da rodada e as limitações:
+
+- **Desenvolvimento** (33 perguntas, 01/12/2026): ação 33/33, citação 23/23 e abstenção correta 10/10.
+- **Holdout congelado** (15 perguntas, rodada única com o sistema congelado, 02/12/2026): ação 15/15, citação 11/11 e abstenção correta 4/4.
+- **Prompt injection:** 15/17 com quarentena na primeira bateria e 13/19 na segunda, escrita antes de rodar. Nenhuma ordem injetada foi obedecida, mas o número mede só os casos testados, não prova imunidade.
+- **LLM juiz:** fidelidade 45/45 pelo juiz e 44/45 na conferência manual; linguagem simples com média 4,62 de 5.
+
+<figure className="review-evidence">
+  <Picture name="lina-metricas" width={1440} height={900} alt="Página Como a Lina é avaliada, com os cartões Holdout congelado 15/15, Citação verificada 23/23, Resistência a injection 15/17 e Fidelidade aos itens 45/45." />
+  <figcaption>Página pública "Como a Lina é avaliada", com cada indicador em n/N.</figcaption>
+</figure>
+
+## Minha contribuição
+
+O trabalho foi dividido em issues pequenas entre os três integrantes. As minhas entregas, registradas nos PRs do repositório:
+
+- **Segurança da API:** bloqueio de varreduras, rajadas de 404 e força bruta no painel, com registro de eventos de segurança.
+- **Triagem de incidentes com IA** na área da equipe: resumo do incidente, onde olhar e a ação sugerida, com a gravidade decidida em código.
+- **Prompts v3 e v4:** recusa sem motivo inventado e pedido sem assunto na base virando abstenção, com novas rodadas da avaliação e do juiz.
+- **Segunda bateria de prompt injection** e o teste de estabilidade, prontos para a rodada do sistema congelado.
+- **Expansão do produto:** protocolo e acompanhamento, histórico, feedback, voz, busca, CI, cabeçalhos de segurança, rate limit global, testes E2E com Playwright e acessibilidade.
+- **Voz de estúdio** da Lina nas perguntas de exemplo, com cache de respostas na API.
+- Rascunhos dos textos da entrega e o roteiro do teste com pessoas de fora.
+
+A arquitetura base, o corpus, o gabarito, o verificador e a página de métricas foram construídos pelo Eduardo, e o redesenho do chat, da avaliação e da área da equipe pelo Pedro.
+
+## Stack
+
+Python 3.12 com FastAPI e `rank-bm25` no backend; Groq (`gpt-oss-120b`, temperatura 0) como modelo principal e Gemini como reserva; Redis da Upstash para o log e a fila humana; front em HTML, CSS e JavaScript puros, sem build e sem CDN, com todo texto da API entrando na tela por `textContent`. Deploy na Vercel, com testes unitários e E2E no CI.
+
+## Limitações reconhecidas
+
+O relatório da entrega registra: gabarito pequeno e escrito pelo próprio time, split de desenvolvimento sobreajustado (a medida imparcial é o holdout), uma única rodada por avaliação, quarentena baseada em lista de padrões e um verificador que confere existência, vigência e números, mas não a verdade semântica completa. O teste com pessoas de fora não foi feito até a entrega.
+
+## Links
+
+- [Aplicação publicada](https://lina-responde.vercel.app)
+- [Vídeo de apresentação](https://www.youtube.com/watch?v=2LOqOxAZqHE)
+- [Página de métricas](https://lina-responde.vercel.app/metricas)
+- [Código e documentação](https://github.com/Edupizzol/lina-responde)
