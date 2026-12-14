@@ -176,17 +176,6 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: 'pmi-sleep-5', organizationId: 'pmi-df', title: 'PMI Sleep 5 · Krilltech', year: '2026', featured: true,
-    contributors: ['Edupizzol', 'guxvr', 'HeitorM50', 'Bappoz', 'pedruck'],
-    category: 'team', collaboration: 'team', status: { pt: 'Hackathon · PMI-DF', en: 'Hackathon · PMI-DF' },
-    recognition: { pt: '1º lugar · Avaliação técnica independente IBM', en: '1st place · Independent IBM technical evaluation' },
-    summary: { pt: 'Workspace de análise de crédito que reúne cliente, operação e evidências para apoiar a revisão humana. 1º lugar na avaliação técnica independente da IBM, realizada após o hackathon. Demonstração com dados simulados.', en: 'A credit analysis workspace bringing together customers, operations and evidence to support human review. 1st place in IBM’s independent technical evaluation, held after the hackathon. Demonstration with simulated data.' },
-    role: { pt: 'Concepção do produto e das regras de negócio, Product Model Canvas e roteiro do pitch, com participação na implementação em equipe.', en: 'Product concept and business rules, Product Model Canvas and pitch script, with contributions to implementation alongside the team.' },
-    stack: ['Product Model Canvas', 'React', 'TypeScript', 'Python'],
-    cover: 'pmi-workspace', coverWidth: 1536, coverHeight: 1616,
-    links: { source: 'https://github.com/guxvr/PMI-Sleep-5' }
-  },
-  {
     slug: 'lina-responde', title: 'Lina Responde', year: '2026', featured: true,
     contributors: ['Edupizzol', 'HeitorM50', 'pedruck'],
     category: 'team', collaboration: 'team', status: { pt: 'Hackathon · Hacklab Glina 2026 · Desafio 07', en: 'Hackathon · Hacklab Glina 2026 · Challenge 07' },
@@ -206,6 +195,23 @@ export const projects: Project[] = [
       { pt: 'Citação verificada: 23/23', en: 'Verified citations: 23/23' },
       { pt: 'Injection: 15/17 com quarentena', en: 'Injection: 15/17 with quarantine' }
     ]
+  },
+  {
+    slug: 'coops', title: 'CoOps', year: '2025', featured: true,
+    contributors: ['cadumotta', 'guxvr', 'HeitorM50', 'pedruck', 'pedrogrocha13'],
+    category: 'team', collaboration: 'team',
+    summary: {
+      pt: 'Plataforma de métricas de colaboração no GitHub, com dashboards em D3 e síntese dos dados por IA.',
+      en: 'A GitHub collaboration analytics platform with D3 dashboards and AI-assisted data summaries.'
+    },
+    role: {
+      pt: 'Pipeline de dados em camadas, interface React, testes e seis pipelines de CI/CD em equipe Scrum.',
+      en: 'Layered data pipeline, React UI, tests and six CI/CD pipelines in a Scrum team.'
+    },
+    stack: ['Python', 'React', 'TypeScript', 'D3.js', 'GitHub Actions'],
+    cover: 'coops', coverWidth: 1568, coverHeight: 780,
+    links: { live: 'https://unb-mds.github.io/2025-2-Squad-01/', source: 'https://github.com/unb-mds/2025-2-Squad-01' },
+    metrics: [{ pt: 'Pipeline: 4 h → 30 s', en: 'Pipeline: 4 h → 30 s' }, { pt: '47 commits meus', en: '47 commits by me' }]
   },
   {
     slug: 'logos-autou', title: 'Logos · Central de Incidentes', year: '2026', featured: true,
@@ -266,21 +272,15 @@ export const projects: Project[] = [
     metrics: [{ pt: 'Produto em produção', en: 'Production product' }, { pt: '66 commits meus', en: '66 commits by me' }]
   },
   {
-    slug: 'coops', title: 'CoOps', year: '2025', featured: true,
-    contributors: ['cadumotta', 'guxvr', 'HeitorM50', 'pedruck', 'pedrogrocha13'],
-    category: 'team', collaboration: 'team',
-    summary: {
-      pt: 'Plataforma de métricas de colaboração no GitHub, com dashboards em D3 e síntese dos dados por IA.',
-      en: 'A GitHub collaboration analytics platform with D3 dashboards and AI-assisted data summaries.'
-    },
-    role: {
-      pt: 'Pipeline de dados em camadas, interface React, testes e seis pipelines de CI/CD em equipe Scrum.',
-      en: 'Layered data pipeline, React UI, tests and six CI/CD pipelines in a Scrum team.'
-    },
-    stack: ['Python', 'React', 'TypeScript', 'D3.js', 'GitHub Actions'],
-    cover: 'coops', coverWidth: 1568, coverHeight: 780,
-    links: { live: 'https://unb-mds.github.io/2025-2-Squad-01/', source: 'https://github.com/unb-mds/2025-2-Squad-01' },
-    metrics: [{ pt: 'Pipeline: 4 h → 30 s', en: 'Pipeline: 4 h → 30 s' }, { pt: '47 commits meus', en: '47 commits by me' }]
+    slug: 'pmi-sleep-5', organizationId: 'pmi-df', title: 'PMI Sleep 5 · Krilltech', year: '2026', featured: true,
+    contributors: ['Edupizzol', 'guxvr', 'HeitorM50', 'Bappoz', 'pedruck'],
+    category: 'team', collaboration: 'team', status: { pt: 'Hackathon · PMI-DF', en: 'Hackathon · PMI-DF' },
+    recognition: { pt: '1º lugar · Avaliação técnica independente IBM', en: '1st place · Independent IBM technical evaluation' },
+    summary: { pt: 'Workspace de análise de crédito que reúne cliente, operação e evidências para apoiar a revisão humana. 1º lugar na avaliação técnica independente da IBM, realizada após o hackathon. Demonstração com dados simulados.', en: 'A credit analysis workspace bringing together customers, operations and evidence to support human review. 1st place in IBM’s independent technical evaluation, held after the hackathon. Demonstration with simulated data.' },
+    role: { pt: 'Concepção do produto e das regras de negócio, Product Model Canvas e roteiro do pitch, com participação na implementação em equipe.', en: 'Product concept and business rules, Product Model Canvas and pitch script, with contributions to implementation alongside the team.' },
+    stack: ['Product Model Canvas', 'React', 'TypeScript', 'Python'],
+    cover: 'pmi-workspace', coverWidth: 1536, coverHeight: 1616,
+    links: { source: 'https://github.com/guxvr/PMI-Sleep-5' }
   },
   {
     slug: 'extracao-rda', organizationId: 'mcti', title: 'ExtracaoRDA', year: '2025', featured: true,
