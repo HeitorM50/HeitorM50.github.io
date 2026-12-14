@@ -144,7 +144,7 @@ export const projects: Project[] = [
       en: 'A/B experiment, comparison UI, React foundation, three detectors and static CI deployment.'
     },
     stack: ['TypeScript', 'React', 'Vite', 'Vitest', 'GitHub Actions'],
-    cover: 'hindsight', coverWidth: 1400, coverHeight: 875,
+    cover: 'hindsight-banner', coverWidth: 1280, coverHeight: 640,
     links: { live: 'https://heitorm50.github.io/OsBiruBob/', source: 'https://github.com/HeitorM50/OsBiruBob' },
     metrics: [
       { pt: '−25,9% de overhead fixo', en: '−25.9% fixed overhead' },
@@ -166,7 +166,7 @@ export const projects: Project[] = [
       en: 'Built solo: product, Rust rules engine with legal basis, Gemini extraction, Axum API, React front end, tests, deployment and pitch. At the final, I presented with Eduardo Dal Pizzol.'
     },
     stack: ['Rust', 'Axum', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Gemini'],
-    cover: 'humanobill-capa', coverWidth: 1600, coverHeight: 1120,
+    cover: 'humanobill-banner', coverWidth: 1280, coverHeight: 640,
     links: { live: 'https://humanobill.vercel.app', source: 'https://github.com/HeitorM50/humanobill' },
     metrics: [
       { pt: 'Final: 9,5/10 no código', en: 'Final: 9.5/10 on code' },
@@ -209,7 +209,7 @@ export const projects: Project[] = [
       en: 'Layered data pipeline, React UI, tests and six CI/CD pipelines in a Scrum team.'
     },
     stack: ['Python', 'React', 'TypeScript', 'D3.js', 'GitHub Actions'],
-    cover: 'coops', coverWidth: 1568, coverHeight: 780,
+    cover: 'coops-banner', coverWidth: 1280, coverHeight: 640,
     links: { live: 'https://unb-mds.github.io/2025-2-Squad-01/', source: 'https://github.com/unb-mds/2025-2-Squad-01' },
     metrics: [{ pt: 'Pipeline: 4 h → 30 s', en: 'Pipeline: 4 h → 30 s' }, { pt: '47 commits meus', en: '47 commits by me' }]
   },
@@ -226,7 +226,7 @@ export const projects: Project[] = [
       en: 'Solo project: API, interface, tests, deployment and decision records, delivered as the technical case for AutoU’s hiring process.'
     },
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'TanStack Query'],
-    cover: 'logos-triagem-escuro', coverWidth: 1440, coverHeight: 900,
+    cover: 'logos-banner', coverWidth: 1280, coverHeight: 640,
     links: { live: 'https://logos-incidentes.vercel.app', source: 'https://github.com/HeitorM50/logos-incidentes' },
     metrics: [
       { pt: '204 testes na API', en: '204 API tests' },
@@ -247,7 +247,7 @@ export const projects: Project[] = [
       en: 'Solo project: API, pages, gateway integration, test-driven development, AWS deployment and documentation, delivered as a hiring-process technical challenge.'
     },
     stack: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'Docker', 'AWS'],
-    cover: 'lojadev-catalogo', coverWidth: 1440, coverHeight: 900,
+    cover: 'lojadev-banner', coverWidth: 1280, coverHeight: 640,
     links: { live: 'https://lojadev.duckdns.org', source: 'https://github.com/HeitorM50/loja-dev-juntosefaz' },
     metrics: [
       { pt: '155 casos de teste em TDD', en: '155 test cases, test-first' },
@@ -295,7 +295,7 @@ export const projects: Project[] = [
       en: 'A solo project conceived and built during my MCTI internship, outside the team scope.'
     },
     stack: ['Python', 'PyQt', 'PyInstaller', 'pytest'],
-    cover: 'extracao-rda', coverWidth: 867, coverHeight: 497,
+    cover: 'extracao-rda-banner', coverWidth: 1280, coverHeight: 640,
     links: {},
     metrics: [{ pt: '0 transcrição manual', en: '0 manual transcription' }, { pt: 'Validação cruzada', en: 'Cross-validation' }]
   },
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     category: 'personal', collaboration: 'solo',
     summary: { pt: 'Servidor MCP local que consulta notas e recupera decisões passadas de projeto.', en: 'A local MCP server that queries notes and retrieves past project decisions.' },
     role: { pt: 'Projeto pessoal, com busca e embeddings locais e sem chave de API.', en: 'Personal project with local search and embeddings and no API key.' },
-    stack: ['TypeScript', 'RAG', 'MCP'], cover: 'dev-second-brain', coverWidth: 1200, coverHeight: 750,
+    stack: ['TypeScript', 'RAG', 'MCP'], cover: 'dev-second-brain-banner', coverWidth: 1280, coverHeight: 640,
     links: { source: 'https://github.com/HeitorM50/dev-second-brain' }
   },
   {
