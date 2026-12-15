@@ -152,7 +152,7 @@ test('see all leads to a page listing every project in both languages', async ({
   for (const [path, title, home] of [['/projetos/', 'Todos os projetos', '/'], ['/en/projects/', 'All projects', '/en/']]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
-    await expect(page.locator('.archive-card')).toHaveCount(21)
+    await expect(page.locator('.archive-card')).toHaveCount(22)
     await expect(page.locator('.archive-card[data-project-slug="hindsight"]').getByRole('link', { name: /Estudo de caso|Case study/ })).toHaveAttribute('href', home === '/' ? '/projetos/hindsight/' : '/en/projects/hindsight/')
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
   }
@@ -204,7 +204,7 @@ test('extension certificates show highlights first and expand on demand', async 
   await more.locator('summary').click()
   await expect(more.locator('li')).toHaveCount(4)
   await expect(more.locator('li').first()).toBeVisible()
-  await expect(page.locator('#certificados .badge .barcode')).toHaveCount(12)
+  await expect(page.locator('#certificados .badge .barcode')).toHaveCount(13)
 })
 
 test.describe('scroll scenes', () => {

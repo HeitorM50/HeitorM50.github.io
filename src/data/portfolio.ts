@@ -317,6 +317,22 @@ export const projects: Project[] = [
     links: { source: 'https://github.com/HeitorM50/dev-second-brain' }
   },
   {
+    slug: 'spendproof', title: 'SpendProof', year: '2026', featured: false,
+    contributors: ['Edupizzol', 'HeitorM50'],
+    category: 'team', collaboration: 'pair', status: { pt: 'Hackathon · Agent Stack 48 (lablab.ai)', en: 'Hackathon · Agent Stack 48 (lablab.ai)' },
+    summary: {
+      pt: 'Servidor MCP e agente sobre dados oficiais de gasto público (EUA e Brasil): cada número sai com um recibo verificável, e um verificador confere a resposta final contra os recibos.',
+      en: 'An MCP server and agent over official public-spending data (US and Brazil): every number comes with a verifiable receipt, and a checker matches the final answer against those receipts.'
+    },
+    role: {
+      pt: 'Em dupla com o Eduardo Dal Pizzol, fiz o lado do agente: núcleo com aprovação humana do plano, cálculos no sandbox Sandcovery, backend HTTP com SSE, interface de apoio e Gemini via Vertex AI com troca de modelo quando a cota acaba.',
+      en: 'Working as a pair with Eduardo Dal Pizzol, I built the agent side: the core with human approval of the plan, calculations in a Sandcovery sandbox, an HTTP backend with SSE, the fallback UI and Gemini via Vertex AI with model switching when quota runs out.'
+    },
+    stack: ['Python', 'FastAPI', 'MCP', 'Gemini', 'Sandcovery'],
+    cover: 'spendproof-banner', coverWidth: 1280, coverHeight: 640,
+    links: { live: 'https://6biegq1di8ull55kn3mfm97pq.nativelyai.app', source: 'https://github.com/Edupizzol/agent-stack-48' }
+  },
+  {
     slug: 'rbtree-db', title: 'rbtree-db', year: '2026', featured: false,
     contributors: ['HeitorM50', 'Bappoz'],
     category: 'academic', collaboration: 'pair',

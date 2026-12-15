@@ -8,6 +8,8 @@
 - Extensão UnB 2026 (PyTorch, Código Seguro, Mesa Redonda de Programação Competitiva, XIV Maratona UnB de Programação): certificados DEX/SIGAA emitidos em 15/10/2026, fornecidos pelo proprietário. Datas e cargas horárias são as do documento. Os PDFs não são publicados porque exibem o CPF.
 - Certificações IBM (Bob v2 Developer – Associate e Artificial Intelligence v1 – Associate): perfil do LinkedIn do proprietário, consultado em 10/11/2026, com os links de verificação do Credly. Mês e ano conforme o LinkedIn (out. 2026); sem PDF publicado.
 - IBM Dev Day, PMI-DF e iFood CAMP: PDFs originais de participação em `public/certificates/`. As datas são dos eventos, não datas de emissão. O iFood CAMP não informa o ano; não deduzir pelo nome ou data do arquivo. O original do PMI tem uma repetição no nome do participante e é preservado sem alteração.
+- Introduction to Model Context Protocol (Anthropic · Claude Academy): badge em PDF fornecido pelo proprietário, emitido em 15/12/2026, com o link de verificação impresso no documento. PDF não publicado.
+- Agent Stack 48 · AI Agents & Tools Hackathon (lablab.ai): certificado de conclusão fornecido pelo proprietário, evento de 11 a 13/12/2026. Publicado em `public/certificates/` só recomprimido (sem alterar o conteúdo). Resultado do hackathon ainda não divulgado em 15/12/2026; não declarar colocação. Logo recortado do próprio certificado.
 
 ## Equipes
 
@@ -17,6 +19,7 @@
 - [PMI Sleep 5](https://github.com/guxvr/PMI-Sleep-5): quatro perfis no histórico público, mais Heitor, cuja contribuição de produto/pitch e trabalho integrado por outras contas estão documentados no portfólio.
 - [Crianex](https://github.com/mdsreq-fga-unb/REQ-2026.1-T02-Crianex-): seis integrantes de desenvolvimento do README. Cliente e professor não entram automaticamente como desenvolvedores.
 - [CoOps](https://github.com/unb-mds/2025-2-Squad-01): cinco integrantes da seção Equipe do README; autores de commits fora dessa equipe não entram automaticamente.
+- [SpendProof](https://github.com/Edupizzol/agent-stack-48): dupla Eduardo Dal Pizzol e Heitor, conforme o histórico do repositório. A contribuição de Heitor (lado do agente) segue os commits dele.
 - Projetos EDA2 G18: HeitorM50 e Bappoz. IA2 BloodMNIST: HeitorM50 e guxvr.
 - Projetos individuais já identificados no catálogo: Heitor. Equipes sem nomes documentados permanecem sem lista, sem presumir autoria individual.
 

@@ -6,6 +6,7 @@ export const organizations = {
   unbaja: { name: 'UnBaja SAE', image: 'unbaja.webp', surface: 'dark', wide: false },
   anthropic: { name: 'Anthropic', image: 'anthropic.svg', surface: 'light', wide: false },
   ifood: { name: 'iFood', image: 'ifood.webp', surface: 'light', wide: false },
+  lablab: { name: 'lablab.ai', image: 'lablab.webp', surface: 'dark', wide: false },
 } as const
 
 export type OrganizationId = keyof typeof organizations

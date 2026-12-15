@@ -41,6 +41,12 @@ export const certificates: Certificate[] = [
     date: { pt: 'nov. 2026', en: 'Nov 2026' },
     credential: 'https://verify.skilljar.com/c/oc6455uh8n8t'
   },
+  {
+    id: 'claude-intro-mcp', category: 'courses',
+    title: { pt: 'Introduction to Model Context Protocol', en: 'Introduction to Model Context Protocol' }, organizationId: 'anthropic', issuer: 'Anthropic · Claude Academy',
+    date: { pt: 'dez. 2026', en: 'Dec 2026' },
+    credential: 'https://academy.claude.com/verify/4ad29ef77ff3baf5b0165e486f9db8de'
+  },
   { id: 'claude-101', category: 'courses', title: { pt: 'Claude 101', en: 'Claude 101' }, organizationId: 'anthropic', issuer: 'Anthropic' },
   { id: 'claude-cowork', category: 'courses', title: { pt: 'Introduction to Claude Cowork', en: 'Introduction to Claude Cowork' }, organizationId: 'anthropic', issuer: 'Anthropic' },
   {
@@ -54,6 +60,12 @@ export const certificates: Certificate[] = [
     title: { pt: 'Hackathon PMI-DF 2026', en: 'Hackathon PMI-DF 2026' }, organizationId: 'pmi-df', issuer: 'Student Club · PMI-DF',
     date: { pt: '11–12 set. 2026', en: '11–12 Sep 2026' }, hours: 11,
     document: '/certificates/hackathon-pmi-df-2026.pdf'
+  },
+  {
+    id: 'agent-stack-48', category: 'participation',
+    title: { pt: 'Agent Stack 48 · AI Agents & Tools Hackathon', en: 'Agent Stack 48 · AI Agents & Tools Hackathon' }, organizationId: 'lablab', issuer: 'lablab.ai',
+    date: { pt: '11–13 dez. 2026', en: '11–13 Dec 2026' },
+    document: '/certificates/agent-stack-48-hackathon.pdf'
   },
   {
     id: 'ifood-camp', category: 'participation',
