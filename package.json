@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "python3 -m http.server 8123 --directory site",
     "gera": "python3 gerador/gera.py",
+    "assa": "node gerador/assa.mjs",
     "test": "node testes/site.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.11.0",
+    "meshoptimizer": "^1.3.0",
     "playwright": "^1.57.0"
   }
 }

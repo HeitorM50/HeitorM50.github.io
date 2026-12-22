@@ -2,6 +2,7 @@
 import * as T from './three.module.min.js';
 import Lenis from './lenis.js';
 import {montar} from './pecas.js';
+import {carregar} from './malha.js';
 import {uni,posfx,soProfundidade} from './tinta.js';
 
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -49,10 +50,12 @@ function amostra(t){
 
 const ANC=[null,null,V(-.33,.62,-.05),V(-.27,.17,.72),V(-.6,-.27,-.12),V(0,-1.12,.28),V(-.1,-1.26,-.66),V(-.1,-1.8,.4)];
 
-export function iniciar(){
+const respira=()=>new Promise(r=>setTimeout(r));
+export async function iniciar(){
   const cv=$('#cena');
   let rd;try{rd=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'})}catch{return false}
   rd.outputColorSpace=T.LinearSRGBColorSpace;rd.setClearColor(0,0);rd.autoClear=true;
+  await carregar();await respira();
   const cena=new T.Scene(),{raiz,anim,explodir}=montar();cena.add(raiz);
   const cam=new T.PerspectiveCamera(30,1,.06,40),solC=new T.OrthographicCamera(-1,1,1,-1,.1,16);
   const alvo=new T.WebGLRenderTarget(4,4,{count:2,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthTexture:new T.DepthTexture(4,4,T.UnsignedIntType)});
@@ -60,25 +63,28 @@ export function iniciar(){
   const S=1536,sombra=new T.WebGLRenderTarget(S,S,{depthTexture:new T.DepthTexture(S,S,T.UnsignedIntType)});
   const fx=posfx(),prof=soProfundidade();fx.mat.uniforms.tCor.value=alvo.textures[0];fx.mat.uniforms.tInfo.value=alvo.textures[1];fx.mat.uniforms.tProf.value=alvo.depthTexture;fx.mat.uniforms.uPerto.value=cam.near;fx.mat.uniforms.uLonge.value=cam.far;
   const AB=window.__ab??={};let repouso=1;
-  let W=1,H=1,dpr=1,estreito=false,traco=1.2,esc=1,piso=1,quieta=0,nq=0;
+  let W=1,H=1,dpr=1,estreito=false,traco=1.2,esc=1,piso=1,quieta=0,chao=.75;
   // custo da GPU por pixel, medido ao abrir; define a escala inicial em movimento e em repouso
-  let porPx=0,alvoMs=16.7,teto=1;
+  let porPx=0,alvoMs=16.7,teto=1,nativo=1;
   const planeja=()=>{if(!porPx)return;const c=porPx*W*H*dpr*dpr,cabe=ms=>Math.sqrt(ms/c);
-    piso=T.MathUtils.clamp(cabe(alvoMs*.6),cabe(alvoMs*.85)<.75?.6:.75,1);repouso=T.MathUtils.clamp(cabe(14),.75,1);teto=1};
+    nativo=Math.min(1,Math.max(1,devicePixelRatio||1)/dpr);if(nativo>.96)nativo=1;chao=Math.max(.6,.75*nativo);piso=Math.min(nativo,T.MathUtils.clamp(cabe(alvoMs*.6),cabe(alvoMs*.85)<chao?Math.max(.5,.6*nativo):chao,1));repouso=T.MathUtils.clamp(cabe(14),.75,1);teto=nativo};
   const medir=()=>{W=innerWidth;H=innerHeight;estreito=W<860;// tela pequena ganha pixels extras para o traço ficar liso; tela grande tem teto, senão 4K custaria 14 milhões por quadro
     dpr=Math.min(Math.max(1.3,Math.min(devicePixelRatio||1,1.6)),Math.max(Math.sqrt(3.7e6/(W*H)),Math.min(devicePixelRatio||1,Math.sqrt(5e6/(W*H)))));rd.setPixelRatio(dpr);rd.setSize(W,H,false);const w=Math.round(W*dpr),h=Math.round(H*dpr);if(alvo.width!==w||alvo.height!==h)alvo.setSize(w,h);fx.mat.uniforms.uPx.value.set(1/w,1/h);traco=Math.max(1.15,1.25*dpr);cam.aspect=W/H;planeja();paradas()};
   // paradas de rolagem: onde cada seção fica centrada
-  const sec=$$('main>section');let par=[];
-  const paradas=()=>{const y=scrollY;par=sec.map((s,i)=>{const b=s.getBoundingClientRect();return i===0?0:Math.min(b.top+y+Math.max(0,(b.height-innerHeight)/2),document.documentElement.scrollHeight-innerHeight)})};
-  const progresso=()=>{const y=scrollY;let i=0;while(i<par.length-2&&y>=par[i+1])i++;const f=T.MathUtils.clamp((y-par[i])/Math.max(1,par[i+1]-par[i]),0,1);
-    const g=T.MathUtils.smoothstep(f,.12,.88);return i+g*.94+f*.06};
+  const sec=$$('main>section');let par=[],ritmo=[];
+  const paradas=()=>{const y=scrollY;par=sec.map((s,i)=>{const b=s.getBoundingClientRect();return i===0?0:Math.min(b.top+y+Math.max(0,(b.height-innerHeight)/2),document.documentElement.scrollHeight-innerHeight)});
+    // velocidade ao cruzar cada peça: 45% da média dos trechos vizinhos
+    const v=par.slice(1).map((p,i)=>1/Math.max(1,p-par[i]));ritmo=par.map((_,i)=>.45*(i===0?v[0]:i===par.length-1?v[i-1]:2*v[i-1]*v[i]/(v[i-1]+v[i])))};
+  const progresso=()=>{const y=scrollY;let i=0;while(i<par.length-2&&y>=par[i+1])i++;// curva monótona: a câmera desacelera em cada peça sem parar, e a velocidade nunca dá salto entre seções
+    const h=Math.max(1,par[i+1]-par[i]),u=T.MathUtils.clamp((y-par[i])/h,0,1),m0=ritmo[i]*h,m1=ritmo[i+1]*h,u2=u*u,u3=u2*u;
+    return i+(u3-2*u2+u)*m0+(-2*u3+3*u2)+(u3-u2)*m1};
   let lenis=null;if(!quieto){lenis=new Lenis({lerp:.13,wheelMultiplier:.9,anchors:true,autoRaf:false})}
   medir();addEventListener('resize',medir);new ResizeObserver(paradas).observe(document.body);
 
   let mx=0,my=0,sx=0,sy=0;if(!quieto&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1},{passive:true});
   const linha=$('#guia'),tr=$('#guia path'),bola=$('#guia circle'),mapa=$$('#mapa a'),pain=$$('.ficha');
-  let feito='';let t=quieto?Math.round(progresso()):progresso(),ant=0,tempo=0,ativo=-1;const pos=V(),al=V(),q=V(),d=V(),up=V(0,1,0);
-  const mS=new T.Matrix4();uni.uSombra.value=sombra.depthTexture;uni.uBalanco.value=quieto?0:1;
+  cv.style.transformOrigin='0 100%';let feito='',escala='';let t=quieto?Math.round(progresso()):progresso(),ant=0,tempo=0,ativo=-1;const pos=V(),al=V(),q=V(),d=V(),up=V(0,1,0);
+  const sl=V(),sa=V();let idade=9,sr=0,se=0;uni.uSombra.value=sombra.depthTexture;uni.uBalanco.value=quieto?0:1;
   const refl=new T.TextureLoader().load(new URL('estudio.png',import.meta.url).href);refl.generateMipmaps=false;refl.minFilter=T.LinearFilter;refl.colorSpace=T.NoColorSpace;uni.uReflexo.value=refl;
   // o metal reflete a cor da página: branco ou azul, conforme a seção no meio da tela
   const azul=sec.map(s=>s.dataset.fundo==='azul'),pBranco=V(1,1,1),pAzul=V(.08,0,.84);
@@ -108,14 +114,17 @@ export function iniciar(){
     const cp=pulso(7,.9)*(quieto?.04:.055+.05*Math.sin(tempo*3.1)+.018*Math.sin(tempo*7.7));anim.mola.scale.y=(.42-cp)/.42;anim.haste.position.y=-cp;
     anim.cpu.position.z=.1+(quieto?0:.004*Math.sin(tempo*3));
 
-    // sombra em quadros alternados: ela é fixa no mundo, então o atraso de um quadro não aparece
-    if(uni.uTemSombra.value&&(nq++&1)===0&&!AB.sombra){uni.uMatSombra.value.multiplyMatrices(solC.projectionMatrix,solC.matrixWorldInverse);uni.uTemSombra.value=0;uni.uSombra.value=null;rd.setRenderTarget(sombra);rd.clear();cena.overrideMaterial=prof;rd.render(cena,solC);cena.overrideMaterial=null;uni.uTemSombra.value=1;uni.uSombra.value=sombra.depthTexture}
+    // sombra: refaz quando a luz, o enquadramento ou as placas mudam; parada, basta de vez em quando
+    idade++;const mexeu=uni.uLuz.value.distanceTo(sl)>.004||al.distanceTo(sa)>.004||Math.abs(raio-sr)>.004||Math.abs(a[8]-se)>.004;
+    if(uni.uTemSombra.value&&!AB.sombra&&(idade>=6||mexeu&&idade>=2)){idade=0;sl.copy(uni.uLuz.value);sa.copy(al);sr=raio;se=a[8];uni.uMatSombra.value.multiplyMatrices(solC.projectionMatrix,solC.matrixWorldInverse);uni.uTemSombra.value=0;uni.uSombra.value=null;rd.setRenderTarget(sombra);rd.clear();cena.overrideMaterial=prof;rd.render(cena,solC);cena.overrideMaterial=null;uni.uTemSombra.value=1;uni.uSombra.value=sombra.depthTexture}
     // resolução dinâmica: em movimento usa a escala que a máquina aguenta; parada, volta à nitidez total
     const anda=Math.abs(tv-t)>.004;quieta=anda?0:quieta+dt;const quer=AB.esc??(quieta>.25?Math.max(piso,repouso):piso);esc+=(quer-esc)*(1-Math.exp(-dt*(quer<esc?30:5)));if(Math.abs(quer-esc)<.004)esc=quer;
     const ew=Math.max(1,Math.round(alvo.width*esc)),eh=Math.max(1,Math.round(alvo.height*esc)),f=fx.mat.uniforms;f.uEsc.value=ew/alvo.width;f.uTraco.value=Math.max(.8,traco*esc);
-    alvo.viewport.set(0,0,ew,eh);alvo.scissor.set(0,0,ew,eh);alvo.scissorTest=true;
+    alvo.viewport.set(0,0,ew,eh); // sem scissor: recortar a limpeza impede o caminho rápido da placa
     rd.setRenderTarget(alvo);rd.clear();if(!AB.cena)rd.render(cena,cam);
-    rd.setRenderTarget(null);if(!AB.pos)rd.render(fx.cena,fx.cam);
+    // o contorno também usa só essa fração do canvas; o CSS amplia, sem realocar nada
+    rd.setRenderTarget(null);rd.setViewport(0,0,ew/dpr,eh/dpr);if(!AB.pos)rd.render(fx.cena,fx.cam);
+    const tf=ew===alvo.width&&eh===alvo.height?'':`scale(${(alvo.width/ew).toFixed(5)},${(alvo.height/eh).toFixed(5)})`;if(tf!==escala){escala=tf;cv.style.transform=tf}
 
     // linha de chamada: liga a ficha à peça
     const k=Math.round(t),an=ANC[k],per=Math.abs(t-k),fic=an&&pain[k-2];
@@ -131,24 +140,26 @@ export function iniciar(){
     jan.push(g);if(jan.length<16)return;
     const m=jan.sort((x,y)=>x-y)[9];jan.length=0; // percentil 60: ignora engasgo isolado de outro programa
     if(quieta>.6){if(m>alvoMs*1.6)repouso=Math.max(.75,repouso-.06);return}
-    if(m>alvoMs*1.25){calma=0;teto=Math.max(.75,piso-.05);espera=ms+8000;
+    if(m>alvoMs*1.25){calma=0;teto=Math.max(chao,piso-.05);espera=ms+8000;
       if(piso<=.6&&m>40){uni.uTemSombra.value=0;uni.uMicro.value=0}
-      piso=Math.max(m>alvoMs*1.8||piso<.75?.6:.75,piso-(m>alvoMs*1.8?.14:.07))}
-    else if(++calma>1){calma=0;if(ms>espera)teto=1;piso=Math.min(Math.max(teto,piso),piso+.06)}};
+      piso=Math.max(m>alvoMs*1.8||piso<chao?Math.max(.5,.6*nativo):chao,piso-(m>alvoMs*1.8?.14:.07))}
+    else if(++calma>1){calma=0;if(ms>espera)teto=nativo;piso=Math.min(teto,piso+.06)}};
   const roda=ms=>{if(vis){quadro(ms);if(!window.__semVigia)vigia(ms)}requestAnimationFrame(roda)};
   document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+  {rd.setRenderTarget(alvo);const a=rd.compileAsync(cena,cam);rd.setRenderTarget(sombra);const ex=new T.Scene();ex.add(new T.Mesh(anim.cpu.geometry,prof));const b=rd.compileAsync(ex,solC);rd.setRenderTarget(null);const c=rd.compileAsync(fx.cena,fx.cam);
+    await Promise.all([a,b,c]);}
   const fc=[];cena.traverse(o=>{if(o.isMesh){fc.push([o,o.visible]);o.frustumCulled=false;o.visible=true}});quadro(performance.now());fc.forEach(([o,v])=>{o.frustumCulled=true;o.visible=v});
-  quadro(performance.now());
+  await respira();quadro(performance.now());
   // calibra com a cena ainda invisível: espera a GPU terminar 4 quadros e guarda a mediana
-  {const gl=rd.getContext(),px=new Uint8Array(4),a=[];esc=1;piso=repouso=1;for(let k=0;k<5;k++){const u=performance.now();quadro(u);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(k)a.push(performance.now()-u);if(a[0]>250)break}
+  {const gl=rd.getContext(),px=new Uint8Array(4),a=[];esc=1;piso=repouso=1;for(let k=0;k<5;k++){await respira();const u=performance.now();quadro(u);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(k)a.push(performance.now()-u);if(a[0]>250)break}
     rd.resetState();a.sort((x,y)=>x-y);const c=a[a.length>>1];porPx=c/(W*H*dpr*dpr);planeja();esc=repouso;
     // sem placa de vídeo o navegador desenha pelo processador: melhor a imagem parada que uma página travada
     if(c*.36>60&&!window.__forca3d){lenis?.destroy();rd.dispose();return false}}
   document.documentElement.classList.add('viva');requestAnimationFrame(roda);
-  window.__cena={get t(){return t},ir:i=>{(lenis?lenis.scrollTo(par[i],{immediate:true}):scrollTo(0,par[i]));t=i},info:rd.info,get esc(){return esc},get piso(){return piso},get repouso(){return repouso},get alvo(){return alvoMs},get custo(){return porPx*W*H*dpr*dpr},quadro};
+  window.__cena={get t(){return t},ir:i=>{(lenis?lenis.scrollTo(par[i],{immediate:true}):scrollTo(0,par[i]));t=i},info:rd.info,get esc(){return esc},get piso(){return piso},get nativo(){return nativo},get repouso(){return repouso},get alvo(){return alvoMs},get custo(){return porPx*W*H*dpr*dpr},quadro};
   return true}
 
 // cor do menu conforme o fundo da seção que está sob ele
 const topo=$('header');
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)topo.dataset.fundo=e.target.dataset.fundo||'branco'}),{rootMargin:'-4% 0px -95% 0px'});$$('main>section').forEach(s=>io.observe(s))}
-Promise.race([Promise.all([document.fonts.load('600 40px "Chakra Petch"'),document.fonts.load('700 40px "Chakra Petch"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{try{if(!iniciar())document.documentElement.classList.add('parada')}catch(e){console.error(e);document.documentElement.classList.add('parada')}});
+Promise.race([Promise.all([document.fonts.load('600 40px "Chakra Petch"'),document.fonts.load('700 40px "Chakra Petch"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(async()=>{try{if(!await iniciar())document.documentElement.classList.add('parada')}catch(e){console.error(e);document.documentElement.classList.add('parada')}});

@@ -8,14 +8,14 @@ export const uni={
   uReflexo:{value:null},uPapel:{value:new T.Vector3(1,1,1)},uMicro:{value:1},uRuido:{value:texRuido()}
 };
 const vert=/*glsl*/`
-in vec3 cor;in vec2 dado;in vec2 prende;
+in vec3 cor;in vec2 dado;in vec2 prende;const float ESCALA=4.;
 uniform vec3 uPlaca[20];uniform float uTempo,uBalanco;
 out vec3 vN,vW,vO,vC;out vec2 vU;flat out vec2 vD;
 void main(){
-  vec3 p=position;int k=int(prende.x+.5);
-  if(k>0)p+=uPlaca[k]*prende.y;
-  if(dado.y==1.||dado.y==4.){float b=uv.x*(1.-uv.x)*4.;p+=vec3(sin(uTempo*.9+dado.x*90.),cos(uTempo*.7+dado.x*60.)*.6,sin(uTempo*.8+dado.x*140.))*.009*b*uBalanco;}
-  vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vO=position;vN=mat3(modelMatrix)*normal;vC=cor;vU=uv;vD=dado;
+  vec3 p=position*ESCALA,p0=p;vec2 dd=vec2(dado.x/255.,dado.y);int k=int(prende.x+.5);
+  if(k>0)p+=uPlaca[k]*prende.y/65535.;
+  if(dd.y==1.||dd.y==4.){float b=uv.x*(1.-uv.x)*4.;p+=vec3(sin(uTempo*.9+dd.x*90.),cos(uTempo*.7+dd.x*60.)*.6,sin(uTempo*.8+dd.x*140.))*.009*b*uBalanco;}
+  vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vO=p0;vN=mat3(modelMatrix)*normal;vC=cor;vU=uv;vD=dd;
   gl_Position=projectionMatrix*viewMatrix*w;
 }`;
 const frag=/*glsl*/`
@@ -100,12 +100,13 @@ uniform sampler2D tCor,tInfo,tProf;uniform vec2 uPx;uniform float uPerto,uLonge,
 float lin(float d){float z=d*2.-1.;return 2.*uPerto*uLonge/(uLonge+uPerto-z*(uLonge-uPerto));}
 vec3 nor(vec2 e){e=e*2.-1.;vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x<0.?-1.:1.,n.y<0.?-1.:1.);return normalize(n);}
 void main(){
-  vec2 lim=vec2(uEsc)-uPx*.5,v=min(u*uEsc,lim);vec4 a=texture(tInfo,v),cor=texture(tCor,v);float da=lin(texture(tProf,v).r);vec3 na=nor(a.xy);
-  float e=0.,perto=da;
+  vec2 lim=vec2(uEsc)-uPx*.5,v=min(u*uEsc,lim);vec4 a=texture(tInfo,v),cor=texture(tCor,v);float e=0.;
+  // fora do androide e longe da borda não há traço: a maior parte da tela sai aqui
+  if(cor.a<=0.){float viz=0.;for(int i=0;i<12;i+=2){float g=float(i)*.5235988;viz+=texture(tCor,min(v+vec2(cos(g),sin(g))*uTraco*uPx,lim)).a;}if(viz<=0.){o=vec4(0.);return;}}
+  float da=lin(texture(tProf,v).r);vec3 na=nor(a.xy);
   for(int i=0;i<12;i++){float g=float(i)*.5235988,r=i%2==0?uTraco:uTraco*.55;vec2 q=min(v+vec2(cos(g),sin(g))*r*uPx,lim);
-    vec4 b=texture(tInfo,q);float db=lin(texture(tProf,q).r);perto=min(perto,db);
-    float k=step(.002,abs(a.z-b.z));
-    float dif=abs(da-db);k=max(k,step(.05+da*.02,dif));
+    vec4 b=texture(tInfo,q);if(abs(a.z-b.z)>=.002){e+=1.;continue;}
+    float k=step(.05+da*.02,abs(da-lin(texture(tProf,q).r)));
     float vi=min(a.w,b.w);if(vi>.1&&k<.5)k=max(k,smoothstep(.55,.8,(1.-dot(na,nor(b.xy)))*vi)*.8);
     e+=k;}
   float t=smoothstep(1.6,5.2,e);

@@ -1,6 +1,6 @@
 // O androide: placas esculpidas, miolo eletrônico, cabos e as seis peças que viram projetos.
 import * as T from './three.module.min.js';
-import {Malha,M,caixa,giro,cil,engrenagem,placas,sorte,novoId,FOSCO,CABO,CROMO,LUZ,SINAL,VIDRO} from './malha.js';
+import {Malha,M,caixa,giro,cil,engrenagem,placas,sorte,esfera,lamina,espiral,novoId,FOSCO,CABO,CROMO,LUZ,SINAL,VIDRO} from './malha.js';
 import {material,uni} from './tinta.js';
 // inscrições das placas no idioma da página
 const L=(pt,en)=>document.documentElement.lang==='en'?en:pt;
@@ -110,8 +110,8 @@ export function montar(){
     for(let k=0;k<8;k++){const a=k/8*Math.PI*2;m.add(cil(.011,.016,.003,8),M(Math.cos(a)*.128,Math.sin(a)*.128,-.02,R),'#ffffff',CROMO)}
     for(let k=0;k<5;k++)m.add(giro([[.152,-.008],[.162,-.004],[.162,.004],[.152,.008]],32),M(0,0,-.06-k*.032,R),C.cinza);
     solta(m.geo(),g);
-    const l=new Malha().add(new T.SphereGeometry(.1,28,14,0,7,0,1.2),M(0,0,-.075,R),'#ff3322',VIDRO);solta(l.geo(),g);
-    const lam=[];for(let k=0;k<7;k++){const s=new T.Shape();s.moveTo(0,0);s.lineTo(.115,-.02);s.absarc(0,0,.115,-.17,.95,false);s.closePath();const q=new T.ExtrudeGeometry(s,{depth:.004,bevelEnabled:false});q.translate(-.105,0,0);const o=new Malha().add(q,M(.105,0,0),C.grafite);const e=solta(o.geo(),g);const p=new T.Group();p.rotation.z=k/7*Math.PI*2;p.add(e);p.position.z=.012+k*.0012;g.add(p);lam.push(e)}
+    const l=new Malha().add(esfera(.1,28,14,0,7,0,1.2),M(0,0,-.075,R),'#ff3322',VIDRO);solta(l.geo(),g);
+    const lam=[];for(let k=0;k<7;k++){const o=new Malha().add(lamina(),M(.105,0,0),C.grafite);const e=solta(o.geo(),g);const p=new T.Group();p.rotation.z=k/7*Math.PI*2;p.add(e);p.position.z=.012+k*.0012;g.add(p);lam.push(e)}
     return lam};
   anim.iris=[...olho(-1),...olho(1)];
   ger.add(caixa(.62,.05,.06,.012),M(0,.31,.55),C.cinza,CROMO);ger.add(caixa(.16,.12,.14,.02),M(0,.2,.5),C.azul);
@@ -130,7 +130,7 @@ export function montar(){
   for(const x of[-1,1])for(const y of[-1,1])vm.add(cil(.022,.03,.006,12),M(x*.19,y*.19,.085,R),'#ffffff',CROMO);
   vm.add(cil(.13,.12,.02,28),M(0,0,-.14,R),C.preto);vm.add(caixa(.3,.07,.06,.012),M(0,-.27,.03),C.osso);for(let k=0;k<6;k++)vm.add(caixa(.02,.04,.03,.003),M(-.11+k*.044,-.27,.065),C.preto);
   solta(vm.geo(),vz);
-  anim.cone=solta(new Malha().add(giro([[.05,.045],[.1,.04],[.15,.075],[.165,.09],[.178,.085]],40),M(0,0,.05,R),C.preto).add(new T.SphereGeometry(.055,24,10,0,7,0,1.5),M(0,0,.09,R),C.vermelho).geo(),vz);
+  anim.cone=solta(new Malha().add(giro([[.05,.045],[.1,.04],[.15,.075],[.165,.09],[.178,.085]],40),M(0,0,.05,R),C.preto).add(esfera(.055,24,10,0,7,0,1.5),M(0,0,.09,R),C.vermelho).geo(),vz);
   anim.ondas=[0,1,2].map(k=>{const o=solta(new Malha().add(giro([[.2,-.006],[.212,0],[.2,.006],[.19,0],[.2,-.006]],48),M(0,0,0,R),C.vermelho,LUZ).geo(),vz);return o});
 
   // ---------- pescoço e barramento (CoOps) ----------
@@ -155,8 +155,7 @@ export function montar(){
     .add(giro([[.03,-.035],[.07,-.035],[.07,.035],[.03,.035],[.03,-.035]],24),M(0,-.385,0,R),'#ffffff',CROMO).add(cil(.03,.1,.006,16),M(0,-.385,0,R),C.preto)
     .add(cil(.034,.2,.006,18),M(.125,-.1,0),C.azul).add(cil(.03,.03,.006,16),M(.125,.01,0),C.amarelo).add(caixa(.07,.04,.05,.008),M(.09,-.16,0),'#ffffff',CROMO);
   solta(ab.geo(),am);
-  const helice=[];for(let k=0;k<=150;k++){const f=k/150*Math.PI*2*6.5;helice.push(new T.Vector3(Math.cos(f)*.112,k/150*.42,Math.sin(f)*.112))}
-  anim.mola=solta(new Malha().add(new T.TubeGeometry(new T.CatmullRomCurve3(helice),260,.0185,9),M(),C.laranja,CABO).geo(),am);anim.mola.position.y=-.195;
+  anim.mola=solta(new Malha().add(espiral(),M(),C.laranja,CABO).geo(),am);anim.mola.position.y=-.195;
   anim.haste=solta(new Malha().add(cil(.027,.34,.005,18),M(0,.11,0),'#ffffff',CROMO).add(cil(.135,.028,.008,34),M(0,.24,0),C.azul).add(cil(.075,.05,.01,28),M(0,.275,0),C.preto).add(giro([[.03,-.035],[.07,-.035],[.07,.035],[.03,.035],[.03,-.035]],24),M(0,.355,0,R),'#ffffff',CROMO).add(cil(.03,.1,.006,16),M(0,.355,0,R),C.preto).geo(),am);
 
   // ---------- chicotes de fios ----------
@@ -200,7 +199,7 @@ export function montar(){
   // ---------- vista explodida ----------
   const EXP={testa:[-.1,.42,.62,-.3,.1,0],topo:[0,.85,-.2,.22,0,.12],nuca:[-.05,.12,-.85,0,.15,0],temporaE:[-1.15,.18,-.1,0,.45,.1],temporaD:[1.15,.18,-.1,0,-.45,-.1],rosto:[.25,.0,1.05,0,.3,0],queixo:[.1,-.42,.85,.25,.2,0],base:[0,-.25,-.7,-.3,0,0],orelhaE:[-1.7,-.1,.15,0,0,0],orelhaD:[1.7,-.1,.15,0,0,0],ombroE:[-.6,-.12,.05,0,0,.12],ombroD:[.6,-.12,.05,0,0,-.12],peito:[0,-.2,.75,.2,0,0],costas:[0,-.1,-.65,-.2,0,0],juntaE:[-.95,-.3,.1,0,0,0],juntaD:[.95,-.3,.1,0,0,0]};
   // centro de cada placa, para girar no próprio eixo
-  const cen={};for(const k in EXP){geos[k].computeBoundingBox();cen[k]=geos[k].boundingBox.getCenter(new T.Vector3())}
+  const cen={};for(const k in EXP){cen[k]=geos[k].boundingBox.getCenter(new T.Vector3())}
   const v=new T.Vector3(),e=new T.Euler(),qn=new T.Quaternion();
   const explodir=(f,t,extra={})=>{for(const k in EXP){const x=EXP[k],g=f*(extra[k]??1),o=pl[k],i=idx(k),b=Math.sin(t*.7+i)*.018*Math.min(g,1)*uni.uBalanco.value;
       e.set(x[3]*g,x[4]*g,x[5]*g);qn.setFromEuler(e);o.quaternion.copy(qn);v.copy(cen[k]).applyQuaternion(qn);

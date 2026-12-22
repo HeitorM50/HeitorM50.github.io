@@ -4,7 +4,7 @@ CLAUDE.md
 
 node_modules/
 __pycache__/
-# malhas intermediárias da escultura; o resultado fica em site/cabeca.js
+# malhas intermediárias da escultura; o resultado fica em gerador/cabeca.js
 gerador/placas/
 
 *.zip
