@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  # Atualiza diariamente o calendário de contribuições do GitHub exibido na home.
-  schedule:
-    - cron: '17 9 * * *'
 
 permissions:
   contents: read
@@ -29,26 +26,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-        env:
-          CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || secrets.GITHUB_TOKEN }}
-      - run: npm run check:static
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - name: Lighthouse budgets
-        uses: treosh/lighthouse-ci-action@v12
-        with:
-          configPath: ./lighthouserc.json
-          uploadArtifacts: true
+      - run: npm test
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./out
+          path: ./site
 
   deploy:
     if: github.event_name != 'pull_request'

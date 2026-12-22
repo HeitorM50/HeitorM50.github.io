@@ -1,23 +1,11 @@
-# fontes de design — não fazem parte do site publicado
-*.zip
-
-# instruções e configuração locais de ferramenta — não vão para o site público
+# instruções e configuração locais de ferramenta
 CLAUDE.md
 .claude/
 
-# dependências e artefatos do site
 node_modules/
-.next/
-out/
-coverage/
-test-results/
-playwright-report/
-.lighthouseci/
-*.tsbuildinfo
-public/vendor/scroll/
+__pycache__/
+# malhas intermediárias da escultura; o resultado fica em site/cabeca.js
+gerador/placas/
 
-# especificações e referências locais da repaginação (não vão para o repo)
-design/
-/Y2K Style 02.jpeg
-/_.jpeg
-/ef654bbefc7de8b9e1b456681ae86ad6.jpg
+*.zip
+.env*

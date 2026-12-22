@@ -4,9 +4,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    groups:
-      frontend:
-        patterns: ['next', 'react', 'react-dom', 'nextra']
   - package-ecosystem: github-actions
     directory: /
     schedule:

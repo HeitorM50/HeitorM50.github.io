@@ -1,0 +1,138 @@
+// Câmera, rolagem e quadro a quadro. O progresso t vai de 0 (abertura) a 16 (contato); cada inteiro é uma parada.
+import * as T from './three.module.min.js';
+import Lenis from './lenis.js';
+import {montar} from './pecas.js';
+import {uni,posfx,soProfundidade} from './tinta.js';
+
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=(...a)=>new T.Vector3(...a);
+// t, posição, alvo, lente, deslocamento lateral do assunto (+ direita), abertura das placas, deslocamento vertical (+ sobe)
+const NOS=[
+ [0,  [-6.0,1.0,6.6],  [0,-.56,-.1],  30, 0,   .3],
+ [.5, [-6.6,1.2,5.0],  [0,-.6,0],     30, .03, .75],
+ [1,  [-7.2,1.5,5.2],  [0,-.45,0],    31, .15, 1.15],
+ [1.55,[-3.0,1.2,2.4], [-.1,.45,.05], 38, .05, 1.9],
+ [2,  [-2.35,.95,.95], [-.12,.56,-.08],40,.17, 2.4],
+ [2.5,[-1.35,.75,1.05],[-.2,.35,.45], 50, 0,   2.7],
+ [3,  [-1.15,.42,2.05],[-.12,.12,.55],42,-.17, 2.7],
+ [3.5,[-1.6,.05,1.6],  [-.4,-.15,.1], 46, 0,   2.7],
+ [4,  [-2.35,-.1,1.15],[-.4,-.34,.12],38, .17, 2.7],
+ [4.5,[-1.5,-.6,1.6],  [-.2,-.7,.1],  46, 0,   2.7],
+ [5,  [-1.0,-1.42,1.95],[0,-1.06,.12], 42,-.17, 2.7],
+ [5.45,[-1.75,-.8,-.5],[-.1,-1.0,-.3],50, 0,   2.7],
+ [6,  [-.75,-.8,-2.35],[0,-1.02,-.55],40, .15, 2.7],
+ [6.5,[-2.1,-1.35,-.3],[0,-1.5,-.1],  46, 0,   2.7],
+ [7,  [-1.0,-1.5,1.95],[-.02,-1.78,.2],40,-.17,2.5],
+ [7.5,[-4.4,.6,4.2],   [0,-.4,0],     34, .0,  1.6],
+ [8,  [-5.4,1.7,5.4],  [0,.05,0],     30, .25, .6,.2],
+ [8.55,[-3.4,.6,-2.6], [0,-.2,-.3],   40, .1,  1.9,.05],
+ [9,  [-.25,-.1,-2.15],[0,-.42,-.5],  44, .18, 2.3],
+ [10, [.3,-1.15,-2.1], [0,-1.08,-.5], 42,-.2,  2.3],
+ [11, [-.45,-1.95,-2.1],[0,-1.75,-.4],42,.18, 1.6],
+ [11.45,[-4.4,-1.3,.8],[-.3,-1.6,0],  36, .27, .9],
+ [12, [-3.0,-1.55,3.3],[-.62,-2.12,.1],36,.27, .3],
+ [12.5,[-2.2,-.2,4.6], [-.1,-.6,.1],  34, .2,  .3],
+ [13, [-1.5,.55,4.6],  [0,.2,.2],     32, .21, .16,.2],
+ [13.6,[-5.2,.8,6.2],  [0,-.4,0],     32, .3,  1.0],
+ [14.4,[-6.2,.6,4.6],  [0,-.7,0],     32, .3,  1.2],
+ [15, [-6.2,.5,6.0],   [0,-.7,0],     31, .19, .5],
+ [15.6,[-3.4,.3,7.6],  [0,-.72,0],    30, .1,  .12],
+ [16, [-1.5,.12,7.9],  [0,-.66,0],    29, .17, 0]
+].map(([t,p,a,f,s,e,v=0])=>[t,...p,...a,f,s,e,v]);
+const no=new Float32Array(10);
+function amostra(t){
+  let i=0;while(i<NOS.length-2&&t>NOS[i+1][0])i++;const A=NOS[i],B=NOS[i+1],P=NOS[Math.max(i-1,0)],Q=NOS[Math.min(i+2,NOS.length-1)],h=B[0]-A[0],u=T.MathUtils.clamp((t-A[0])/h,0,1),u2=u*u,u3=u2*u;
+  for(let k=1;k<11;k++){const m0=i?(B[k]-P[k])/(B[0]-P[0]):0,m1=Q!==B?(Q[k]-A[k])/(Q[0]-A[0]):0;
+    no[k-1]=(2*u3-3*u2+1)*A[k]+(u3-2*u2+u)*h*m0+(-2*u3+3*u2)*B[k]+(u3-u2)*h*m1}
+  return no}
+
+const ANC=[null,null,V(-.33,.62,-.05),V(-.27,.17,.72),V(-.6,-.27,-.12),V(0,-1.12,.28),V(-.1,-1.26,-.66),V(-.1,-1.8,.4)];
+
+export function iniciar(){
+  const cv=$('#cena');
+  let rd;try{rd=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'})}catch{return false}
+  rd.outputColorSpace=T.LinearSRGBColorSpace;rd.setClearColor(0,0);rd.autoClear=true;
+  const cena=new T.Scene(),{raiz,anim,explodir}=montar();cena.add(raiz);
+  const cam=new T.PerspectiveCamera(30,1,.06,40),solC=new T.OrthographicCamera(-1,1,1,-1,.1,16);
+  const alvo=new T.WebGLRenderTarget(4,4,{count:2,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthTexture:new T.DepthTexture(4,4,T.UnsignedIntType)});
+  alvo.textures[1].minFilter=alvo.textures[1].magFilter=T.NearestFilter;
+  const S=1536,sombra=new T.WebGLRenderTarget(S,S,{depthTexture:new T.DepthTexture(S,S,T.UnsignedIntType)});
+  const fx=posfx(),prof=soProfundidade();fx.mat.uniforms.tCor.value=alvo.textures[0];fx.mat.uniforms.tInfo.value=alvo.textures[1];fx.mat.uniforms.tProf.value=alvo.depthTexture;fx.mat.uniforms.uPerto.value=cam.near;fx.mat.uniforms.uLonge.value=cam.far;
+  const AB=window.__ab??={};let repouso=1;
+  let W=1,H=1,dpr=1,teto=Math.max(1.3,Math.min(devicePixelRatio||1,1.6)),estreito=false,traco=1.2,esc=1,piso=1,quieta=0,nq=0;
+  const medir=()=>{W=innerWidth;H=innerHeight;estreito=W<860;dpr=Math.max(Math.min(teto,2),.75);rd.setPixelRatio(dpr);rd.setSize(W,H,false);const w=Math.round(W*dpr),h=Math.round(H*dpr);if(alvo.width!==w||alvo.height!==h)alvo.setSize(w,h);fx.mat.uniforms.uPx.value.set(1/w,1/h);traco=Math.max(1.15,1.25*dpr);cam.aspect=W/H;paradas()};
+  // paradas de rolagem: onde cada seção fica centrada
+  const sec=$$('main>section');let par=[];
+  const paradas=()=>{const y=scrollY;par=sec.map((s,i)=>{const b=s.getBoundingClientRect();return i===0?0:Math.min(b.top+y+Math.max(0,(b.height-innerHeight)/2),document.documentElement.scrollHeight-innerHeight)})};
+  const progresso=()=>{const y=scrollY;let i=0;while(i<par.length-2&&y>=par[i+1])i++;const f=T.MathUtils.clamp((y-par[i])/Math.max(1,par[i+1]-par[i]),0,1);
+    const g=T.MathUtils.smoothstep(f,.12,.88);return i+g*.94+f*.06};
+  let lenis=null;if(!quieto){lenis=new Lenis({lerp:.09,wheelMultiplier:.9,anchors:true,autoRaf:false})}
+  medir();addEventListener('resize',medir);new ResizeObserver(paradas).observe(document.body);
+
+  let mx=0,my=0,sx=0,sy=0;if(!quieto&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1},{passive:true});
+  const linha=$('#guia'),tr=$('#guia path'),bola=$('#guia circle'),mapa=$$('#mapa a'),pain=$$('.ficha');
+  let t=quieto?Math.round(progresso()):progresso(),ant=0,tempo=0,ativo=-1;const pos=V(),al=V(),q=V(),d=V(),up=V(0,1,0);
+  const mS=new T.Matrix4();uni.uSombra.value=sombra.depthTexture;uni.uBalanco.value=quieto?0:1;
+  const refl=new T.TextureLoader().load(new URL('estudio.png',import.meta.url).href);refl.generateMipmaps=false;refl.minFilter=T.LinearFilter;refl.colorSpace=T.NoColorSpace;uni.uReflexo.value=refl;
+  // o metal reflete a cor da página: branco ou azul, conforme a seção no meio da tela
+  const azul=sec.map(s=>s.dataset.fundo==='azul'),pBranco=V(1,1,1),pAzul=V(.08,0,.84);
+  const pulso=(c,l)=>Math.max(0,1-Math.abs(t-c)/l);
+
+  function quadro(ms){
+    const dt=Math.min(.05,(ms-ant)/1000||.016);ant=ms;if(!quieto)tempo+=dt;
+    lenis?.raf(ms);
+    const tv=progresso();t=quieto?Math.round(tv):t+(tv-t)*(1-Math.exp(-dt*9));
+    sx+=(mx-sx)*(1-Math.exp(-dt*4));sy+=(my-sy)*(1-Math.exp(-dt*4));
+    const a=amostra(t),longe=T.MathUtils.smoothstep(Math.min(Math.abs(t),Math.abs(t-16),Math.abs(t-14.5)*.7+.5,9),1.6,.4);
+    pos.set(a[0],a[1],a[2]);al.set(a[3],a[4],a[5]);
+    // tela estreita: afasta e sobe o assunto, porque a ficha ocupa a metade de baixo
+    const asp=W/H,rec=asp<1?T.MathUtils.lerp(1.55,1,T.MathUtils.clamp((asp-.45)/.55,0,1)):1;
+    d.copy(pos).sub(al).multiplyScalar(rec*(estreito?1+.22*longe:1));
+    const gira=sx*(.05+.12*longe)+(quieto?0:Math.sin(tempo*.35)*.05*longe);d.applyAxisAngle(up,-gira);d.y+=sy*.12*d.length()*.3;
+    pos.copy(al).add(d);cam.position.copy(pos);cam.lookAt(al);cam.fov=a[6];
+    const lat=estreito?0:a[7],alt=estreito?T.MathUtils.lerp(T.MathUtils.lerp(-.125,.21,T.MathUtils.smoothstep(t,.1,1)),.16,T.MathUtils.smoothstep(t,14.2,15)):a[9];cam.setViewOffset(W,H,-lat*W,alt*H,W,H);cam.updateProjectionMatrix();
+    explodir(a[8],tempo,{temporaE:t<.8?1.5:1});
+    // sol acompanha o lado da câmera, então as faces vistas sempre têm luz e sombra
+    const az=Math.atan2(d.x,d.z)-.75;uni.uLuz.value.set(Math.sin(az)*.8,.85,Math.cos(az)*.8).normalize();uni.uTempo.value=tempo;uni.uPapel.value.lerp(azul[Math.min(sec.length-1,Math.round(t))]?pAzul:pBranco,1-Math.exp(-dt*5));
+    const raio=T.MathUtils.clamp(d.length()*.45,1.5,3.3);q.copy(al);solC.left=solC.bottom=-raio;solC.right=solC.top=raio;solC.position.copy(q).addScaledVector(uni.uLuz.value,7);solC.lookAt(q);solC.updateProjectionMatrix();solC.updateMatrixWorld();
+    // cada peça tem o seu acontecimento
+    const ab=.55+.45*Math.sin(tempo*.9)*pulso(3,.6)-.3*pulso(3,.35);anim.iris.forEach(o=>o.rotation.z=-1.05*T.MathUtils.clamp(1-ab,0,1));
+    const gi=tempo*.7*1+t*3;anim.eng.forEach(([g,h])=>{g.rotation.x=gi;h.rotation.x=-gi*22/9+.17});
+    const vz=pulso(5,.8);anim.cone.position.z=Math.sin(tempo*21)*.012*vz;anim.ondas.forEach((o,i)=>{const f=quieto?(i+1)/3.4:(tempo*.55+i/3)%1;o.visible=vz>.05;o.position.z=.1+f*.5;o.scale.setScalar((.85+f*.9)*Math.min(1,vz*2)*(f>.92?(1-f)/.08:1)+.001)});
+    const cp=pulso(7,.9)*(quieto?.04:.055+.05*Math.sin(tempo*3.1)+.018*Math.sin(tempo*7.7));anim.mola.scale.y=(.42-cp)/.42;anim.haste.position.y=-cp;
+    anim.cpu.position.z=.1+(quieto?0:.004*Math.sin(tempo*3));
+
+    // sombra em quadros alternados: ela é fixa no mundo, então o atraso de um quadro não aparece
+    if(uni.uTemSombra.value&&(nq++&1)===0&&!AB.sombra){uni.uMatSombra.value.multiplyMatrices(solC.projectionMatrix,solC.matrixWorldInverse);uni.uTemSombra.value=0;uni.uSombra.value=null;rd.setRenderTarget(sombra);rd.clear();cena.overrideMaterial=prof;rd.render(cena,solC);cena.overrideMaterial=null;uni.uTemSombra.value=1;uni.uSombra.value=sombra.depthTexture}
+    // resolução dinâmica: em movimento usa a escala que a máquina aguenta; parada, volta à nitidez total
+    const anda=Math.abs(tv-t)>.004;quieta=anda?0:quieta+dt;const quer=AB.esc??(quieta>.25?Math.max(piso,repouso):piso);esc+=(quer-esc)*(1-Math.exp(-dt*(quer<esc?30:5)));if(Math.abs(quer-esc)<.004)esc=quer;
+    const ew=Math.max(1,Math.round(alvo.width*esc)),eh=Math.max(1,Math.round(alvo.height*esc)),f=fx.mat.uniforms;f.uEsc.value=ew/alvo.width;f.uTraco.value=Math.max(.8,traco*esc);
+    alvo.viewport.set(0,0,ew,eh);alvo.scissor.set(0,0,ew,eh);alvo.scissorTest=true;
+    rd.setRenderTarget(alvo);rd.clear();if(!AB.cena)rd.render(cena,cam);
+    rd.setRenderTarget(null);if(!AB.pos)rd.render(fx.cena,fx.cam);
+
+    // linha de chamada: liga a ficha à peça
+    const k=Math.round(t),an=ANC[k],per=Math.abs(t-k),fic=an&&pain[k-2];
+    if(fic&&!estreito&&per<.2){q.copy(an).project(cam);const X=(q.x*.5+.5)*W,Y=(-q.y*.5+.5)*H,b=fic.getBoundingClientRect(),esq=b.left<W/2,x0=esq?b.right-2:b.left+2,y0=T.MathUtils.clamp(b.top+b.height*.3,90,H-60),xm=x0+(X-x0)*.45;
+      tr.setAttribute('d',`M${x0} ${y0}H${xm}L${X} ${Y}`);bola.setAttribute('cx',X);bola.setAttribute('cy',Y);linha.style.opacity=T.MathUtils.smoothstep(.2-per,0,.1)}else linha.style.opacity=0;
+    if(k!==ativo){ativo=k;mapa.forEach((m,i)=>i===k-2?m.setAttribute('aria-current','true'):m.removeAttribute('aria-current'))}
+  }
+  // mede o custo real e ajusta só a escala interna: nada é realocado durante a rolagem
+  let vis=!document.hidden,ult=0,jan=[],calma=0;
+  const vigia=ms=>{const g=ms-ult;ult=ms;if(g>200){jan.length=0;return}jan.push(g);if(jan.length<24)return;
+    const m=[...jan].sort((x,y)=>x-y)[14];jan.length=0; // mediana alta: ignora engasgo isolado de outro programa
+    if(quieta>.6){if(m>30)repouso=Math.max(.9,repouso-.05);return}
+    if(m>19){calma=0;if(piso>.75)piso=Math.max(.75,piso-(m>28?.15:.08));else if(m>40){uni.uTemSombra.value=0;uni.uMicro.value=0}}
+    else if(m<17.4&&++calma>5&&piso<1){calma=0;piso=Math.min(1,piso+.05)}};
+  const roda=ms=>{if(vis){quadro(ms);if(!window.__semVigia)vigia(ms)}requestAnimationFrame(roda)};
+  document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+  const fc=[];cena.traverse(o=>{if(o.isMesh){fc.push([o,o.visible]);o.frustumCulled=false;o.visible=true}});quadro(performance.now());fc.forEach(([o,v])=>{o.frustumCulled=true;o.visible=v});
+  quadro(performance.now());document.documentElement.classList.add('viva');requestAnimationFrame(roda);
+  window.__cena={get t(){return t},ir:i=>{(lenis?lenis.scrollTo(par[i],{immediate:true}):scrollTo(0,par[i]));t=i},info:rd.info,get esc(){return esc},get piso(){return piso}};
+  return true}
+
+// cor do menu conforme o fundo da seção que está sob ele
+const topo=$('header');
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)topo.dataset.fundo=e.target.dataset.fundo||'branco'}),{rootMargin:'-4% 0px -95% 0px'});$$('main>section').forEach(s=>io.observe(s))}
+Promise.race([Promise.all([document.fonts.load('600 40px "Chakra Petch"'),document.fonts.load('700 40px "Chakra Petch"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{try{if(!iniciar())document.documentElement.classList.add('parada')}catch(e){console.error(e);document.documentElement.classList.add('parada')}});
