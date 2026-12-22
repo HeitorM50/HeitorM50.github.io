@@ -39,6 +39,7 @@ for(const[de,para]of[['projetos/logos-autou/','#gaveta'],['projetos/hindsight/',
 }
 if(parte!=='conteudo'){
 // a cena 3D sobe sem erro
-for(const lg of['','en/']){const p=await abre({viewport:{width:480,height:360}},true);await p.goto(U+lg,{waitUntil:'commit'});const v=await p.waitForSelector('html.viva',{timeout:60000}).then(()=>true,()=>false);ok('cena 3D /'+lg,v&&!p.erros.length,p.erros.join('; '));await p.context().close()}
+for(const lg of['','en/']){const p=await abre({viewport:{width:480,height:360}},true);await p.addInitScript(()=>{window.__forca3d=1}); // no CI não há placa de vídeo
+  await p.goto(U+lg,{waitUntil:'commit'});const v=await p.waitForSelector('html.viva',{timeout:60000}).then(()=>true,()=>false);ok('cena 3D /'+lg,v&&!p.erros.length,p.erros.join('; '));await p.context().close()}
 }
 await b.close();srv.close();console.log(falhas.length?`\n${falhas.length} falha(s)`:'\ntudo certo');process.exit(falhas.length?1:0);
