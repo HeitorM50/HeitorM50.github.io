@@ -62,12 +62,12 @@ export async function iniciar(){
   alvo.textures[1].minFilter=alvo.textures[1].magFilter=T.NearestFilter;
   const S=1536,sombra=new T.WebGLRenderTarget(S,S,{depthTexture:new T.DepthTexture(S,S,T.UnsignedIntType)});
   const fx=posfx(),prof=soProfundidade();fx.mat.uniforms.tCor.value=alvo.textures[0];fx.mat.uniforms.tInfo.value=alvo.textures[1];fx.mat.uniforms.tProf.value=alvo.depthTexture;fx.mat.uniforms.uPerto.value=cam.near;fx.mat.uniforms.uLonge.value=cam.far;
-  const AB=window.__ab??={};let repouso=1;
-  let W=1,H=1,dpr=1,estreito=false,traco=1.2,esc=1,piso=1,quieta=0,chao=.75;
-  // custo da GPU por pixel, medido ao abrir; define a escala inicial em movimento e em repouso
+  const AB=window.__ab??={};
+  let W=1,H=1,dpr=1,estreito=false,traco=1.2,esc=1,piso=1,chao=.75;
+  // custo da GPU por pixel, medido ao abrir; define uma escala só, a mesma rolando e parada
   let porPx=0,alvoMs=16.7,teto=1,nativo=1;
   const planeja=()=>{if(!porPx)return;const c=porPx*W*H*dpr*dpr,cabe=ms=>Math.sqrt(ms/c);
-    nativo=Math.min(1,Math.max(1,devicePixelRatio||1)/dpr);if(nativo>.96)nativo=1;chao=Math.max(.6,.75*nativo);piso=Math.min(nativo,T.MathUtils.clamp(cabe(alvoMs*.6),cabe(alvoMs*.85)<chao?Math.max(.5,.6*nativo):chao,1));repouso=T.MathUtils.clamp(cabe(14),.75,1);teto=nativo};
+    nativo=Math.min(1,Math.max(1,devicePixelRatio||1)/dpr);if(nativo>.96)nativo=1;chao=Math.max(.6,.75*nativo);teto=1;piso=T.MathUtils.clamp(cabe(alvoMs*.75),chao,1);if(piso>.96)piso=1};
   const medir=()=>{W=innerWidth;H=innerHeight;estreito=W<860;// tela pequena ganha pixels extras para o traço ficar liso; tela grande tem teto, senão 4K custaria 14 milhões por quadro
     dpr=Math.min(Math.max(1.3,Math.min(devicePixelRatio||1,1.6)),Math.max(Math.sqrt(3.7e6/(W*H)),Math.min(devicePixelRatio||1,Math.sqrt(5e6/(W*H)))));rd.setPixelRatio(dpr);rd.setSize(W,H,false);const w=Math.round(W*dpr),h=Math.round(H*dpr);if(alvo.width!==w||alvo.height!==h)alvo.setSize(w,h);fx.mat.uniforms.uPx.value.set(1/w,1/h);traco=Math.max(1.15,1.25*dpr);cam.aspect=W/H;planeja();paradas()};
   // paradas de rolagem: onde cada seção fica centrada
@@ -117,8 +117,8 @@ export async function iniciar(){
     // sombra: refaz quando a luz, o enquadramento ou as placas mudam; parada, basta de vez em quando
     idade++;const mexeu=uni.uLuz.value.distanceTo(sl)>.004||al.distanceTo(sa)>.004||Math.abs(raio-sr)>.004||Math.abs(a[8]-se)>.004;
     if(uni.uTemSombra.value&&!AB.sombra&&(idade>=6||mexeu&&idade>=2)){idade=0;sl.copy(uni.uLuz.value);sa.copy(al);sr=raio;se=a[8];uni.uMatSombra.value.multiplyMatrices(solC.projectionMatrix,solC.matrixWorldInverse);uni.uTemSombra.value=0;uni.uSombra.value=null;rd.setRenderTarget(sombra);rd.clear();cena.overrideMaterial=prof;rd.render(cena,solC);cena.overrideMaterial=null;uni.uTemSombra.value=1;uni.uSombra.value=sombra.depthTexture}
-    // resolução dinâmica: em movimento usa a escala que a máquina aguenta; parada, volta à nitidez total
-    const anda=Math.abs(tv-t)>.004;quieta=anda?0:quieta+dt;const quer=AB.esc??(quieta>.25?Math.max(piso,repouso):piso);esc+=(quer-esc)*(1-Math.exp(-dt*(quer<esc?30:5)));if(Math.abs(quer-esc)<.004)esc=quer;
+    // a nitidez não depende da rolagem: só muda se a máquina não der conta, e devagar para não aparecer
+    const quer=AB.esc??piso;esc+=(quer-esc)*(1-Math.exp(-dt*(quer<esc?4:1.5)));if(Math.abs(quer-esc)<.004)esc=quer;
     const ew=Math.max(1,Math.round(alvo.width*esc)),eh=Math.max(1,Math.round(alvo.height*esc)),f=fx.mat.uniforms;f.uEsc.value=ew/alvo.width;f.uTraco.value=Math.max(.8,traco*esc);
     alvo.viewport.set(0,0,ew,eh); // sem scissor: recortar a limpeza impede o caminho rápido da placa
     rd.setRenderTarget(alvo);rd.clear();if(!AB.cena)rd.render(cena,cam);
@@ -132,31 +132,30 @@ export async function iniciar(){
       const cam2=`M${x0.toFixed(0)} ${y0.toFixed(0)}H${xm.toFixed(0)}L${X.toFixed(1)} ${Y.toFixed(1)}`;if(cam2!==feito){feito=cam2;tr.setAttribute('d',cam2);bola.setAttribute('cx',X.toFixed(1));bola.setAttribute('cy',Y.toFixed(1))}linha.style.opacity=T.MathUtils.smoothstep(.2-per,0,.1)}else linha.style.opacity=0;
     if(k!==ativo){ativo=k;mapa.forEach((m,i)=>i===k-2?m.setAttribute('aria-current','true'):m.removeAttribute('aria-current'))}
   }
-  // ajuste fino durante a rolagem: só a escala interna muda, nada é realocado
-  let vis=!document.hidden,ult=0,jan=[],calma=0,espera=0,hz=[];
+  // rede de segurança: só a escala interna muda, nada é realocado; se subir não der certo, a próxima tentativa demora o dobro
+  let vis=!document.hidden,ult=0,jan=[],calma=0,lenta=0,espera=0,pausa=8000,subiu=false,hz=[];
   const vigia=ms=>{const g=ms-ult;ult=ms;if(g>200){jan.length=0;return}
-    // ritmo do monitor: em 120 ou 144 Hz a meta aperta, se a placa der conta
-    if(hz&&hz.push(g)>=40){hz.sort((x,y)=>x-y);const p=T.MathUtils.clamp(hz[12],6.6,16.7);hz=null;if(p<14&&porPx*W*H*dpr*dpr*.5625<p*.7){alvoMs=p;planeja()}}
+    // ritmo do monitor: em 120 ou 144 Hz a meta aperta, se a placa der conta sem perder nitidez
+    if(hz&&hz.push(g)>=40){hz.sort((x,y)=>x-y);const p=T.MathUtils.clamp(hz[12],6.6,16.7);hz=null;if(p<14&&porPx*W*H*dpr*dpr<p*.7)alvoMs=p}
     jan.push(g);if(jan.length<16)return;
     const m=jan.sort((x,y)=>x-y)[9];jan.length=0; // percentil 60: ignora engasgo isolado de outro programa
-    if(quieta>.6){if(m>alvoMs*1.6)repouso=Math.max(.75,repouso-.06);return}
-    if(m>alvoMs*1.25){calma=0;teto=Math.max(chao,piso-.05);espera=ms+8000;
-      if(piso<=.6&&m>40){uni.uTemSombra.value=0;uni.uMicro.value=0}
-      piso=Math.max(m>alvoMs*1.8||piso<chao?Math.max(.5,.6*nativo):chao,piso-(m>alvoMs*1.8?.14:.07))}
-    else if(++calma>1){calma=0;if(ms>espera)teto=nativo;piso=Math.min(teto,piso+.06)}};
+    if(m>alvoMs*1.25){calma=0;if(++lenta<3)return;lenta=0; // três janelas seguidas: é a cena, não um pico passageiro
+      const grave=m>alvoMs*1.8;if(piso<=.6&&m>40){uni.uTemSombra.value=0;uni.uMicro.value=0}
+      piso=Math.min(piso,Math.max(grave?Math.max(.5,.6*nativo):chao,piso-(grave?.12:.05)));if(subiu){subiu=false;pausa=Math.min(12e4,pausa*2)}espera=ms+pausa}
+    else{lenta=0;if(++calma>3&&ms>espera&&piso<teto){calma=0;subiu=true;piso=Math.min(teto,piso+.04)}}};
   const roda=ms=>{if(vis){quadro(ms);if(!window.__semVigia)vigia(ms)}requestAnimationFrame(roda)};
   document.addEventListener('visibilitychange',()=>vis=!document.hidden);
   {rd.setRenderTarget(alvo);const a=rd.compileAsync(cena,cam);rd.setRenderTarget(sombra);const ex=new T.Scene();ex.add(new T.Mesh(anim.cpu.geometry,prof));const b=rd.compileAsync(ex,solC);rd.setRenderTarget(null);const c=rd.compileAsync(fx.cena,fx.cam);
     await Promise.all([a,b,c]);}
   const fc=[];cena.traverse(o=>{if(o.isMesh){fc.push([o,o.visible]);o.frustumCulled=false;o.visible=true}});quadro(performance.now());fc.forEach(([o,v])=>{o.frustumCulled=true;o.visible=v});
   await respira();quadro(performance.now());
-  // calibra com a cena ainda invisível: espera a GPU terminar 4 quadros e guarda a mediana
-  {const gl=rd.getContext(),px=new Uint8Array(4),a=[];esc=1;piso=repouso=1;for(let k=0;k<5;k++){await respira();const u=performance.now();quadro(u);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(k)a.push(performance.now()-u);if(a[0]>250)break}
-    rd.resetState();a.sort((x,y)=>x-y);const c=a[a.length>>1];porPx=c/(W*H*dpr*dpr);planeja();esc=repouso;
+  // calibra com a cena ainda invisível: espera a GPU terminar 4 quadros e guarda o menor, porque outro programa só pode atrasar a medida
+  {const gl=rd.getContext(),px=new Uint8Array(4),a=[];esc=1;piso=1;for(let k=0;k<5;k++){await respira();const u=performance.now();quadro(u);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(k)a.push(performance.now()-u);if(a[0]>250)break}
+    rd.resetState();a.sort((x,y)=>x-y);const c=a[0];porPx=c/(W*H*dpr*dpr);planeja();esc=piso;
     // sem placa de vídeo o navegador desenha pelo processador: melhor a imagem parada que uma página travada
     if(c*.36>60&&!window.__forca3d){lenis?.destroy();rd.dispose();return false}}
   document.documentElement.classList.add('viva');requestAnimationFrame(roda);
-  window.__cena={get t(){return t},ir:i=>{(lenis?lenis.scrollTo(par[i],{immediate:true}):scrollTo(0,par[i]));t=i},info:rd.info,get esc(){return esc},get piso(){return piso},get nativo(){return nativo},get repouso(){return repouso},get alvo(){return alvoMs},get custo(){return porPx*W*H*dpr*dpr},quadro};
+  window.__cena={get t(){return t},ir:i=>{(lenis?lenis.scrollTo(par[i],{immediate:true}):scrollTo(0,par[i]));t=i},info:rd.info,get esc(){return esc},get piso(){return piso},get nativo(){return nativo},get alvo(){return alvoMs},get custo(){return porPx*W*H*dpr*dpr},quadro};
   return true}
 
 // cor do menu conforme o fundo da seção que está sob ele
