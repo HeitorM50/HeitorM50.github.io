@@ -24,7 +24,7 @@ function decalLado(){
     const risco=(pts,cor,w)=>{x.strokeStyle=cor;x.lineWidth=w;x.lineJoin='round';x.beginPath();pts.forEach(([z,y],i)=>x[i?'lineTo':'moveTo'](X(z),Y(y)));x.stroke()};
     const area=(pts,cor)=>{x.fillStyle=cor;x.beginPath();pts.forEach(([z,y],i)=>x[i?'lineTo':'moveTo'](X(z),Y(y)));x.closePath();x.fill()};
     // têmpora
-    txt(L('NÃO ABRIR','DO NOT OPEN'),l?.12:-.46,.74,50,0);txt(L('CONTÉM 24 PROJETOS','24 PROJECTS INSIDE'),l?.12:-.46,.69,22,0,'#0d0d18',500);
+    txt(L('NÃO ABRIR','DO NOT OPEN'),l?.12:-.46,.74,50,0);txt(L('CONTÉM 25 PROJETOS','25 PROJECTS INSIDE'),l?.12:-.46,.69,22,0,'#0d0d18',500);
     raio(x,X(.04),Y(.5),58);
     risco([[-.46,.62],[-.1,.62],[-.04,.56],[-.04,.36]],'#0b0b14',4);
     [[-.44,.83],[.1,.84],[.25,.4],[-.44,.0],[.22,.13]].forEach(([z,y])=>parafuso(x,X(z),Y(y),13));

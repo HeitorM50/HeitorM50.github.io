@@ -1,4 +1,4 @@
-// Câmera, rolagem e quadro a quadro. O progresso t vai de 0 (abertura) a 16 (contato); cada inteiro é uma parada.
+// Câmera, rolagem e quadro a quadro. O progresso t vai de 0 (abertura) a 17 (contato); cada inteiro é uma parada.
 import * as T from './three.module.min.js';
 import Lenis from './lenis.js';
 import {montar} from './pecas.js';
@@ -25,23 +25,27 @@ const NOS=[
  [6,  [-.75,-.8,-2.35],[0,-1.02,-.55],40, .15, 2.7],
  [6.5,[-2.1,-1.35,-.3],[0,-1.5,-.1],  46, 0,   2.7],
  [7,  [-1.0,-1.5,1.95],[-.02,-1.78,.2],40,-.17,2.5],
- [7.5,[-4.4,.6,4.2],   [0,-.4,0],     34, .0,  1.6],
- [8,  [-5.4,1.7,5.4],  [0,.05,0],     30, .25, .6,.2],
- [8.55,[-3.4,.6,-2.6], [0,-.2,-.3],   40, .1,  1.9,.05],
- [9,  [-.25,-.1,-2.15],[0,-.42,-.5],  44, .18, 2.3],
- [10, [.3,-1.15,-2.1], [0,-1.08,-.5], 42,-.2,  2.3],
- [11, [-.45,-1.95,-2.1],[0,-1.75,-.4],42,.18, 1.6],
- [11.45,[-4.4,-1.3,.8],[-.3,-1.6,0],  36, .27, .9],
- [12, [-3.0,-1.55,3.3],[-.62,-2.12,.1],36,.27, .3],
- [12.5,[-2.2,-.2,4.6], [-.1,-.6,.1],  34, .2,  .3],
- [13, [-1.5,.55,4.6],  [0,.2,.2],     32, .21, .16,.2],
- [13.6,[-5.2,.8,6.2],  [0,-.4,0],     32, .3,  1.0],
- [14.4,[-6.2,.6,4.6],  [0,-.7,0],     32, .3,  1.2],
- [15, [-6.2,.5,6.0],   [0,-.7,0],     31, .19, .5],
- [15.6,[-3.4,.3,7.6],  [0,-.72,0],    30, .1,  .12],
- [16, [-1.5,.12,7.9],  [0,-.66,0],    29, .17, 0]
+ [7.35,[-3.6,-.3,2.9],  [-.1,-1.0,0],  38, .0,  1.9],
+ [7.7,[-3.3,.5,-2.1],   [0,-.3,-.3],   42, .1,  2.1],
+ [8,  [-.25,-.1,-2.15],[0,-.42,-.5],  44, .18, 2.3],
+ [9, [.3,-1.15,-2.1], [0,-1.08,-.5], 42,-.2,  2.3],
+ [10, [-.45,-1.95,-2.1],[0,-1.75,-.4],42,.18, 1.6],
+ [10.45,[-4.4,-1.3,.8],[-.3,-1.6,0],  36, .27, .9],
+ [11, [-3.0,-1.55,3.3],[-.62,-2.12,.1],36,.27, .3],
+ [11.5,[-2.2,-.2,4.6], [-.1,-.6,.1],  34, .2,  .3],
+ [12, [-1.5,.55,4.6],  [0,.2,.2],     32, .21, .16,.2],
+ [12.5,[2.2,.7,5.9],   [0,-.2,.1],    32, .26, .5],
+ [13, [5.0,.7,5.6],    [0,-.45,0],    31, .3,  .9],
+ [13.55,[3.4,-.3,5.2], [0,-1.0,0],    32, .3,  .7],
+ [14, [1.5,-1.5,4.7],  [-.1,-1.55,.1],33, .3,  .25],
+ [14.35,[-2.2,-.2,6.0],[0,-.9,0],     32, .3,  .6],
+ [14.6,[-5.2,.8,6.2],  [0,-.4,0],     32, .3,  1.0],
+ [15.4,[-6.2,.6,4.6],  [0,-.7,0],     32, .3,  1.2],
+ [16, [-6.2,.5,6.0],   [0,-.7,0],     31, .19, .5],
+ [16.6,[-3.4,.3,7.6],  [0,-.72,0],    30, .1,  .12],
+ [17, [-1.5,.12,7.9],  [0,-.66,0],    29, .17, 0]
 ].map(([t,p,a,f,s,e,v=0])=>[t,...p,...a,f,s,e,v]);
-const no=new Float32Array(10);
+const FIM=NOS.at(-1)[0];const no=new Float32Array(10);
 function amostra(t){
   let i=0;while(i<NOS.length-2&&t>NOS[i+1][0])i++;const A=NOS[i],B=NOS[i+1],P=NOS[Math.max(i-1,0)],Q=NOS[Math.min(i+2,NOS.length-1)],h=B[0]-A[0],u=T.MathUtils.clamp((t-A[0])/h,0,1),u2=u*u,u3=u2*u;
   for(let k=1;k<11;k++){const m0=i?(B[k]-P[k])/(B[0]-P[0]):0,m1=Q!==B?(Q[k]-A[k])/(Q[0]-A[0]):0;
@@ -95,14 +99,14 @@ export async function iniciar(){
     lenis?.raf(ms);
     const tv=progresso();t=quieto?Math.round(tv):t+(tv-t)*(1-Math.exp(-dt*15));
     sx+=(mx-sx)*(1-Math.exp(-dt*4));sy+=(my-sy)*(1-Math.exp(-dt*4));
-    const a=amostra(t),longe=T.MathUtils.smoothstep(Math.min(Math.abs(t),Math.abs(t-16),Math.abs(t-14.5)*.7+.5,9),1.6,.4);
+    const a=amostra(t),longe=T.MathUtils.smoothstep(Math.min(Math.abs(t),Math.abs(t-FIM),Math.abs(t-FIM+1.5)*.7+.5,9),1.6,.4);
     pos.set(a[0],a[1],a[2]);al.set(a[3],a[4],a[5]);
     // tela estreita: afasta e sobe o assunto, porque a ficha ocupa a metade de baixo
     const asp=W/H,rec=asp<1?T.MathUtils.lerp(1.55,1,T.MathUtils.clamp((asp-.45)/.55,0,1)):1;
     d.copy(pos).sub(al).multiplyScalar(rec*(estreito?1+.22*longe:1));
     const gira=sx*(.05+.12*longe)+(quieto?0:Math.sin(tempo*.35)*.05*longe);d.applyAxisAngle(up,-gira);d.y+=sy*.12*d.length()*.3;
     pos.copy(al).add(d);cam.position.copy(pos);cam.lookAt(al);cam.fov=a[6];
-    const lat=estreito?0:a[7],alt=estreito?T.MathUtils.lerp(T.MathUtils.lerp(-.125,.21,T.MathUtils.smoothstep(t,.1,1)),.16,T.MathUtils.smoothstep(t,14.2,15)):a[9];cam.setViewOffset(W,H,-lat*W,alt*H,W,H);cam.updateProjectionMatrix();
+    const lat=estreito?0:a[7],alt=estreito?T.MathUtils.lerp(T.MathUtils.lerp(-.125,.21,T.MathUtils.smoothstep(t,.1,1)),.16,T.MathUtils.smoothstep(t,FIM-1.8,FIM-1)):a[9];cam.setViewOffset(W,H,-lat*W,alt*H,W,H);cam.updateProjectionMatrix();
     explodir(a[8],tempo,{temporaE:t<.8?1.5:1});
     // sol acompanha o lado da câmera, então as faces vistas sempre têm luz e sombra
     const az=Math.atan2(d.x,d.z)-.75;uni.uLuz.value.set(Math.sin(az)*.8,.85,Math.cos(az)*.8).normalize();uni.uTempo.value=tempo;uni.uPapel.value.lerp(azul[Math.min(sec.length-1,Math.round(t))]?pAzul:pBranco,1-Math.exp(-dt*5));

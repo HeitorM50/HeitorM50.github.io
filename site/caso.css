@@ -1,0 +1,23 @@
+/* páginas de caso: a peça do projeto na abertura, o texto numa coluna e as telas passando da margem */
+.caso{background:#fff}
+.capa-caso{position:relative;min-height:88svh;background:var(--azul);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:10px clamp(16px,3vw,44px) 0}
+.arte{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.capa-caso nav,.titulo{position:relative;z-index:1}.capa-caso nav{display:flex;justify-content:space-between;gap:16px}.capa-caso nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;color:var(--tinta);border:var(--traco) solid var(--tinta);font-weight:600;text-decoration:none;transition:background-color .2s,color .2s}.capa-caso nav a:hover{background:var(--tinta);color:#fff}
+.titulo{width:fit-content;max-width:min(680px,56vw);margin-left:calc(-1*clamp(16px,3vw,44px));padding:30px 46px clamp(28px,5svh,50px) clamp(16px,3vw,44px);background:var(--azul);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}.titulo .premio{display:inline-block}.titulo h1{margin:18px 0 0;font-size:clamp(48px,7.4vw,124px);font-weight:500;line-height:.92;letter-spacing:-.05em}.lead{margin-top:22px;font-size:clamp(18px,1.6vw,23px);line-height:1.4;max-width:27em}
+@media(min-width:860px){.titulo.direita{margin:0 calc(-1*clamp(16px,3vw,44px)) 0 auto;width:min(600px,42vw);padding-left:46px;clip-path:polygon(34px 0,100% 0,100% 100%,0 100%,0 34px)}}
+.caso main{padding:0 clamp(16px,3vw,44px) 12svh}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--traco) solid var(--tinta)}.numeros div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:28px 24px 26px 0}.numeros div+div{border-left:var(--traco) solid var(--tinta);padding-left:24px}.numeros dd{font:700 clamp(34px,4.6vw,72px)/1 var(--tec);letter-spacing:-.02em}.numeros dt{margin-top:8px;font-size:16px;line-height:1.35}
+.corrido{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(20px,4vw,64px)}
+.corrido section{grid-column:1/-1;display:grid;grid-template-columns:subgrid;padding:clamp(34px,6svh,60px) 0 0}.corrido h2{margin:0;font-size:clamp(24px,2.3vw,36px);font-weight:600;line-height:1.08;letter-spacing:-.03em}.corrido p{max-width:36em;font-size:clamp(17px,1.35vw,20px);line-height:1.55}
+.corrido figure{grid-column:1/-1;margin:clamp(34px,6svh,60px) 0 0;border:var(--traco) solid var(--tinta);overflow:hidden;background:#dfe5f2}.corrido figure img{width:100%;height:auto}
+.caso .acoes{margin-top:clamp(36px,7svh,70px)}.caso main .bt.dois{--f:var(--azul)}
+.caso footer{background:var(--tinta);color:#fff;padding:clamp(28px,6svh,56px) clamp(16px,3vw,44px) 34px}.prox{display:block;text-decoration:none}.prox span{font:600 17px/1.2 var(--tec)}.prox b{display:block;width:fit-content;margin-top:6px;font-size:clamp(44px,8vw,132px);font-weight:500;line-height:1;letter-spacing:-.05em;transition:transform .5s cubic-bezier(.22,1,.36,1)}.prox:hover b{transform:translateX(18px)}
+.caso footer p{margin-top:30px;padding-top:14px;border-top:2px solid #fff;display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}.caso footer p a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+/* onde o navegador liga animação à rolagem: a peça desliza devagar e as telas se abrem; sem isso, tudo já nasce visível */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .arte{animation:arte linear both;animation-timeline:scroll();animation-range:0 100svh}@keyframes arte{to{transform:translateY(9%) scale(1.1)}}
+  .corrido figure img{animation:tela linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes tela{from{transform:scale(1.12)}}
+  .corrido h2{animation:chega linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes chega{from{transform:translateX(-28px)}}
+}}
+@media(max-width:859px){.capa-caso{min-height:92svh;padding:12px 16px 0}.arte{width:100%;height:62%}.titulo{width:auto;max-width:none;margin:0 -16px;padding:22px 16px 26px;clip-path:none}.titulo h1{margin-top:14px}.lead{margin-top:14px}
+  .corrido{grid-template-columns:minmax(0,1fr)}.corrido section{gap:10px}.numeros div{padding:20px 12px 18px 0}.numeros div+div{padding-left:12px}.numeros dt{font-size:14.5px}.numeros dd{font-size:clamp(24px,7.6vw,44px)}.caso .bt{white-space:normal}}
