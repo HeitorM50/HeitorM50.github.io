@@ -3,7 +3,7 @@ import * as T from './three.module.min.js';
 import Lenis from './lenis.js';
 import {montar} from './pecas.js';
 import {carregar} from './malha.js';
-import {uni,posfx,soProfundidade} from './tinta.js';
+import {uni,posfx,soProfundidade,material} from './tinta.js';
 
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,6 +45,10 @@ const NOS=[
  [16.6,[-3.4,.3,7.6],  [0,-.72,0],    30, .1,  .12],
  [17, [-1.5,.12,7.9],  [0,-.66,0],    29, .17, 0]
 ].map(([t,p,a,f,s,e,v=0])=>[t,...p,...a,f,s,e,v]);
+// com a órbita de projetos, a câmera fica de longe e contorna a cabeça enquanto a volta acontece: a parada 15 vai de 15 a 15+GIRO
+const SEM=[...NOS],GIRO=.3,OD=10.7,OE=.15,AZ=[.62,-.72],comOrbita=v=>{NOS.length=0;if(!v){NOS.push(...SEM);return}
+  const no=(t,u)=>{const z=AZ[0]+(AZ[1]-AZ[0])*u,c=Math.cos(OE)*OD;return[t,Math.sin(z)*c,-.78+Math.sin(OE)*OD,Math.cos(z)*c,0,-.78,0,32,0,.3,.035]};
+  NOS.push(...SEM.filter(n=>n[0]<=14),[14.5,3.6,-.4,6.9,0,-1.05,0,32,.17,.7,.03],...[0,.25,.5,.75,1].map(u=>no(15+GIRO*u,u)),[15.65,-6.6,.7,7.2,0,-.74,0,31.5,.1,.6,.04],...SEM.filter(n=>n[0]>=16))};
 const FIM=NOS.at(-1)[0];const no=new Float32Array(10);
 function amostra(t){
   let i=0;while(i<NOS.length-2&&t>NOS[i+1][0])i++;const A=NOS[i],B=NOS[i+1],P=NOS[Math.max(i-1,0)],Q=NOS[Math.min(i+2,NOS.length-1)],h=B[0]-A[0],u=T.MathUtils.clamp((t-A[0])/h,0,1),u2=u*u,u3=u2*u;
@@ -75,13 +79,16 @@ export async function iniciar(){
   const medir=()=>{W=innerWidth;H=innerHeight;estreito=W<860;// tela pequena ganha pixels extras para o traço ficar liso; tela grande tem teto, senão 4K custaria 14 milhões por quadro
     dpr=Math.min(Math.max(1.3,Math.min(devicePixelRatio||1,1.6)),Math.max(Math.sqrt(3.7e6/(W*H)),Math.min(devicePixelRatio||1,Math.sqrt(5e6/(W*H)))));rd.setPixelRatio(dpr);rd.setSize(W,H,false);const w=Math.round(W*dpr),h=Math.round(H*dpr);if(alvo.width!==w||alvo.height!==h)alvo.setSize(w,h);fx.mat.uniforms.uPx.value.set(1/w,1/h);traco=Math.max(1.15,1.25*dpr);cam.aspect=W/H;planeja();paradas()};
   // paradas de rolagem: onde cada seção fica centrada
-  const sec=$$('main>section');let par=[],ritmo=[];
-  const paradas=()=>{const y=scrollY;par=sec.map((s,i)=>{const b=s.getBoundingClientRect();return i===0?0:Math.min(b.top+y+Math.max(0,(b.height-innerHeight)/2),document.documentElement.scrollHeight-innerHeight)});
+  const sec=$$('main>section');let par=[],saida=[],ritmo=[],orb=null,usaO=false;
+  const paradas=()=>{const y=scrollY;par=sec.map((s,i)=>{const b=s.getBoundingClientRect();return i===0?0:Math.min(b.top+y+Math.max(0,(b.height-innerHeight)/2),document.documentElement.scrollHeight-innerHeight)});saida=[...par];
+    // a órbita é uma parada comprida: vai de quando a seção gruda no topo até quando solta
+    if(usaO){const b=orb.sec.getBoundingClientRect();par[15]=b.top+y;saida[15]=b.bottom+y-innerHeight}
     // velocidade ao cruzar cada peça: 45% da média dos trechos vizinhos
-    const v=par.slice(1).map((p,i)=>1/Math.max(1,p-par[i]));ritmo=par.map((_,i)=>.45*(i===0?v[0]:i===par.length-1?v[i-1]:2*v[i-1]*v[i]/(v[i-1]+v[i])))};
+    const v=par.slice(1).map((p,i)=>1/Math.max(1,p-saida[i]));ritmo=par.map((_,i)=>.45*(i===0?v[0]:i===par.length-1?v[i-1]:2*v[i-1]*v[i]/(v[i-1]+v[i])));if(usaO)ritmo[15]=GIRO/Math.max(1,saida[15]-par[15])};
   const progresso=()=>{const y=scrollY;let i=0;while(i<par.length-2&&y>=par[i+1])i++;// curva monótona: a câmera desacelera em cada peça sem parar, e a velocidade nunca dá salto entre seções
-    const h=Math.max(1,par[i+1]-par[i]),u=T.MathUtils.clamp((y-par[i])/h,0,1),m0=ritmo[i]*h,m1=ritmo[i+1]*h,u2=u*u,u3=u2*u;
-    return i+(u3-2*u2+u)*m0+(-2*u3+3*u2)+(u3-u2)*m1};
+    if(usaO&&i===15&&y<=saida[15])return 15+GIRO*T.MathUtils.clamp((y-par[15])/Math.max(1,saida[15]-par[15]),0,1);
+    const f=usaO&&i===15?GIRO:0,h=Math.max(1,par[i+1]-saida[i]),u=T.MathUtils.clamp((y-saida[i])/h,0,1),m0=ritmo[i]*h,m1=ritmo[i+1]*h,u2=u*u,u3=u2*u;
+    return i+f+(u3-2*u2+u)*m0+(-2*u3+3*u2)*(1-f)+(u3-u2)*m1};
   let lenis=null;if(!quieto){lenis=new Lenis({lerp:.13,wheelMultiplier:.9,anchors:true,autoRaf:false})}
   medir();addEventListener('resize',medir);new ResizeObserver(paradas).observe(document.body);
 
@@ -103,10 +110,13 @@ export async function iniciar(){
     pos.set(a[0],a[1],a[2]);al.set(a[3],a[4],a[5]);
     // tela estreita: afasta e sobe o assunto, porque a ficha ocupa a metade de baixo
     const asp=W/H,rec=asp<1?T.MathUtils.lerp(1.55,1,T.MathUtils.clamp((asp-.45)/.55,0,1)):1;
-    d.copy(pos).sub(al).multiplyScalar(rec*(estreito?1+.22*longe:1));
+    const no15=usaO?T.MathUtils.smoothstep(t,14.55,15)*(1-T.MathUtils.smoothstep(t,15+GIRO,15.7)):0; // o quanto a câmera está na órbita
+    // na órbita, o anel cabe entre os filtros (137 px) e o nome do projeto (200 px), em qualquer altura de tela
+    const zona=Math.max(200,H-337);d.copy(pos).sub(al).multiplyScalar(rec*(estreito?1+.22*longe:1+(T.MathUtils.clamp(H*.625/zona,.92,1.6)-1)*no15));
     const gira=sx*(.05+.12*longe)+(quieto?0:Math.sin(tempo*.35)*.05*longe);d.applyAxisAngle(up,-gira);d.y+=sy*.12*d.length()*.3;
     pos.copy(al).add(d);cam.position.copy(pos);cam.lookAt(al);cam.fov=a[6];
-    const lat=estreito?0:a[7],alt=estreito?T.MathUtils.lerp(T.MathUtils.lerp(-.125,.21,T.MathUtils.smoothstep(t,.1,1)),.16,T.MathUtils.smoothstep(t,FIM-1.8,FIM-1)):a[9];cam.setViewOffset(W,H,-lat*W,alt*H,W,H);cam.updateProjectionMatrix();
+    const lat=estreito?0:a[7];let alt=estreito?T.MathUtils.lerp(T.MathUtils.lerp(-.125,.21,T.MathUtils.smoothstep(t,.1,1)),.16,T.MathUtils.smoothstep(t,FIM-1.8,FIM-1)):a[9];alt+=no15*(estreito?-.1:.465-(137+zona/2)/H);cam.setViewOffset(W,H,-lat*W,alt*H,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    const po=orb?orb.quadro(dt,tempo,Math.atan2(d.x,d.z)+gira*.6,cam,W,H):0;
     explodir(a[8],tempo,{temporaE:t<.8?1.5:1});
     // sol acompanha o lado da câmera, então as faces vistas sempre têm luz e sombra
     const az=Math.atan2(d.x,d.z)-.75;uni.uLuz.value.set(Math.sin(az)*.8,.85,Math.cos(az)*.8).normalize();uni.uTempo.value=tempo;uni.uPapel.value.lerp(azul[Math.min(sec.length-1,Math.round(t))]?pAzul:pBranco,1-Math.exp(-dt*5));
@@ -120,7 +130,7 @@ export async function iniciar(){
 
     // sombra: refaz quando a luz, o enquadramento ou as placas mudam; parada, basta de vez em quando
     idade++;const mexeu=uni.uLuz.value.distanceTo(sl)>.004||al.distanceTo(sa)>.004||Math.abs(raio-sr)>.004||Math.abs(a[8]-se)>.004;
-    if(uni.uTemSombra.value&&!AB.sombra&&(idade>=6||mexeu&&idade>=2)){idade=0;sl.copy(uni.uLuz.value);sa.copy(al);sr=raio;se=a[8];uni.uMatSombra.value.multiplyMatrices(solC.projectionMatrix,solC.matrixWorldInverse);uni.uTemSombra.value=0;uni.uSombra.value=null;rd.setRenderTarget(sombra);rd.clear();cena.overrideMaterial=prof;rd.render(cena,solC);cena.overrideMaterial=null;uni.uTemSombra.value=1;uni.uSombra.value=sombra.depthTexture}
+    if(uni.uTemSombra.value&&!AB.sombra&&(idade>=6||mexeu&&idade>=2)){idade=0;sl.copy(uni.uLuz.value);sa.copy(al);sr=raio;se=a[8];uni.uMatSombra.value.multiplyMatrices(solC.projectionMatrix,solC.matrixWorldInverse);uni.uTemSombra.value=0;uni.uSombra.value=null;rd.setRenderTarget(sombra);rd.clear();const go=orb?.grupo.visible;if(go)orb.grupo.visible=false;cena.overrideMaterial=prof;rd.render(cena,solC);cena.overrideMaterial=null;if(go)orb.grupo.visible=true;uni.uTemSombra.value=1;uni.uSombra.value=sombra.depthTexture}
     // a nitidez não depende da rolagem: só muda se a máquina não der conta, e devagar para não aparecer
     const quer=AB.esc??piso;esc+=(quer-esc)*(1-Math.exp(-dt*(quer<esc?4:1.5)));if(Math.abs(quer-esc)<.004)esc=quer;
     const ew=Math.max(1,Math.round(alvo.width*esc)),eh=Math.max(1,Math.round(alvo.height*esc)),f=fx.mat.uniforms;f.uEsc.value=ew/alvo.width;f.uTraco.value=Math.max(.8,traco*esc);
@@ -149,17 +159,33 @@ export async function iniciar(){
     else{lenta=0;if(++calma>3&&ms>espera&&piso<teto){calma=0;subiu=true;piso=Math.min(teto,piso+.04)}}};
   const roda=ms=>{if(vis){quadro(ms);if(!window.__semVigia)vigia(ms)}requestAnimationFrame(roda)};
   document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+  // o material dos cartões da órbita já é desenhado aqui: a placa só o prepara de fato no primeiro uso, e isso travaria a rolagem lá embaixo
+  const ensaio=new T.Mesh(anim.cpu.geometry,material({MAPA:1}));cena.add(ensaio);
   {rd.setRenderTarget(alvo);const a=rd.compileAsync(cena,cam);rd.setRenderTarget(sombra);const ex=new T.Scene();ex.add(new T.Mesh(anim.cpu.geometry,prof));const b=rd.compileAsync(ex,solC);rd.setRenderTarget(null);const c=rd.compileAsync(fx.cena,fx.cam);
     await Promise.all([a,b,c]);}
   const fc=[];cena.traverse(o=>{if(o.isMesh){fc.push([o,o.visible]);o.frustumCulled=false;o.visible=true}});quadro(performance.now());fc.forEach(([o,v])=>{o.frustumCulled=true;o.visible=v});
-  await respira();quadro(performance.now());
+  await respira();quadro(performance.now());cena.remove(ensaio);
   // calibra com a cena ainda invisível: espera a GPU terminar 4 quadros e guarda o menor, porque outro programa só pode atrasar a medida
   {const gl=rd.getContext(),px=new Uint8Array(4),a=[];esc=1;piso=1;for(let k=0;k<5;k++){await respira();const u=performance.now();quadro(u);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(k)a.push(performance.now()-u);if(a[0]>250)break}
     rd.resetState();a.sort((x,y)=>x-y);const c=a[0];porPx=c/(W*H*dpr*dpr);planeja();esc=piso;
     // sem placa de vídeo o navegador desenha pelo processador: melhor a imagem parada que uma página travada
     if(c*.36>60&&!window.__forca3d){lenis?.destroy();rd.dispose();return false}}
   document.documentElement.classList.add('viva');requestAnimationFrame(roda);
-  window.__cena={get t(){return t},ir:i=>{(lenis?lenis.scrollTo(par[i],{immediate:true}):scrollTo(0,par[i]));t=i},info:rd.info,get esc(){return esc},get piso(){return piso},get nativo(){return nativo},get alvo(){return alvoMs},get custo(){return porPx*W*H*dpr*dpr},quadro};
+  window.__cena={get t(){return t},get orbita(){return orb},ir:i=>{(lenis?lenis.scrollTo(par[i],{immediate:true}):scrollTo(0,par[i]));t=i},info:rd.info,get esc(){return esc},get piso(){return piso},get nativo(){return nativo},get alvo(){return alvoMs},get custo(){return porPx*W*H*dpr*dpr},quadro};
+  // a órbita chega depois, com a página já rodando; sem ela, a seção continua sendo a lista
+  (window.requestIdleCallback??(f=>setTimeout(f,300)))(async()=>{try{ // com prazo: em máquina lenta a folga nunca chega
+    const{criar}=await import('./orbita.js'),vai=(y,s)=>lenis?lenis.scrollTo(y,s?{duration:.9,force:true}:{immediate:true,force:true}):scrollTo(0,y);
+    const nova=await criar({quieto,estreito,rolagem:{inicio:()=>par[15],fim:()=>saida[15],mede:()=>{lenis?.resize();paradas()},vai}});await nova.pronto;
+    // manda imagens e programa para a placa agora, e não no meio da rolagem
+    for(const x of nova.texturas){rd.initTexture(x);await respira()}
+    // cada cartão é desenhado uma vez num canto de 1 pixel, um por quadro
+    {const so=new T.Scene();so.add(nova.grupo);const cs=nova.grupo.children;for(const c of cs){cs.forEach(o=>o.visible=o===c);alvo.viewport.set(0,0,1,1);rd.setRenderTarget(alvo);rd.render(so,cam);rd.setRenderTarget(null);await new Promise(r=>requestAnimationFrame(r))}}
+    nova.grupo.visible=false;cena.add(nova.grupo);orb=nova;
+    const troca=v=>{const s=orb.sec,b=s.getBoundingClientRect(),dentro=b.top<H*.5&&b.bottom>H*.5,fim=b.bottom;usaO=v;s.classList.toggle('orb',v);orb.liga(v);comOrbita(v);lenis?.resize();paradas();
+      // a altura da seção muda: quem já passou dela, ou está nela, não pode sair do lugar
+      if(dentro)vai(scrollY+s.getBoundingClientRect().top);else if(fim<=H*.5)vai(scrollY+s.getBoundingClientRect().bottom-fim)};
+    orb.modo.hidden=false;orb.modo.addEventListener('click',()=>troca(!usaO));if(!quieto)troca(true);
+    document.documentElement.classList.add('com-orbita')}catch(e){console.warn('sem a órbita',e)}},{timeout:2500});
   return true}
 
 // cor do menu conforme o fundo da seção que está sob ele

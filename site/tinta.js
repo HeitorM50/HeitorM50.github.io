@@ -51,7 +51,7 @@ void main(){
     c=gl_FrontFacing?c:c*.5;
   #endif
   #ifdef MAPA
-    vec4 m=texture(uMapa,vU);c=m.rgb;vinco=1.;
+    vec4 m=texture(uMapa,vU);c=m.rgb;id=uId;
   #endif
   float escuro=1.-smoothstep(.02,.3,dot(c,vec3(.3,.6,.1)));
   float nl=dot(N,uLuz)+(ruido(vO*vec3(7.,9.,7.))-.5)*.16;
