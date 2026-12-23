@@ -1,7 +1,7 @@
 # Versão em inglês: cada texto da página em português tem aqui a sua tradução.
 # Texto novo sem tradução interrompe a geração, para as duas versões nunca ficarem diferentes.
 import re
-IGUAIS=set('''Menu|Heitor Ricardo|Baja|Atlanta|Heitor|Ricardo|Hindsight|Krilltech|HumanoBill|Lina Responde|Crianex Hub|SpendProof|Dark Factory|CounterSpec|Agent Stack 48, lablab.ai|Fireworks Ultra-fast Buildathon 2026|Hacklab Glina 2026|Software Craftsmanship Brasília|IBM Z Watch Party|IBM|Bob v2 Developer|Artificial Intelligence v1|Introduction to Model Context Protocol|Claude Code in Action|Agent Stack 48|IBM Dev Day: Bob in Action|iFood CAMP|C++|ESP32|gateway|Hackathons|Krilltech, PMI Sleep 5|CoOps|baja-telemetry-api|ExtracaoRDA|dev-second-brain|OmaPkDex|omarchy-gcal|AlugaFacil|Logos|Loja Dev|BloodMNIST|rbtree-db|Rusty Explorer|Quadtree Compressor|CryptoArbitrageGraph|heitorm50@gmail.com|LinkedIn|GitHub'''.split('|'))
+IGUAIS=set('''Menu|Heitor Ricardo|Baja|Atlanta|Heitor|Ricardo|Hindsight|Krilltech|HumanoBill|Lina Responde|Crianex Hub|SpendProof|Dark Factory|CounterSpec|Agent Stack 48, lablab.ai|Fireworks Ultra-fast Buildathon 2026|Hacklab Glina 2026|Software Craftsmanship Brasília|IBM Z Watch Party|IBM|Bob v2 Developer|Artificial Intelligence v1|Introduction to Model Context Protocol|Claude Code in Action|Agent Stack 48|IBM Bob Advocate 2026|IBM Advocate 2026|IBM Contributor 2026|IBM Dev Day: Bob in Action|iFood CAMP|C++|ESP32|gateway|Hackathons|Krilltech, PMI Sleep 5|CoOps|baja-telemetry-api|ExtracaoRDA|dev-second-brain|OmaPkDex|omarchy-gcal|AlugaFacil|Logos|Loja Dev|BloodMNIST|rbtree-db|Rusty Explorer|Quadtree Compressor|CryptoArbitrageGraph|heitorm50@gmail.com|LinkedIn|GitHub'''.split('|'))
 T={}
 for l in '''Heitor Ricardo | Software, IA e sistemas embarcados => Heitor Ricardo | Software, AI and embedded systems
 Portfólio de Heitor Ricardo: 25 projetos de software, agentes de IA e sistemas embarcados, dentro de uma cabeça androide. => Heitor Ricardo's portfolio: 25 projects in software, AI agents and embedded systems, inside an android head.
@@ -210,7 +210,17 @@ Artigo na IBM Community => Article on the IBM Community
 Contei como medimos o desperdício de contexto no IBM Bob com o Hindsight, incluindo a hipótese que estava errada. => I wrote about how we measured context waste in IBM Bob with Hindsight, including the hypothesis that turned out wrong.
 Ler o artigo, em inglês => Read the article
 Certificações. => Certifications.
-As duas da IBM são certificações profissionais e podem ser conferidas no Credly. => Both IBM credentials are professional certifications and can be verified on Credly.
+As duas da IBM são certificações profissionais. Elas e os selos de comunidade podem ser conferidos no Credly. => The two from IBM are professional certifications. They and the community badges can be verified on Credly.
+Selos de comunidade da IBM => IBM community badges
+Reconhecem quem compartilha conhecimento e participa da comunidade técnica da IBM. => They recognize people who share knowledge and take part in the IBM technical community.
+IBM, foco no IBM Bob => IBM, focused on IBM Bob
+IBM, contribuição contínua => IBM, sustained contribution
+IBM, primeiras contribuições => IBM, first contributions
+Glina, hackathon => Glina, hackathon
+Hacklab Glina 2026: formação => Hacklab Glina 2026: training program
+Glina, curso de 4 horas => Glina, 4-hour course
+Hacklab Glina 2026: cerimônia de premiação => Hacklab Glina 2026: award ceremony
+Glina, presença => Glina, attendance
 IBM Certified, nível Associate => IBM Certified, Associate level
 IBM, nível Associate => IBM, Associate level
 out. 2026 => Oct 2026

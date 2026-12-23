@@ -86,13 +86,20 @@ crachas=''.join(f'<article class="cracha"><div><p class="faixa"><b>{o}</b><span>
 PP=[('Introduction to Model Context Protocol','Anthropic, curso','dez. 2026','Verificar','https://academy.claude.com/verify/4ad29ef77ff3baf5b0165e486f9db8de'),
 ('Claude Code in Action','Anthropic, curso','nov. 2026','Verificar','https://verify.skilljar.com/c/oc6455uh8n8t'),
 ('Agent Stack 48','lablab.ai, hackathon','dez. 2026','Ver certificado','certificates/agent-stack-48-hackathon.pdf'),
+('Hacklab Glina 2026','Glina, hackathon','dez. 2026','Ver certificado','certificates/hacklab-glina-2026-participacao.pdf'),
+('Hacklab Glina 2026: formação','Glina, curso de 4 horas','dez. 2026','Ver certificado','certificates/hacklab-glina-2026-formacao.pdf'),
+('Hacklab Glina 2026: cerimônia de premiação','Glina, presença','dez. 2026','Ver certificado','certificates/hacklab-glina-2026-premiacao.pdf'),
 ('Hackathon PMI-DF','Student Club do PMI-DF, 11 horas','set. 2026','Ver certificado','certificates/hackathon-pmi-df-2026.pdf'),
 ('IBM Dev Day: Bob in Action','IBM, participação','ago. 2026','Ver certificado','certificates/ibm-dev-day-bob-in-action.pdf'),
 ('iFood CAMP','iFood, participação','','Ver certificado','certificates/ifood-camp.pdf'),
 ('Introdução ao Aprendizado Profundo com PyTorch','UnB, extensão, 8 horas','set. 2026','',''),
 ('Código Seguro: da Ideia à Produção','UnB, extensão, 4 horas. 2º lugar na dinâmica','set. 2026','',''),
 ('XIV Maratona UnB de Programação','UnB, extensão, 8 horas','set. 2026','','')]
-papeis=''.join(f'<li><b>{n}</b><span>{o}</span><span>{d}</span>{lk(v,u)}</li>' for n,o,d,v,u in PP)
+# selos da IBM por contribuir com a comunidade: não são certificações, e o Heitor não é IBM Champion
+SE=[('IBM Bob Advocate 2026','IBM, foco no IBM Bob','dez. 2026','Verificar','https://www.credly.com/badges/4df9e131-1c3f-47ae-bb27-10ca5ca852a7'),
+('IBM Advocate 2026','IBM, contribuição contínua','dez. 2026','Verificar','https://www.credly.com/badges/d04c1441-9bcc-434a-8871-b88266cac956'),
+('IBM Contributor 2026','IBM, primeiras contribuições','nov. 2026','Verificar','https://www.credly.com/badges/3b3b73b5-466d-47b9-9be7-7dffd2749161')]
+papeis,selos=[''.join(f'<li><b>{n}</b><span>{o}</span><span>{d}</span>{lk(v,u)}</li>' for n,o,d,v,u in q) for q in(PP,SE)]
 html=f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Heitor Ricardo | Software, IA e sistemas embarcados</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Portfólio de Heitor Ricardo: 25 projetos de software, agentes de IA e sistemas embarcados, dentro de uma cabeça androide.">
@@ -121,8 +128,8 @@ html=f'''<!DOCTYPE html>
 <div class="mural">{mural}<article class="selo"><b>2º lugar</b><p>Dinâmica de cibersegurança, em grupo, no evento Código Seguro: da Ideia à Produção. UnB, 22 de setembro de 2026.</p></article></div>
 <div class="vozes"><article><h3>Software Craftsmanship Brasília</h3><p>Faço parte da comunidade. Em Atlanta, gravei três vídeos para o Instagram dela.</p><ul>{reels}</ul></article>
 <article><h3>Artigo na IBM Community</h3><p>Contei como medimos o desperdício de contexto no IBM Bob com o Hindsight, incluindo a hipótese que estava errada.</p><p class="links"><a href="{ARTIGO}">Ler o artigo, em inglês</a></p></article></div></div></section>
-<section id="certificacoes" data-fundo="azul"><div class="dentro-g"><h2>Certificações.</h2><p class="intro">As duas da IBM são certificações profissionais e podem ser conferidas no Credly.</p>
-<div class="crachas">{crachas}</div><h3 class="sub">Cursos, hackathons e eventos</h3><ul class="papeis">{papeis}</ul></div></section>
+<section id="certificacoes" data-fundo="azul"><div class="dentro-g"><h2>Certificações.</h2><p class="intro">As duas da IBM são certificações profissionais. Elas e os selos de comunidade podem ser conferidos no Credly.</p>
+<div class="crachas">{crachas}</div><h3 class="sub">Selos de comunidade da IBM</h3><p class="intro nota">Reconhecem quem compartilha conhecimento e participa da comunidade técnica da IBM.</p><ul class="papeis">{selos}</ul><h3 class="sub">Cursos, hackathons e eventos</h3><ul class="papeis">{papeis}</ul></div></section>
 <section id="gaveta"><div class="dentro-g"><div class="tampa"><h2>Todos os {N} projetos.</h2><p class="atalhos"><button id="modo" type="button" hidden><span>Ver em lista</span><span>Ver em órbita</span></button><a class="salta" href="#sobre">Pular projetos</a></p></div><div class="filtros" role="group" aria-label="Filtrar projetos">{filtros}</div>
 <div id="placa"><h3 id="nome"></h3><div id="lado"><div id="dados" aria-live="polite"></div><div class="passo"><button id="antes" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><span id="conta"></span><button id="depois" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div></div></div><div id="anda" aria-hidden="true"><i></i></div>
 <ul id="lista">{lista}</ul></div><div id="capa" aria-hidden="true"><div></div></div></section>

@@ -32,7 +32,7 @@ for(const lg of['','en/']){const p=await abre({viewport:{width:1440,height:900}}
   await p.locator('#lista li').nth(4).hover();await p.waitForTimeout(350);ok('a capa aparece com o mouse, sem cobrir a lista',await p.evaluate(()=>{const c=document.querySelector('#capa'),b=c.getBoundingClientRect(),l=document.querySelector('#lista').getBoundingClientRect();return c.classList.contains('viva')&&c.querySelector('img:last-child').src.endsWith('dark-factory.webp')&&b.left>=l.right&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight}));
   await p.mouse.move(5,5);await p.waitForTimeout(300);ok('a capa some ao sair da lista',!await p.evaluate(()=>document.querySelector('#capa').classList.contains('viva')));
   await p.locator('#lista a').first().focus();await p.keyboard.press('Tab');await p.waitForTimeout(200);ok('a capa acompanha o teclado',await p.evaluate(()=>document.querySelector('#capa').classList.contains('viva')));
-  ok('certificações com link de verificação',await p.locator('#certificacoes a[href*="credly.com/badges/"]').count()===2&&await p.locator('#certificacoes a[href$=".pdf"]').count()===4);
+  ok('certificações com link de verificação',await p.locator('#certificacoes a[href*="credly.com/badges/"]').count()===5&&await p.locator('#certificacoes a[href$=".pdf"]').count()===7);
   await p.click('.filtros [data-f=h]');ok('filtro de hackathons',await p.locator('#lista li:visible').count()===7);
   await p.evaluate(()=>document.getElementById('contato').scrollIntoView());await p.waitForTimeout(200);await p.hover('#abridor');ok('menu abre com o mouse',await p.locator('#menu a[href="#gaveta"]').isVisible());await p.context().close()}
 // botão de idioma: vai e volta mantendo a seção
