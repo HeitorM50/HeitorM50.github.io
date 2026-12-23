@@ -39,7 +39,7 @@ F=[('hindsight-equipe.webp','A equipe OsBiruBob com o banner de vencedores do ha
 ('techxchange-ultimo-dia.webp','Heitor e Philipe mostrando os crachás com o adesivo de certificado','30 de outubro','Duas certificações IBM: Bob v2 Developer e AI v1 Associate.'),
 ('techxchange-ultimo-dia-atlanta.webp','A equipe em frente ao letreiro colorido de Atlanta','Despedida','Fim de tarde no letreiro da cidade.')]
 fotos=''.join(f'<figure><img src="{i}" alt="{a}" loading="lazy" decoding="async"><figcaption><b>{d}</b> {c}</figcaption></figure>' for i,a,d,c in F)
-# gaveta: os 25 projetos, cada um com a capa em site/capas. h hackathon, p pesquisa e faculdade, e embarcados, s pessoal, v processo seletivo
+# gaveta: os 26 projetos, cada um com a capa em site/capas. h hackathon, p pesquisa e faculdade, e embarcados, s pessoal, v processo seletivo
 G=[
 ('hindsight','Hindsight','h','2026','Diagnóstico e teste A/B de sessões de agentes de IA. 1º lugar no IBM TechXchange.','https://heitorm50.github.io/OsBiruBob/','HeitorM50/OsBiruBob'),
 ('krilltech','Krilltech, PMI Sleep 5','h','2026','Workspace de análise de crédito rural. 1º lugar na avaliação técnica da IBM.','','guxvr/PMI-Sleep-5'),
@@ -55,7 +55,8 @@ G=[
 ('baja-api','baja-telemetry-api','e','2026','Guarda os dados do carro para análise depois de cada teste.','','UnBajaSAE/baja-telemetry-api'),
 ('fechadura','Fechadura eletrônica FR 201','e','2026','Trava com ESP32 e FreeRTOS que abre por PIN, RFID ou celular, via MQTT. Equipe de quatro.','https://youtu.be/8kNZCT5uKKQ',''),
 ('extracao-rda','ExtracaoRDA','s','2025','App desktop que transforma relatórios PADIS em planilhas validadas.','',''),
-('dev-second-brain','dev-second-brain','s','2026','Servidor MCP local que recupera decisões passadas de projeto.','','HeitorM50/dev-second-brain'),
+('orca-painel-runs','Painel de Runs','s','2026','Acompanha ao vivo a orquestração de agentes de IA no Orca e avisa quando um deles precisa de você.','projetos/orca-painel-runs/','HeitorM50/orca-painel-runs'),
+('dev-second-brain','dev-second-brain','s','2026','Servidor MCP local que recupera decisões passadas de projeto.','projetos/dev-second-brain/','HeitorM50/dev-second-brain'),
 ('omapkdex','OmaPkDex','s','2026','Companheiro virtual na barra do Omarchy que evolui com o uso de tokens.','','HeitorM50/omapkdex'),
 ('omarchy-gcal','omarchy-gcal','s','2026','Google Calendar na barra do desktop, com cache offline e lembretes.','','HeitorM50/omarchy-gcal'),
 ('alugafacil','AlugaFacil','s','2026','Frota, disponibilidade e ciclo de aluguel para locadora de carros.','',''),
@@ -67,11 +68,11 @@ G=[
 ('quadtree','Quadtree Compressor','p','2026','Compressor de imagens com quadtree e formato binário próprio.','','eda2-2026/G18_Busca_EDA2-2026.1'),
 ('crypto-arbitrage','CryptoArbitrageGraph','p','2026','Arbitragem triangular em cripto com Bellman-Ford.','','eda2-2026/G18_Grafos_EDA2-2026.1'),
 ]
-N=len(G);assert N==25
+N=len(G);assert N==26
 VIDEO='<button type="button" data-video="spendproof.mp4">Ver vídeo</button>'
 FI=[('','Todos'),('h','Hackathons'),('p','Pesquisa e faculdade'),('e','Embarcados'),('s','Pessoais'),('v','Processos seletivos')]
 filtros=''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if not k else "false"}">{n} <span>{sum(1 for g in G if not k or g[2]==k)}</span></button>' for k,n in FI)
-lista=''.join(f'<li data-c="{c}"><img src="capas/{capa}.webp" alt="" width="960" height="480" loading="lazy" decoding="async"><h3>{n}</h3><p>{t}</p><span class="ano">{a}</span><span class="links">{VIDEO if n=="SpendProof" else ""}{lk("Ver vídeo" if "youtu" in l else "Abrir",l)}{lk("Código",GH+s if s else "")}</span></li>' for capa,n,c,a,t,l,s in G)
+lista=''.join(f'<li data-c="{c}"><img src="capas/{capa}.webp" alt="" width="960" height="480" loading="lazy" decoding="async"><h3>{lk(n,l) if l.startswith("projetos/") else n}</h3><p>{t}</p><span class="ano">{a}</span><span class="links">{VIDEO if n=="SpendProof" else ""}{lk("Ver vídeo" if "youtu" in l else "Abrir",l)}{lk("Código",GH+s if s else "")}</span></li>' for capa,n,c,a,t,l,s in G)
 # comunidade: imagem, descrição, título, texto
 M=[('hackbrasil-final.webp','Eduardo e Heitor em frente ao painel da final do Hack Brasil','Final do Hack Brasil','Com o Eduardo Dal Pizzol na FMUSP, em São Paulo, em 12 de dezembro de 2026.'),
 ('pmi-equipe.webp','Os cinco integrantes da equipe Sleep 5 no Hackathon PMI-DF','Hackathon PMI-DF','Equipe Sleep 5, 11 e 12 de setembro de 2026. 1º lugar na avaliação técnica da IBM.'),
@@ -102,10 +103,10 @@ SE=[('IBM Bob Advocate 2026','IBM, foco no IBM Bob','dez. 2026','Verificar','htt
 papeis,selos=[''.join(f'<li><b>{n}</b><span>{o}</span><span>{d}</span>{lk(v,u)}</li>' for n,o,d,v,u in q) for q in(PP,SE)]
 html=f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Heitor Ricardo | Software, IA e sistemas embarcados</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Portfólio de Heitor Ricardo: 25 projetos de software, agentes de IA e sistemas embarcados, dentro de uma cabeça androide.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Portfólio de Heitor Ricardo: 26 projetos de software, agentes de IA e sistemas embarcados, dentro de uma cabeça androide.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://heitorm50.github.io/"><link rel="alternate" hreflang="pt-BR" href="https://heitorm50.github.io/"><link rel="alternate" hreflang="en" href="https://heitorm50.github.io/en/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Heitor Ricardo"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://heitorm50.github.io/"><meta property="og:title" content="Heitor Ricardo | Software, IA e sistemas embarcados"><meta property="og:description" content="25 projetos de software, agentes de IA e sistemas embarcados. 1º lugar no hackathon IBM TechXchange 2026."><meta property="og:image" content="https://heitorm50.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cabeça androide aberta, com circuitos e cabos coloridos, entre as palavras Heitor e Ricardo"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Heitor Ricardo"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://heitorm50.github.io/"><meta property="og:title" content="Heitor Ricardo | Software, IA e sistemas embarcados"><meta property="og:description" content="26 projetos de software, agentes de IA e sistemas embarcados. 1º lugar no hackathon IBM TechXchange 2026."><meta property="og:image" content="https://heitorm50.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cabeça androide aberta, com circuitos e cabos coloridos, entre as palavras Heitor e Ricardo"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/inter-tight.woff2" as="font" type="font/woff2" crossorigin><link rel="modulepreload" href="cena.js"><link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="three.core.min.js"><link rel="preload" href="pecas.gz" as="fetch" crossorigin>
 <link rel="stylesheet" href="estilo.css"><noscript><style>#poster{{display:block;position:absolute;inset:0;margin:auto;height:100%;width:auto}}#cena,#guia,.filtros{{display:none}}.peca{{height:auto}}#abre,#inicio{{height:100svh}}</style></noscript></head>
 <body><a class="pular" href="#hindsight">Pular para os projetos</a>
@@ -170,6 +171,8 @@ d.querySelector('button').addEventListener('click',()=>d.close());d.addEventList
 </body></html>'''
 from ingles import traduz
 from casos import gera_casos
+from dsb import gera_dsb
+from orca import gera_orca
 import json
 def ficha(en):
     u='https://heitorm50.github.io/'
@@ -177,4 +180,4 @@ def ficha(en):
     return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script></head>'
 en=traduz(html);os.makedirs('../site/en',exist_ok=True)
 open('../site/index.html','w').write(html.replace('</head>',ficha(0),1));open('../site/en/index.html','w').write(en.replace('</head>',ficha(1),1))
-gera_casos()
+gera_casos();gera_dsb();gera_orca()

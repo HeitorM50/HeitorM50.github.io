@@ -1,17 +1,17 @@
 # Versão em inglês: cada texto da página em português tem aqui a sua tradução.
 # Texto novo sem tradução interrompe a geração, para as duas versões nunca ficarem diferentes.
 import re
-IGUAIS=set('''Menu|Heitor Ricardo|Baja|Atlanta|Heitor|Ricardo|Hindsight|Krilltech|HumanoBill|Lina Responde|Crianex Hub|SpendProof|Dark Factory|CounterSpec|Agent Stack 48, lablab.ai|Fireworks Ultra-fast Buildathon 2026|Hacklab Glina 2026|Software Craftsmanship Brasília|IBM Z Watch Party|IBM|Bob v2 Developer|Artificial Intelligence v1|Introduction to Model Context Protocol|Claude Code in Action|Agent Stack 48|IBM Bob Advocate 2026|IBM Advocate 2026|IBM Contributor 2026|IBM Dev Day: Bob in Action|iFood CAMP|C++|ESP32|gateway|Hackathons|Krilltech, PMI Sleep 5|CoOps|baja-telemetry-api|ExtracaoRDA|dev-second-brain|OmaPkDex|omarchy-gcal|AlugaFacil|Logos|Loja Dev|BloodMNIST|rbtree-db|Rusty Explorer|Quadtree Compressor|CryptoArbitrageGraph|heitorm50@gmail.com|LinkedIn|GitHub'''.split('|'))
+IGUAIS=set('''Painel de Runs|Menu|Heitor Ricardo|Baja|Atlanta|Heitor|Ricardo|Hindsight|Krilltech|HumanoBill|Lina Responde|Crianex Hub|SpendProof|Dark Factory|CounterSpec|Agent Stack 48, lablab.ai|Fireworks Ultra-fast Buildathon 2026|Hacklab Glina 2026|Software Craftsmanship Brasília|IBM Z Watch Party|IBM|Bob v2 Developer|Artificial Intelligence v1|Introduction to Model Context Protocol|Claude Code in Action|Agent Stack 48|IBM Bob Advocate 2026|IBM Advocate 2026|IBM Contributor 2026|IBM Dev Day: Bob in Action|iFood CAMP|C++|ESP32|gateway|Hackathons|Krilltech, PMI Sleep 5|CoOps|baja-telemetry-api|ExtracaoRDA|dev-second-brain|OmaPkDex|omarchy-gcal|AlugaFacil|Logos|Loja Dev|BloodMNIST|rbtree-db|Rusty Explorer|Quadtree Compressor|CryptoArbitrageGraph|heitorm50@gmail.com|LinkedIn|GitHub'''.split('|'))
 T={}
 for l in '''Heitor Ricardo | Software, IA e sistemas embarcados => Heitor Ricardo | Software, AI and embedded systems
-Portfólio de Heitor Ricardo: 25 projetos de software, agentes de IA e sistemas embarcados, dentro de uma cabeça androide. => Heitor Ricardo's portfolio: 25 projects in software, AI agents and embedded systems, inside an android head.
-25 projetos de software, agentes de IA e sistemas embarcados. 1º lugar no hackathon IBM TechXchange 2026. => 25 projects in software, AI agents and embedded systems. 1st place at the IBM TechXchange 2026 hackathon.
+Portfólio de Heitor Ricardo: 26 projetos de software, agentes de IA e sistemas embarcados, dentro de uma cabeça androide. => Heitor Ricardo's portfolio: 26 projects in software, AI agents and embedded systems, inside an android head.
+26 projetos de software, agentes de IA e sistemas embarcados. 1º lugar no hackathon IBM TechXchange 2026. => 26 projects in software, AI agents and embedded systems. 1st place at the IBM TechXchange 2026 hackathon.
 Cabeça androide aberta, com circuitos e cabos coloridos, entre as palavras Heitor e Ricardo => Open android head with circuits and colorful cables, between the words Heitor and Ricardo
 Pular para os projetos => Skip to projects
 Principal => Main
 Peças => Parts
 Início => Home
-25 projetos => 25 projects
+26 projetos => 26 projects
 Experiência => Experience
 Contato => Contact
 Engenharia de Software na UnB, em Brasília => Software Engineering at UnB, in Brasília, Brazil
@@ -20,8 +20,8 @@ Construo software, agentes de IA e telemetria embarcada onde cada decisão é te
 Abrir a cabeça => Open the head
 Falar comigo => Get in touch
 Seis projetos em seis peças. => Six projects in six parts.
-Cada peça faz na máquina o que o projeto faz no mundo: o olho enxerga o risco, o motor aplica as regras, o amortecedor segura o terreno. Outros 19 estão mais abaixo. => Each part does in the machine what the project does in the world: the eye spots risk, the motor applies the rules, the shock absorber handles the terrain. The other 19 are further down.
-Ir direto para os 25 projetos => Jump to all 25 projects
+Cada peça faz na máquina o que o projeto faz no mundo: o olho enxerga o risco, o motor aplica as regras, o amortecedor segura o terreno. Outros 20 estão mais abaixo. => Each part does in the machine what the project does in the world: the eye spots risk, the motor applies the rules, the shock absorber handles the terrain. The other 20 are further down.
+Ir direto para os 26 projetos => Jump to all 26 projects
 Tela Compare do Hindsight com a redução de tokens e de custo entre as rodadas A e B => Hindsight's Compare screen showing the drop in tokens and cost between runs A and B
 1º lugar no hackathon IBM TechXchange 2026 => 1st place, IBM TechXchange 2026 hackathon
 Processador => Processor
@@ -129,7 +129,7 @@ Despedida => Farewell
 Fim de tarde no letreiro da cidade. => Late afternoon at the city sign.
 Foto anterior => Previous photo
 Próxima foto => Next photo
-Todos os 25 projetos. => All 25 projects.
+Todos os 26 projetos. => All 26 projects.
 Filtrar projetos => Filter projects
 Todos => All
 Pesquisa e faculdade => Research and university
@@ -153,6 +153,7 @@ Guarda os dados do carro para análise depois de cada teste. => Stores the car's
 Fechadura eletrônica FR 201 => FR 201 electronic lock
 Trava com ESP32 e FreeRTOS que abre por PIN, RFID ou celular, via MQTT. Equipe de quatro. => ESP32 and FreeRTOS lock that opens by PIN, RFID or phone, over MQTT. Team of four.
 App desktop que transforma relatórios PADIS em planilhas validadas. => Desktop app that turns PADIS reports into validated spreadsheets.
+Acompanha ao vivo a orquestração de agentes de IA no Orca e avisa quando um deles precisa de você. => Follows the orchestration of AI agents in Orca live and tells you when one of them needs you.
 Servidor MCP local que recupera decisões passadas de projeto. => Local MCP server that retrieves past project decisions.
 Companheiro virtual na barra do Omarchy que evolui com o uso de tokens. => Virtual companion in the Omarchy bar that evolves with token usage.
 Google Calendar na barra do desktop, com cache offline e lembretes. => Google Calendar in the desktop bar, with offline cache and reminders.
@@ -267,7 +268,7 @@ def traduz(html):
     for i,p in enumerate(partes):
         if i%2:out.append(p);continue
         out.append(re.sub(r'<[^>]+>|[^<]+',lambda m:tag(m) if m[0][0]=='<' else tr(m[0]),p))
-    s=''.join(out)
+    s=''.join(out).replace('href="../projetos/','href="projects/') # em inglês, a página do projeto também abre em inglês
     if falta:raise SystemExit('Falta traduzir em gerador/ingles.py:\n'+'\n'.join(dict.fromkeys(falta)))
     for a,b in(('<html lang="pt-BR">','<html lang="en">'),(f'rel="canonical" href="{SITE}"',f'rel="canonical" href="{SITE}en/"'),(f'property="og:url" content="{SITE}"',f'property="og:url" content="{SITE}en/"'),('content="pt_BR"','content="en_US"'),(SITE+'og.jpg',SITE+'og-en.jpg'),
       ('<a class="idioma" href="en/" lang="en" hreflang="en" title="English"><span>English</span><span>EN</span></a>','<a class="idioma" href="../" lang="pt-BR" hreflang="pt-BR" title="Português"><span>Português</span><span>PT</span></a>'),

@@ -71,5 +71,5 @@ def gera_casos():
     for k,c in enumerate(C):
         for e,d in enumerate(('../site/projetos/','../site/en/projects/')):
             os.makedirs(d+c['id'],exist_ok=True);open(d+c['id']+'/index.html','w').write(pagina(k,e))
-    u='https://heitorm50.github.io/';urls=['','en/']+[p+c['id']+'/' for c in C for p in('projetos/','en/projects/')]+['omarchy-gcal/','unb-prazos/']
+    u='https://heitorm50.github.io/';urls=['','en/']+[p+c['id']+'/' for c in C for p in('projetos/','en/projects/')]+['projetos/dev-second-brain/','en/projects/dev-second-brain/','projetos/orca-painel-runs/','en/projects/orca-painel-runs/','omarchy-gcal/','unb-prazos/']
     open('../site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}{x}</loc></url>\n' for x in urls)+'</urlset>\n')
