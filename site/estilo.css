@@ -113,7 +113,8 @@ section[data-fundo=azul]{background:var(--azul);color:#fff}
 .mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}.mural figure{margin:0;background:#fff;border:var(--traco) solid var(--tinta);display:flex;flex-direction:column}.mural img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:var(--traco) solid var(--tinta)}
 .mural figure:first-child{grid-row:span 2}.mural figure:first-child img{flex:1;aspect-ratio:auto;min-height:0;height:0;object-position:50% 30%}
 .mural figcaption{padding:12px 16px 14px;font-size:15.5px;line-height:1.38}.mural b{display:block;font:600 17px/1.3 var(--tec)}
-.selo{grid-column:1/-1;background:var(--tinta);color:#fff;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center;clip-path:polygon(0 0,calc(100% - var(--corte)) 0,100% var(--corte),100% 100%,var(--corte) 100%,0 calc(100% - var(--corte)))}.mural .selo b{font-size:36px;line-height:1.05;white-space:nowrap}.selo p{font-size:16.5px;line-height:1.42}
+.ciber{grid-column:1/-1;display:grid;gap:16px}.trio{display:grid;grid-template-columns:9fr 9fr 16fr;border:var(--traco) solid var(--tinta);background:var(--tinta);gap:var(--traco)}.mural .trio img{height:100%;aspect-ratio:auto;border:0;min-width:0}.mural .trio img:nth-child(-n+2){aspect-ratio:3/4}.mural .trio img:last-child{height:0;min-height:100%}
+.selo{background:var(--tinta);color:#fff;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center;clip-path:polygon(0 0,calc(100% - var(--corte)) 0,100% var(--corte),100% 100%,var(--corte) 100%,0 calc(100% - var(--corte)))}.mural .selo b{font-size:36px;line-height:1.05;white-space:nowrap}.selo p{font-size:16.5px;line-height:1.42}
 .vozes{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#fff;border:var(--traco) solid var(--tinta);margin-top:16px}.vozes article{padding:20px 24px 16px}.vozes article+article{border-left:var(--traco) solid var(--tinta)}.vozes h3{margin:0;font-size:23px;font-weight:600;letter-spacing:-.025em;line-height:1.15}.vozes p{margin-top:8px;font-size:16px;line-height:1.45}
 .vozes li a{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:600;text-decoration:none;transition:color .2s}.vozes li a span{text-decoration:underline 2px;text-underline-offset:5px}.vozes ul{margin-top:8px}.vozes li svg{flex:none;width:18px;height:18px;fill:var(--vermelho);transition:transform .25s cubic-bezier(.22,1,.36,1)}.vozes li a:hover{color:var(--vermelho)}.vozes li a:hover svg{transform:translateX(4px)}
 
@@ -184,7 +185,7 @@ header a{white-space:nowrap}
 }
 @media(max-width:520px){header{font-size:13.5px}header a{padding-left:7px!important;padding-right:7px!important}}
 @media(max-width:350px){#lista li{grid-template-columns:72px minmax(0,1fr);gap:8px 12px}#lista img{width:72px;height:36px}html:not(.dentro) #menu a:nth-child(6){display:none}}
-@media(max-width:560px){.mural{grid-template-columns:minmax(0,1fr)}.mural figure:first-child img{height:auto;aspect-ratio:4/5;flex:none}.selo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mural{grid-template-columns:minmax(0,1fr)}.mural figure:first-child img{height:auto;aspect-ratio:4/5;flex:none}.selo{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.mural .trio img:last-child{grid-column:1/-1;height:auto;min-height:0;aspect-ratio:4/3}}
 #poster{mix-blend-mode:multiply;pointer-events:none}
 
 /* depois da abertura, o menu vira um símbolo; o painel abre embaixo dele */

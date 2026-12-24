@@ -202,6 +202,9 @@ Equipe Sleep 5, 11 e 12 de setembro de 2026. 1º lugar na avaliação técnica d
 Grupo de participantes da IBM Z Watch Party reunido numa sala => Group of IBM Z Watch Party attendees gathered in a room
 Encontro sobre IBM Z com a comunidade de tecnologia, em Brasília. => IBM Z meetup with the tech community, in Brasília.
 2º lugar => 2nd place
+Grupo com medalhas no palco, sob aplausos, na premiação do Código Seguro => Group with medals on stage, being applauded, at the Secure Code award ceremony
+Equipe trabalhando nos computadores do laboratório durante o Código Seguro => Team working at the lab computers during Secure Code
+Selfie com todos os participantes do Código Seguro reunidos no laboratório => Selfie with all the Secure Code participants gathered in the lab
 Dinâmica de cibersegurança, em grupo, no evento Código Seguro: da Ideia à Produção. UnB, 22 de setembro de 2026. => Cybersecurity team challenge at the Secure Code: From Idea to Production event. UnB, September 22, 2026.
 Faço parte da comunidade. Em Atlanta, gravei três vídeos para o Instagram dela. => I am part of the community. In Atlanta, I recorded three videos for its Instagram, in Portuguese.
 De um hackathon ao IBM TechXchange => From a hackathon to IBM TechXchange

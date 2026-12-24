@@ -78,6 +78,11 @@ M=[('hackbrasil-final.webp','Eduardo e Heitor em frente ao painel da final do Ha
 ('pmi-equipe.webp','Os cinco integrantes da equipe Sleep 5 no Hackathon PMI-DF','Hackathon PMI-DF','Equipe Sleep 5, 11 e 12 de setembro de 2026. 1º lugar na avaliação técnica da IBM.'),
 ('ibmz-watch-party.webp','Grupo de participantes da IBM Z Watch Party reunido numa sala','IBM Z Watch Party','Encontro sobre IBM Z com a comunidade de tecnologia, em Brasília.')]
 mural=''.join(f'<figure><img src="{i}" alt="{a}" loading="lazy" decoding="async"><figcaption><b>{t}</b> {x}</figcaption></figure>' for i,a,t,x in M)
+# fotos da dinâmica de cibersegurança: imagem, descrição, largura, altura
+CS=[('codigo-seguro-premiacao.webp','Grupo com medalhas no palco, sob aplausos, na premiação do Código Seguro',800,1066),
+('codigo-seguro-equipe.webp','Equipe trabalhando nos computadores do laboratório durante o Código Seguro',800,1067),
+('codigo-seguro-turma.webp','Selfie com todos os participantes do Código Seguro reunidos no laboratório',1280,960)]
+trio=''.join(f'<img src="{i}" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async">' for i,a,w,h in CS)
 IG='https://www.instagram.com/software_craftsmanship/reel/'
 reels=''.join(f'<li><a href="{IG}{c}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg><span>{t}</span></a></li>' for c,t in [('DfahpvTGha3','De um hackathon ao IBM TechXchange'),('DffCGbzCm5-','Por que participar de uma comunidade'),('Dfhm6I4CMag','Labs práticos e certificação no evento')])
 # certificações: as datas são dos documentos; PDF da UnB mostra o CPF e não vai ao ar
@@ -126,7 +131,7 @@ html=f'''<!DOCTYPE html>
 <section id="atlanta"><div class="fixo"><div class="cab"><h2>O Hindsight nos levou a Atlanta.</h2><p>Vencemos o hackathon e o prêmio foi o IBM TechXchange 2026: quatro dias de conferência, labs e duas certificações.</p><p class="links"><a href="#certificacoes">Ver as certificações</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7520461731668635648/">Ler o diário no LinkedIn</a></p></div>
 <div class="fotos" tabindex="0" role="region" aria-label="Fotos de Atlanta">{fotos}</div><div class="setas"><button type="button" data-anda="-1" aria-label="Foto anterior">←</button><button type="button" data-anda="1" aria-label="Próxima foto">→</button></div></div></section>
 <section id="comunidade"><div class="dentro-g"><h2>Comunidade e eventos.</h2><p class="intro">Hackathons, encontros em Brasília e vídeos que gravei para a comunidade.</p>
-<div class="mural">{mural}<article class="selo"><b>2º lugar</b><p>Dinâmica de cibersegurança, em grupo, no evento Código Seguro: da Ideia à Produção. UnB, 22 de setembro de 2026.</p></article></div>
+<div class="mural">{mural}<article class="ciber"><div class="trio">{trio}</div><div class="selo"><b>2º lugar</b><p>Dinâmica de cibersegurança, em grupo, no evento Código Seguro: da Ideia à Produção. UnB, 22 de setembro de 2026.</p></div></article></div>
 <div class="vozes"><article><h3>Software Craftsmanship Brasília</h3><p>Faço parte da comunidade. Em Atlanta, gravei três vídeos para o Instagram dela.</p><ul>{reels}</ul></article>
 <article><h3>Artigo na IBM Community</h3><p>Contei como medimos o desperdício de contexto no IBM Bob com o Hindsight, incluindo a hipótese que estava errada.</p><p class="links"><a href="{ARTIGO}">Ler o artigo, em inglês</a></p></article></div></div></section>
 <section id="certificacoes" data-fundo="azul"><div class="dentro-g"><h2>Certificações.</h2><p class="intro">As duas da IBM são certificações profissionais. Elas e os selos de comunidade podem ser conferidos no Credly.</p>
