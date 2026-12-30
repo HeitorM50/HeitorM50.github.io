@@ -31,7 +31,7 @@ const casos=P.map((p,i)=>{const x=P[(i+1)%P.length];return`  <article class="cas
    <a class="prox" href="#caso-${x.id}">${capa(x)}<span>${T('Próximo projeto||Next project')}<strong class="nome" ${n(nome(x))}>${nome(x)}</strong></span></a>
   </article>`}).join('\n');
 const area=`<div id="area">
- <div class="barra"><button type="button" class="bt v" id="volta"><span class="tx">${T('Voltar ao portfólio||Back to portfolio')}</span>${ic('volta')}</button><a href="#todos" class="para-todos">${T('Todos os projetos||All projects')}</a>${lingua('')}</div>
+ <div class="barra"><button type="button" class="bt v" id="volta"><span class="tx">${T('Voltar<span class="longo"> ao portfólio</span>||Back<span class="longo"> to portfolio</span>')}</span>${ic('volta')}</button><a href="#todos" class="para-todos">${T('Todos os projetos||All projects')}</a>${lingua('')}</div>
  <section id="todos" aria-labelledby="n-todos">
   <div class="cabeca"><h2 class="nome" id="n-todos" tabindex="-1">${P.length} ${T('projetos||projects')}</h2><div class="filtros" role="group" aria-label="${T('Filtrar projetos||Filter projects')}"><button type="button" aria-pressed="true" data-cat="">${T('Todos||All')} <b>${P.length}</b></button>${cats.map(c=>`<button type="button" aria-pressed="false" data-cat="${T(c)}">${T(c)} <b>${P.filter(p=>p.cat===c).length}</b></button>`).join('')}</div></div>
   <ul class="grade">

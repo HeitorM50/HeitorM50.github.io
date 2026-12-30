@@ -15,7 +15,7 @@ const abre=async(o,gl)=>{const c=await b.newContext({reducedMotion:'reduce',...o
 
 // uso: npm test (tudo), npm test -- conteudo, npm test -- cena
 
-// uso: npm test (tudo) ou npm test -- inicio | casos | cena
+// uso: npm test (tudo) ou npm test -- inicio | casos | telas | cena
 const parte=process.argv[2],faz=n=>!parte||parte===n,espera=(p,f,a,ms=8000)=>p.waitForFunction(f,a,{timeout:ms}).then(()=>true,()=>false);
 const SECOES=['inicio','sobre','projetos','experiencia','equipe','viagem','certificados','comunidade','contato'];
 if(faz('inicio')){
@@ -68,6 +68,23 @@ for(const[lg,d]of[['','projetos/'],['en/','en/projects/']]){const p=await abre({
   await p.waitForFunction(()=>{const y=scrollY,i=window.__y===y;window.__y=y;return i},null,{polling:400,timeout:25000});await ir(3);await fase(3);await p.click('#escolha button');ok('responder segue a Run '+n,await fase(4));
   await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(500);await p.click('.topo nav a:nth-child(2)');ok('volta ao portfólio '+n,p.url().endsWith('/'+lg+'#todos'));await p.context().close()}
 {const c=await b.newContext({javaScriptEnabled:false}),p=await c.newPage();await p.goto(U+'projetos/dev-second-brain/');ok('dev-second-brain sem JavaScript',await p.locator('.qa').last().isVisible()&&!await p.locator('.dica').isVisible());await c.close()}
+}
+if(faz('telas')){
+// com a cena ligada, em tela pequena, em pé, deitada e baixa: nada cobre texto nem sai da tela
+const cruza=(a,b,f=0)=>a.left<b.right-f&&b.left<a.right-f&&a.top<b.bottom-f&&b.top<a.bottom-f;
+for(const[lg,w,h]of[['en/',320,640],['',390,844],['',768,1024],['',844,390],['',1366,650]]){const p=await abre({viewport:{width:w,height:h},reducedMotion:'no-preference',hasTouch:w<1000,isMobile:w<1000},true),n=`em ${w}x${h} /${lg}`;await p.addInitScript(()=>{window.__forca3d=1});
+  await p.goto(U+lg,{waitUntil:'commit'});const gl=await p.waitForSelector('html.gl',{timeout:90000}).then(()=>true,()=>false);ok('cena ligada '+n,gl);if(!gl){await p.context().close();continue}
+  const cx=s=>p.$$eval(s,l=>l.map(e=>{const{left,right,top,bottom}=e.getBoundingClientRect();return{left,right,top,bottom}})),ir=async(f,ms=900)=>{await p.evaluate(f);await p.waitForTimeout(ms)};
+  const setas=()=>p.evaluate(()=>[...document.querySelectorAll('.bt')].filter(e=>e.getClientRects().length&&e.querySelector('.ic svg')).filter(e=>{const r=document.createRange();r.selectNodeContents([...e.childNodes].find(q=>q.nodeName!=='svg'&&q.textContent.trim()));return e.querySelector('.ic svg').getBoundingClientRect().left-r.getBoundingClientRect().right<3}).map(e=>e.textContent.trim()));
+  let s=await setas();ok('texto dos botões não encosta na seta '+n,!s.length,s.join(', '));
+  await ir(()=>scrollTo({top:document.querySelector('.palco').getBoundingClientRect().top+scrollY+40,behavior:'instant'}),1500);const f=(await cx('.ficha.on'))[0],bt=(await cx('.ficha.on .bt'))[0];ok('destaque inteiro na tela '+n,!!f&&f.top>=0&&bt.bottom<=h,JSON.stringify([f,bt]));
+  await p.evaluate(()=>document.querySelector('#abre-guia').click());const m=(await cx('.guia ul'))[0];ok('menu cabe na tela '+n,m.bottom<=h);await p.evaluate(()=>document.querySelector('#abre-guia').click());
+  await ir(()=>{const e=document.querySelector('#comunidade .fixo');scrollTo({top:e.getBoundingClientRect().top+scrollY+4,behavior:'instant'})},4000);const c=await cx('.cracha'),t=(await cx('#comunidade h2'))[0];
+  ok('crachás dentro da tela '+n,c.every(q=>q.left>-12&&q.right<w+12),JSON.stringify(c.map(q=>[Math.round(q.left),Math.round(q.right)])));ok('crachás não cobrem o título '+n,c.every(q=>!cruza(q,t,14)));
+  ok('crachás não se cobrem '+n,c.every((q,i)=>c.every((z,j)=>i===j||!cruza(q,z,30))),JSON.stringify(c.map(q=>[q.left,q.right,q.top,q.bottom].map(Math.round))));
+  await ir(()=>scrollTo({top:1e7,behavior:'instant'}),2500);const j=(await cx('#contato h2 .d')).at(-1);ok('botões de contato não cobrem o título '+n,(await cx('.boias .bt')).every(q=>!cruza(q,j,8)));
+  await p.goto(U+lg+'#caso-krilltech');await p.reload({waitUntil:'load'});await p.waitForTimeout(800);s=await setas();ok('barra do estudo de caso '+n,!s.length,s.join(', '));
+  ok('sem erros com a cena '+n,!p.erros.length,p.erros.join('; '));await p.context().close()}
 }
 if(faz('cena')){
 // a cena sobe sem erro e atravessa a página; no CI não há placa de vídeo
