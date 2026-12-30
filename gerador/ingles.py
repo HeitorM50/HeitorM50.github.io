@@ -1,7 +1,7 @@
 # Versão em inglês: cada texto da página em português tem aqui a sua tradução.
 # Texto novo sem tradução interrompe a geração, para as duas versões nunca ficarem diferentes.
 import re
-IGUAIS=set('''Painel de Runs|Menu|Heitor Ricardo|Baja|Atlanta|Heitor|Ricardo|Hindsight|Krilltech|HumanoBill|Lina Responde|Crianex Hub|SpendProof|Dark Factory|CounterSpec|Agent Stack 48, lablab.ai|Fireworks Ultra-fast Buildathon 2026|Hacklab Glina 2026|Software Craftsmanship Brasília|IBM Z Watch Party|IBM|Bob v2 Developer|Artificial Intelligence v1|Introduction to Model Context Protocol|Claude Code in Action|Agent Stack 48|IBM Bob Advocate 2026|IBM Advocate 2026|IBM Contributor 2026|IBM Dev Day: Bob in Action|iFood CAMP|C++|ESP32|gateway|Hackathons|Krilltech, PMI Sleep 5|CoOps|baja-telemetry-api|ExtracaoRDA|dev-second-brain|OmaPkDex|omarchy-gcal|AlugaFacil|Logos|Loja Dev|BloodMNIST|rbtree-db|Rusty Explorer|Quadtree Compressor|CryptoArbitrageGraph|heitorm50@gmail.com|LinkedIn|GitHub'''.split('|'))
+IGUAIS=set('''Painel de Runs|Menu|Heitor Ricardo|Baja|Atlanta|Heitor|Ricardo|Hindsight|Krilltech|HumanoBill|Lina Responde|Crianex Hub|SpendProof|Dark Factory|CounterSpec|Agent Stack 48, lablab.ai|Fireworks Ultra-fast Buildathon 2026|Hacklab Glina 2026|Software Craftsmanship Brasília|IBM Z Watch Party|IBM|Bob v2 Developer|Artificial Intelligence v1|AI Agent Security &amp; Prompt Injection with IBM Bob|AI Agent Security &amp; Prompt Injection with IBM|Introduction to Model Context Protocol|Claude Code in Action|Agent Stack 48|IBM Bob Advocate 2026|IBM Advocate 2026|IBM Contributor 2026|IBM Dev Day: Bob in Action|iFood CAMP|C++|ESP32|gateway|Hackathons|Krilltech, PMI Sleep 5|CoOps|baja-telemetry-api|ExtracaoRDA|dev-second-brain|OmaPkDex|omarchy-gcal|AlugaFacil|Logos|Loja Dev|BloodMNIST|rbtree-db|Rusty Explorer|Quadtree Compressor|CryptoArbitrageGraph|heitorm50@gmail.com|LinkedIn|GitHub'''.split('|'))
 T={}
 for l in '''Heitor Ricardo | Software, IA e sistemas embarcados => Heitor Ricardo | Software, AI and embedded systems
 Portfólio de Heitor Ricardo: 26 projetos de software, agentes de IA e sistemas embarcados, dentro de uma cabeça androide. => Heitor Ricardo's portfolio: 26 projects in software, AI agents and embedded systems, inside an android head.
@@ -202,6 +202,10 @@ Equipe Sleep 5, 11 e 12 de setembro de 2026. 1º lugar na avaliação técnica d
 Grupo de participantes da IBM Z Watch Party reunido numa sala => Group of IBM Z Watch Party attendees gathered in a room
 Encontro sobre IBM Z com a comunidade de tecnologia, em Brasília. => IBM Z meetup with the tech community, in Brasília.
 2º lugar => 2nd place
+Heitor em entrevista à UnBTV, com o microfone da emissora => Heitor being interviewed by UnBTV, with the channel's microphone
+Entrevista na UnBTV => Interview on UnBTV
+A TV da UnB contou a história da nossa vitória no hackathon da IBM. Dei entrevista junto com a equipe, em dezembro de 2026. => The University of Brasília's TV channel covered our win at the IBM hackathon. I was interviewed along with the team, in December 2026.
+Assistir no YouTube => Watch on YouTube, in Portuguese
 Grupo com medalhas no palco, sob aplausos, na premiação do Código Seguro => Group with medals on stage, being applauded, at the Secure Code award ceremony
 Equipe trabalhando nos computadores do laboratório durante o Código Seguro => Team working at the lab computers during Secure Code
 Selfie com todos os participantes do Código Seguro reunidos no laboratório => Selfie with all the Secure Code participants gathered in the lab
@@ -237,6 +241,8 @@ Verificar => Verify
 Ver certificado => View certificate
 Cursos, hackathons e eventos => Courses, hackathons and events
 Anthropic, curso => Anthropic, course
+IBM SkillsBuild, curso de 3 horas => IBM SkillsBuild, 3-hour course
+ProoV, projeto prático do curso => ProoV, hands-on course project
 lablab.ai, hackathon => lablab.ai, hackathon
 Student Club do PMI-DF, 11 horas => PMI-DF Student Club, 11 hours
 IBM, participação => IBM, participation
