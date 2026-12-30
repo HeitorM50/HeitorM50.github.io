@@ -62,7 +62,7 @@ def pagina(k,e):
 <link rel="preload" href="{r}fontes/inter-tight.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{r}estilo.css"><link rel="stylesheet" href="{r}caso.css"></head>
 <body class="caso"><a class="pular" href="#texto">{L('Pular para o texto','Skip to the text')}</a>
 <div class="capa-caso" role="banner"><img class="arte" src="{r}casos/{c['id']}-arte.webp" alt="" width="1400" height="900" style="object-position:{c['arte']}" fetchpriority="high">
-<nav aria-label="{L('Principal','Main')}"><a href="{home}#{c['peca']}">{L('Voltar para a cabeça','Back to the head')}</a><a href="{r}{pt if e else en}" lang="{L('en','pt-BR')}" hreflang="{L('en','pt-BR')}">{L('English','Português')}</a></nav>
+<nav aria-label="{L('Principal','Main')}"><a href="{home}#caso-{c['id']}">{L('Voltar ao portfólio','Back to portfolio')}</a><a href="{r}{pt if e else en}" lang="{L('en','pt-BR')}" hreflang="{L('en','pt-BR')}">{L('English','Português')}</a></nav>
 <div class="titulo{" direita" if c["peca"]=="lina" else ""}"><p class="premio">{t(c['premio'])}</p><h1>{c['nome']}</h1><p class="lead">{t(c['lead'])}</p></div></div>
 <main id="texto"><dl class="numeros">{num}</dl><div class="corrido">{corpo}</div><div class="acoes">{links}</div></main>
 <footer><a class="prox" href="{home}{L('projetos/','projects/')}{prox['id']}/"><span>{L('Próximo caso','Next case')}</span><b>{prox['nome']}</b></a><p>{L('Busco estágio em software e IA.','Looking for an internship in software and AI.')} <a href="mailto:heitorm50@gmail.com">heitorm50@gmail.com</a> <a href="{r}cv.pdf">{L('Currículo em PDF','Résumé, in Portuguese')}</a></p></footer>

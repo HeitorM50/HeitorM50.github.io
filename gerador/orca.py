@@ -28,7 +28,7 @@ def pagina(e):
 <link rel="preload" href="{b}dela.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{b}pagina.css"><script type="module" src="{b}cena.js"></script></head>
 <body data-tarefas="{L('1 Header responsivo/antigravity|2 Testes do CV/antigravity|3 Sitemap/copilot|4 Docs/na fila','1 Responsive header/antigravity|2 Résumé tests/antigravity|3 Sitemap/copilot|4 Docs/queued')}">
 <a class="pula" href="#s3">{L('Ir para a parte interativa','Skip to the interactive part')}</a>
-<header class="topo"><b>Painel de Runs</b><nav aria-label="{L('Principal','Main')}"><a class="codigo" href="{REPO}">{L('Código no GitHub','Code on GitHub')}</a><a href="{home}#gaveta">{L('Portfólio','Portfolio')}</a><a href="{r}{outra}" lang="{L('en','pt-BR')}" hreflang="{L('en','pt-BR')}">{L('English','Português')}</a></nav></header>
+<header class="topo"><b>Painel de Runs</b><nav aria-label="{L('Principal','Main')}"><a class="codigo" href="{REPO}">{L('Código no GitHub','Code on GitHub')}</a><a href="{home}#todos">{L('Portfólio','Portfolio')}</a><a href="{r}{outra}" lang="{L('en','pt-BR')}" hreflang="{L('en','pt-BR')}">{L('English','Português')}</a></nav></header>
 <main>{''.join(atos)}
 </main>
 <aside aria-label="{L('Etapas da Run','Run stages')}"><ol id="rumo" class="fora">{''.join(f'<li><span>{L(*x)}</span></li>' for x in ETAPAS)}</ol></aside>

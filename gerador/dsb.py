@@ -38,7 +38,7 @@ def pagina(e):
 <link rel="preload" href="{b}anybody.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{b}pagina.css"><script type="module" src="{b}cena.js"></script></head>
 <body data-fichas="{L(*FICHAS)}">
 <a class="pula" href="#a3">{L('Ir para as perguntas','Skip to the questions')}</a>
-<header class="topo"><b>dev-second-brain</b><nav aria-label="{L('Principal','Main')}"><a class="codigo" href="{GH}dev-second-brain">{L('Código no GitHub','Code on GitHub')}</a><a href="{home}#gaveta">{L('Portfólio','Portfolio')}</a><a href="{r}{outra}" lang="{L('en','pt-BR')}" hreflang="{L('en','pt-BR')}">{L('English','Português')}</a></nav></header>
+<header class="topo"><b>dev-second-brain</b><nav aria-label="{L('Principal','Main')}"><a class="codigo" href="{GH}dev-second-brain">{L('Código no GitHub','Code on GitHub')}</a><a href="{home}#todos">{L('Portfólio','Portfolio')}</a><a href="{r}{outra}" lang="{L('en','pt-BR')}" hreflang="{L('en','pt-BR')}">{L('English','Português')}</a></nav></header>
 <main>
 <section class="ato" id="a0">
   <h1>{linhas([L('Por que','Why did'),L('eu fiz','I do'),L('assim','this')+'<i>?</i>'])}</h1>

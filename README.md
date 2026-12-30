@@ -1,35 +1,29 @@
 # heitorm50.github.io
 
-Meu portfólio: uma cabeça androide em 3D que se abre conforme a página rola. A câmera percorre os circuitos, e cada peça apresenta um projeto.
+Meu portfólio. Uma gota de vidro com líquido verde-lima atravessa a página, distorce o texto e muda de papel a cada seção: vira tinta, estilhaça as capas dos projetos, monta um troféu e enche a tela no contato.
 
-No ar em https://heitorm50.github.io
+No ar em https://heitorm50.github.io, em português e inglês.
 
 ## Como funciona
 
-- `site/` é o que vai ao ar, sem etapa de build. HTML, CSS e módulos JavaScript nativos.
-- `site/cena.js`: câmera, rolagem e resolução dinâmica. `pecas.js`: as peças. `tinta.js`: material e contorno a nanquim. `malha.js`: lê `pecas.gz`, a geometria já calculada. `orbita.js`: os projetos em volta da cabeça.
-- `site/pecas.gz`: gerado por `gerador/assa.mjs`, que roda `pecas.js` com as formas de `gerador/malha.js`.
-- `gerador/cabeca.js`: placas da cabeça, esculpidas como campo de distância em `gerador/head.py` (Blender) e compactadas por `gerador/empacota.py`.
-- `gerador/gera.py`: todo o conteúdo. Gera `site/index.html` e, com as traduções de `gerador/ingles.py`, `site/en/index.html`.
+- `site/` é o que vai ao ar. HTML, CSS e JavaScript nativos, com a cena em WebGL2 escrita à mão, sem biblioteca 3D.
+- `gerador/base.html`: estilo, cena e interações.
+- `gerador/dados.cjs`: os projetos, com capa, tecnologias, contribuidores e estudo de caso.
+- `gerador/gera.cjs`: os demais textos. Junta tudo e grava `site/index.html` e `site/en/index.html`.
+- `gerador/paginas.py`: páginas próprias de alguns projetos (`casos.py`, `dsb.py`, `orca.py`) e o sitemap.
+- `site/midia/`: imagens da página inicial.
+
+Sem JavaScript, sem WebGL2 ou com movimento reduzido, entra uma versão estática com o mesmo conteúdo.
 
 ## Comandos
 
 ```bash
 npm install
 npm run dev    # http://localhost:8123
-npm run gera   # depois de mudar o conteúdo em gerador/gera.py
-npm run assa   # depois de mudar a forma das peças em site/pecas.js
-npm test       # links, acessibilidade, larguras, menu, redirecionamentos e 3D
-```
-
-Refazer a escultura:
-
-```bash
-blender -b --factory-startup --python gerador/head.py -- tudo
-python3 gerador/empacota.py
-npm run assa
+npm run gera   # depois de mudar conteúdo ou estilo em gerador/
+npm test       # ou só uma parte: npm test -- inicio | casos | cena
 ```
 
 O deploy sai da branch `main`, pelo GitHub Actions, depois dos testes.
 
-Three.js e Lenis são distribuídos sob licença MIT.
+Lenis é distribuído sob licença MIT. Big Shoulders e Geologica, sob a SIL Open Font License 1.1.
