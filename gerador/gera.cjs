@@ -120,6 +120,7 @@ parada('v6','A equipe em frente ao letreiro colorido de Atlanta||The team in fro
   ${cert('Bob v2 Developer',CR+'53c438bf-46c1-45fe-a60f-ea814d571657','IBM Certified, Associate<br>out. 2026||IBM Certified, Associate<br>Oct 2026')}
   ${cert('Artificial Intelligence v1',CR+'e7a5e5f2-6e71-4ee6-9f79-500b8f5bac4b','IBM, Associate<br>out. 2026||IBM, Associate<br>Oct 2026')}
   ${cert('AI Agent Security','/certificates/ibm-skillsbuild-ai-agent-security.pdf','IBM SkillsBuild, 3 h<br>dez. 2026||IBM SkillsBuild, 3 h<br>Dec 2026')}
+  ${cert('MCP: Advanced Topics','https://academy.claude.com/verify/c7008fa59eb55edc14e7f2894303ab54','Anthropic<br>dez. 2026||Anthropic<br>Dec 2026')}
   ${cert('Model Context Protocol','https://academy.claude.com/verify/4ad29ef77ff3baf5b0165e486f9db8de','Anthropic<br>dez. 2026||Anthropic<br>Dec 2026')}
   ${cert('LangGraph','/certificates/langchain-academy-langgraph.pdf','LangChain Academy<br>dez. 2026||LangChain Academy<br>Dec 2026')}
   ${cert('Fundamentals of Agents','/certificates/hugging-face-fundamentals-of-agents.webp','Hugging Face, unidade 1<br>dez. 2026||Hugging Face, Unit 1<br>Dec 2026')}
