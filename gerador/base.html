@@ -837,7 +837,7 @@ async function liga(){
   // desenha cada cena uma vez fora da tela, para a primeira aparição não travar: uma peça a cada 3 quadros
   const vezAq=aquece&&!temCena&&aquece%3===1?(aquece+2)/3:0,aq=vezAq>0;if(aquece&&!temCena)aquece=aquece>3*(8+rets.length)?0:aquece+1;
   if(temCena||aq){gl.bindFramebuffer(gl.FRAMEBUFFER,FS.m);gl.viewport(0,0,FS.w,FS.h);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   if(verRosto||vezAq===1){const m=cel(),g=PR.u,ch=suave(.8,.97,fr),fo=suave(.02,.26,fr)*(1-suave(.78,.92,fr)),hh=m?.56:.97,cx=m?0:asp-hh*.99,cy=m?.27:-1.045+hh,b=x=>cx+x*hh;gl.disable(gl.DEPTH_TEST);gl.useProgram(PR.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TR);gl.uniform1i(g.t,0);gl.uniform4f(g.r,-1,-1,1,1);
+   if(verRosto||vezAq===1){const m=cel(),g=PR.u,ch=suave(.8,.97,fr),fo=suave(.02,.26,fr)*(1-suave(.78,.92,fr)),hh=m?.56:.97,cx=m?0:asp-hh*.99,cy=m?.27:-1.1+hh,b=x=>cx+x*hh;gl.disable(gl.DEPTH_TEST);gl.useProgram(PR.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TR);gl.uniform1i(g.t,0);gl.uniform4f(g.r,-1,-1,1,1);
     gl.uniform1f(g.asp,asp);gl.uniform1f(g.form,fo);gl.uniform1f(g.nasce,lim(1.15-topoR/H*1.15));gl.uniform1f(g.cheia,ch);gl.uniform1f(g.off,-Math.max(0,topoR)/H*2);gl.uniform1f(g.fw,m?.05:.062);gl.uniform4f(g.caixa,cx,cy,hh,hh);
     const esq=fr<.45?mix(-1.02,.0,suave(.24,.38,fr)):mix(0,1.2,suave(.47,.6,fr));gl.uniform2f(g.painel,b(esq)+olho.x*.16*(fr<.6?1:0),fr>.62&&fr<.78?-9:asp+.4);if(fr>.62)gl.uniform2f(g.painel,9,9.1);
     gl.uniform2f(g.rato,mouse.on?mouse.x:9,mouse.y);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST)}
