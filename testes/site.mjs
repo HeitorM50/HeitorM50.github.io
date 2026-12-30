@@ -79,7 +79,10 @@ for(const[lg,w,h]of[['en/',320,640],['',390,844],['',768,1024],['',844,390],['',
   let s=await setas();ok('texto dos botões não encosta na seta '+n,!s.length,s.join(', '));
   await ir(()=>scrollTo({top:document.querySelector('.palco').getBoundingClientRect().top+scrollY+40,behavior:'instant'}),1500);const f=(await cx('.ficha.on'))[0],bt=(await cx('.ficha.on .bt'))[0];ok('destaque inteiro na tela '+n,!!f&&f.top>=0&&bt.bottom<=h,JSON.stringify([f,bt]));
   await p.evaluate(()=>document.querySelector('#abre-guia').click());const m=(await cx('.guia ul'))[0];ok('menu cabe na tela '+n,m.bottom<=h);await p.evaluate(()=>document.querySelector('#abre-guia').click());
-  await ir(()=>{const e=document.querySelector('#comunidade .fixo');scrollTo({top:e.getBoundingClientRect().top+scrollY+4,behavior:'instant'})},4000);const c=await cx('.cracha'),t=(await cx('#comunidade h2'))[0];
+  await ir(()=>{const e=document.querySelector('#comunidade .fixo');scrollTo({top:e.getBoundingClientRect().top+scrollY+4,behavior:'instant'})},0);
+  // a cena avança no máximo 34 ms por quadro: conta 4 s do tempo dela, porque sem placa de vídeo ela anda em câmera lenta
+  await p.evaluate(()=>new Promise(f=>{let s=0,a=performance.now();requestAnimationFrame(function r(t){s+=Math.min(34,Math.max(0,t-a));a=t;s<4000?requestAnimationFrame(r):f()})}));
+  const c=await cx('.cracha'),t=(await cx('#comunidade h2'))[0];
   ok('crachás dentro da tela '+n,c.every(q=>q.left>-12&&q.right<w+12),JSON.stringify(c.map(q=>[Math.round(q.left),Math.round(q.right)])));ok('crachás não cobrem o título '+n,c.every(q=>!cruza(q,t,14)));
   ok('crachás não se cobrem '+n,c.every((q,i)=>c.every((z,j)=>i===j||!cruza(q,z,30))),JSON.stringify(c.map(q=>[q.left,q.right,q.top,q.bottom].map(Math.round))));
   await ir(()=>scrollTo({top:1e7,behavior:'instant'}),2500);const j=(await cx('#contato h2 .d')).at(-1);ok('botões de contato não cobrem o título '+n,(await cx('.boias .bt')).every(q=>!cruza(q,j,8)));
