@@ -57,7 +57,7 @@ def pagina(k,e):
     titulo=f'{c["nome"]} | Heitor Ricardo'
     return f'''<!DOCTYPE html>
 <html lang="{L('pt-BR','en')}"><head><meta charset="utf-8"><title>{titulo}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1400d6"><meta name="description" content="{escape(c['lead'][e])}">
-<link rel="icon" type="image/svg+xml" href="{r}favicon.svg"><link rel="canonical" href="{u}{aqui}"><link rel="alternate" hreflang="pt-BR" href="{u}{pt}"><link rel="alternate" hreflang="en" href="{u}{en}">
+<link rel="icon" type="image/svg+xml" href="{r}favicon.svg?v=2"><link rel="canonical" href="{u}{aqui}"><link rel="alternate" hreflang="pt-BR" href="{u}{pt}"><link rel="alternate" hreflang="en" href="{u}{en}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Heitor Ricardo"><meta property="og:locale" content="{L('pt_BR','en_US')}"><meta property="og:url" content="{u}{aqui}"><meta property="og:title" content="{titulo}"><meta property="og:description" content="{escape(c['lead'][e])}"><meta property="og:image" content="{u}capas/{c['id']}.webp"><meta property="og:image:width" content="960"><meta property="og:image:height" content="480"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{r}fontes/inter-tight.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{r}estilo.css"><link rel="stylesheet" href="{r}caso.css"></head>
 <body class="caso"><a class="pular" href="#texto">{L('Pular para o texto','Skip to the text')}</a>

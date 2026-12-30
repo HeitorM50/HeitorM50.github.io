@@ -31,7 +31,7 @@ for(const lg of['','en/'])for(const[w,h]of[[320,700],[390,844],[768,1024],[1440,
 // links internos, imagens e arquivos que não podem sumir
 for(const lg of['','en/']){const p=await abre({viewport:{width:1440,height:900}});await p.goto(U+lg);
   const q=await p.evaluate(async()=>{const r=[];for(const i of document.images){i.loading='eager';await i.decode().catch(()=>r.push(i.src))}for(const a of document.links){const h=a.getAttribute('href');if(h[0]==='#'){if(!document.getElementById(h.slice(1)))r.push(h)}else if(a.origin===location.origin&&!a.pathname.startsWith('/OsBiruBob')&&!(await fetch(a.href,{method:'HEAD'})).ok)r.push(h)}return r});ok('links internos e imagens /'+lg,!q.length,q.join(', '));
-  if(!lg)for(const u of['cv.pdf','og.jpg','og-en.jpg','retrato.webp','favicon.svg','sitemap.xml','omarchy-gcal/','omarchy-gcal/privacy.html','unb-prazos/','unb-prazos/privacidade.html','unb-prazos/termos.html'])ok('existe '+u,(await p.request.get(U+u)).ok());
+  if(!lg)for(const u of['cv.pdf','og.jpg','og-en.jpg','retrato.webp','favicon.svg','favicon.ico','apple-touch-icon.png','sitemap.xml','omarchy-gcal/','omarchy-gcal/privacy.html','unb-prazos/','unb-prazos/privacidade.html','unb-prazos/termos.html'])ok('existe '+u,(await p.request.get(U+u)).ok());
   ok('cada projeto tem capa e estudo de caso /'+lg,await p.evaluate(()=>{const c=[...document.querySelectorAll('.card')];return c.length===26&&new Set(c.map(x=>x.querySelector('img').src)).size===26&&c.every(x=>document.querySelector(x.querySelector('a').getAttribute('href')))}));
   ok('certificações com link de verificação /'+lg,await p.locator('a[href*="credly.com/badges/"]').count()>=5&&await p.locator('a[href^="/certificates/"]').count()>=8);
   await p.context().close()}
